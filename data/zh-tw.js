@@ -3,7 +3,7 @@
 export const zhTW = {
   "Evacuation Countdown: 72 Hours": "撤離倒數：72 小時",
   "Disaster preparedness · Browser RPG": "防災教育 · 網頁角色扮演遊戲",
-  "When the evacuation countdown starts, search your apartment and choose what to pack. A heavier bag slows you down on the way to the door.": "撤離倒數開始後，在公寓裡尋找物資，決定哪些要放進背包。背包越重，走到大門就越慢。",
+  "You have 60 seconds to pack and reach the door in one of nine apartment layouts. Meet your neighbors on the way to shelter and revisit your choices in the ending journal.": "從九種公寓格局隨機開局，限時 60 秒打包撤離。沿途與鄰居交談，在結局手帳回顧自己的選擇。",
   "Play in browser →": "開始遊戲 →",
   "A flashlight lights the way through a dark apartment in the game": "遊戲角色用手電筒照亮昏暗公寓裡的走道",
   "Person: Open the personal layer walkthrough": "個人：開啟個人模式功能介紹",

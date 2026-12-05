@@ -142,7 +142,7 @@ export const projectTracks = [
         id: 'evacuation-72h',
         title: 'Evacuation Countdown: 72 Hours',
         type: 'Disaster preparedness · Browser RPG',
-        description: 'When the evacuation countdown starts, search your apartment and choose what to pack. A heavier bag slows you down on the way to the door.',
+        description: 'You have 60 seconds to pack and reach the door in one of nine apartment layouts. Meet your neighbors on the way to shelter and revisit your choices in the ending journal.',
         href: 'evacuation-72h/',
         linkLabel: 'Play in browser →',
         image: {
