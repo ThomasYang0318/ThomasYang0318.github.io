@@ -201,9 +201,62 @@ canvas{box-shadow:0 0 0 1px #52636a,0 12px 30px #050d12a0}
   .touch-nav button { gap: 4px; }
 }
 
-</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="eyebrow">CIVIL DEFENSE · SURVIVAL RPG</div><div class="title">撤離倒數：72小時</div><div class="small muted">全民國防教育｜我的防災避難包</div></div></div><div class="top-actions"><button class="ghost" id="sound">音效：關</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" aria-label="切換地圖遠近" aria-pressed="false" type="button">全圖</button></div><div id="coachFloat" class="coach-float" hidden></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span><button id="incidentFlash" class="ghost" hidden>打開手電筒</button></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">遊戲數值，不代表真實健康或生存機率。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal" hidden>人物手帳</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">原型 v0.9｜像素地圖、負重與生存數值皆為遊戲設計；情境與倒數為虛構，不代表真實警報時序。警報響起時應立即避難，不可延誤。教育依據：<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle"></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
+</style><style>
+.mapwrap > canvas#mapSurface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  aspect-ratio: auto;
+  image-rendering: auto;
+  pointer-events: none;
+}
+</style><style>
+@media (max-width: 740px), (pointer: coarse) and (max-width: 1100px) {
+  .coaching[data-coach] .game-stage .mapwrap { opacity: 1; }
+  .touch-map-tools #mapOverview {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+    width: clamp(82px, 25vw, 108px); min-height: 44px; padding: 3px;
+    border: 1px solid #8daca8; border-radius: 6px; background: #11262b;
+    box-shadow: 0 2px 8px #0c1b24aa; color: #e3eee7; overflow: hidden;
+  }
+  .mapwrap canvas#miniMap {
+    position: static; display: block; width: 100%; height: auto; aspect-ratio: 26/19;
+    max-width: none; margin: 0; border-radius: 2px; box-shadow: none; pointer-events: none;
+    background: #102427; image-rendering: auto;
+  }
+  .mini-caption {
+    display: flex; align-items: center; justify-content: space-between; gap: 7px;
+    padding: 3px 4px 1px; font: 600 12px/1.3 system-ui, sans-serif;
+  }
+  .mini-expand {
+    position: relative; width: 12px; height: 12px; border: 0; flex: none;
+  }
+  .mini-expand::before, .mini-expand::after {
+    content: ''; position: absolute; width: 5px; height: 5px; border-color: #b1d0c9; border-style: solid;
+  }
+  .mini-expand::before { top: 1px; right: 1px; border-width: 1.5px 1.5px 0 0; }
+  .mini-expand::after { bottom: 1px; left: 1px; border-width: 0 0 1.5px 1.5px; }
+  .touch-map-tools #mapOverview[aria-pressed=true] { width: auto; padding: 0 8px; }
+  #mapOverview[aria-pressed=true] #miniMap { display: none; }
+  #mapOverview[aria-pressed=true] .mini-expand { transform: rotate(180deg); }
+  #mapOverview[aria-pressed=true] .mini-expand::before { inset: auto 0 0 auto; transform: rotate(-90deg); }
+  #mapOverview[aria-pressed=true] .mini-expand::after { inset: 0 auto auto 0; transform: rotate(-90deg); }
+  .touch-map-tools #mapRecenter { position: absolute; bottom: calc(100% + 4px); right: 0; white-space: nowrap; }
+}
+
+</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="eyebrow">CIVIL DEFENSE · SURVIVAL RPG</div><div class="title">撤離倒數：72小時</div><div class="small muted">全民國防教育｜我的防災避難包</div></div></div><div class="top-actions"><button class="ghost" id="sound">音效：關</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div id="coachFloat" class="coach-float" hidden></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span><button id="incidentFlash" class="ghost" hidden>打開手電筒</button></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">遊戲數值，不代表真實健康或生存機率。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal" hidden>人物手帳</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">原型 v0.9｜像素地圖、負重與生存數值皆為遊戲設計；情境與倒數為虛構，不代表真實警報時序。警報響起時應立即避難，不可延誤。教育依據：<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle"></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
-const $=id=>document.getElementById(id), T=32,W=26,H=19,CAP=14, ctx=$('map').getContext('2d');ctx.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id), T=32,W=26,H=19,CAP=14;
+const sceneSurface=$('mapSurface'), sceneContext=sceneSurface.getContext('2d');
+let ctx=sceneContext;
 const ITEMS={water:{n:'飲用水',w:2,c:'水與食物',desc:'安全飲水，應依個人需求準備。',color:'#70adcc',type:'bottle'},food:{n:'即食乾糧',w:2,c:'水與食物',desc:'常溫保存、不需烹煮的食物。',color:'#c7a66d',type:'food'},snack:{n:'能量點心',w:1,c:'水與食物',desc:'適合補充能量的點心。',color:'#ad7951',type:'food'},flash:{n:'手電筒',w:1,c:'照明',desc:'自備電池的照明工具。',color:'#e8ca6f',type:'flash'},radio:{n:'可攜式收音機',w:2,c:'通訊',desc:'無網路時可接收廣播資訊。',color:'#85a9a2',type:'radio'},power:{n:'行動電源',w:2,c:'通訊',desc:'預先充飽電，搭配相容充電線。',color:'#7e9fb9',type:'power'},aid:{n:'急救包',w:2,c:'醫療',desc:'基本包紮與清潔用品。',color:'#d8dfd6',type:'aid'},med:{n:'個人常備藥',w:1,c:'醫療',desc:'依自身需要攜帶，不與他人任意共用。',color:'#e7b9a4',type:'aid'},blanket:{n:'輕便保暖毯',w:1,c:'保暖',desc:'體積小的保暖用品。',color:'#b5b2c7',type:'cloth'},jacket:{n:'雨衣外套',w:1,c:'保暖',desc:'防雨與保暖。',color:'#a1bc85',type:'cloth'},id:{n:'證件與少量現金',w:1,c:'證件',desc:'證件影本與少量現金。',color:'#d1b879',type:'paper'},contact:{n:'紙本避難資訊',w:1,c:'通訊',desc:'緊急聯絡資訊、集合點與避難地圖。',color:'#e3d7a9',type:'paper'},whistle:{n:'哨子',w:1,c:'求救',desc:'緊急情況可發出求救訊號。',color:'#e4b76b',type:'whistle'},hygiene:{n:'清潔衛生包',w:1,c:'衛生',desc:'口罩、衛生紙、濕紙巾。',color:'#c6dbcd',type:'paper'},battery:{n:'備用電池',w:1,c:'照明',desc:'需與設備型號相容。',color:'#a4b5a2',type:'battery'},console:{n:'遊戲主機',w:4,c:'非優先',desc:'很好玩，但相當占空間。',color:'#7b82a2',type:'radio'},noodle:{n:'泡麵',w:2,c:'次要',desc:'通常需要熱水，無烹煮條件時不方便。',color:'#d9a55d',type:'food'},plush:{n:'大型玩偶',w:3,c:'非優先',desc:'可愛不能直接補充水分。',color:'#d4a7af',type:'cloth'},laptop:{n:'筆記型電腦',w:4,c:'非優先',desc:'較重，且需要電力。',color:'#9ba4a7',type:'power'},shoes:{n:'耐走鞋',w:1,c:'防護',desc:'保護雙腳，實際避難時應穿上。',color:'#aa9477',type:'cloth'},cable:{n:'充電線',w:1,c:'通訊',desc:'配合手機與行動電源使用。',color:'#cbd3bf',type:'battery'}};
 const groups=[['飲水','water'],['即食食物','food','snack'],['照明','flash'],['備援資訊','radio','contact'],['備援電力','power'],['醫療','aid','med'],['保暖','blanket','jacket'],['身分證明','id'],['衛生','hygiene'],['求救','whistle']];
 function iconData(id){const a=ITEMS[id],cv=document.createElement('canvas');cv.width=cv.height=16;const c=cv.getContext('2d');const p=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)},dark='#29343c',cream='#fff0ce',col=a.color;const box=(x,y,w,h,co)=>{p(x,y,w,h,dark);p(x+1,y+1,w-2,h-2,co);p(x+1,y+1,w-2,1,cream)};
@@ -345,7 +398,88 @@ function drawStairwell(){
  for(const [x,y] of [[4,4],[21,4],[4,14],[21,14]]){r(x*T+6,y*T+5,12,18,'#233c43');r(x*T+8,y*T+7,8,12,'#e5cba0');r(x*T+3,y*T+23,18,2,'#927d5c')}
  label('樓梯間 / 緊急照明',13*T,18*T+21,'#c4d0c5',13);
 }
-function draw(now){worldTick(now);incidentTick(now);frame++;if(!bgCache||bgMode!==mode){drawBase();bgCache=document.createElement('canvas');bgCache.width=W*T;bgCache.height=H*T;bgCache.getContext('2d').drawImage($('map'),0,0);bgMode=mode}else ctx.drawImage(bgCache,0,0);
+// The hit-testing canvas follows the camera in CSS pixels. Paint the visible world
+// onto a separate viewport surface so text is rasterized at the current display density.
+let desktopMapBounds = null;
+const terrainSurface = document.createElement('canvas');
+
+function beginSceneFrame() {
+  const viewWidth = camera.width, viewHeight = camera.height;
+  if (viewWidth <= 0 || viewHeight <= 0) return false;
+
+  let mapWidth, mapHeight, left, top;
+  if (phoneLayout.matches) {
+    mapWidth = W * camera.tile;
+    mapHeight = H * camera.tile;
+    left = camera.left;
+    top = camera.top;
+  } else {
+    if (!desktopMapBounds) {
+      const mapBox = mapCanvas.getBoundingClientRect();
+      const viewBox = mapViewport.getBoundingClientRect();
+      desktopMapBounds = {width: mapBox.width, height: mapBox.height,
+                          x: mapBox.left - viewBox.left, y: mapBox.top - viewBox.top};
+    }
+    ({width: mapWidth, height: mapHeight, x: left, y: top} = desktopMapBounds);
+  }
+  if (mapWidth <= 0 || mapHeight <= 0) return false;
+
+  // Pinch zoom changes visualViewport.scale on iOS without changing devicePixelRatio.
+  // Bound unusual viewport sizes so a zoom gesture cannot allocate a full zoomed world.
+  const pixelRatio = Math.min((window.devicePixelRatio || 1) * (window.visualViewport?.scale || 1),
+                              4096 / Math.max(viewWidth, viewHeight),
+                              Math.sqrt(4000000 / (viewWidth * viewHeight)));
+  const width = Math.max(1, Math.round(viewWidth * pixelRatio));
+  const height = Math.max(1, Math.round(viewHeight * pixelRatio));
+  if (sceneSurface.width !== width) sceneSurface.width = width;
+  if (sceneSurface.height !== height) sceneSurface.height = height;
+
+  const worldWidth = Math.max(1, Math.round(mapWidth * width / viewWidth));
+  const worldHeight = Math.max(1, Math.round(mapHeight * height / viewHeight));
+  const scaleX = worldWidth / (W * T), scaleY = worldHeight / (H * T);
+  const offsetX = Math.round(left * width / viewWidth), offsetY = Math.round(top * height / viewHeight);
+  const fromX = Math.max(0, -offsetX), fromY = Math.max(0, -offsetY);
+  const toX = Math.min(worldWidth, width - offsetX), toY = Math.min(worldHeight, height - offsetY);
+
+  // Cache only the current area plus one tile on each side, which avoids rerasterizing
+  // room names on every movement frame. Keep images and world art in their tile coordinates.
+  const marginX = Math.ceil(T * scaleX), marginY = Math.ceil(T * scaleY);
+  const cacheWidth = Math.min(worldWidth, width + 2 * marginX);
+  const cacheHeight = Math.min(worldHeight, height + 2 * marginY);
+  if (!bgCache || bgMode !== mode || bgCache.worldWidth !== worldWidth || bgCache.worldHeight !== worldHeight ||
+      terrainSurface.width !== cacheWidth || terrainSurface.height !== cacheHeight ||
+      fromX < bgCache.x || toX > bgCache.x + cacheWidth || fromY < bgCache.y || toY > bgCache.y + cacheHeight) {
+    const x = Math.max(0, Math.min(worldWidth - cacheWidth, fromX - marginX));
+    const y = Math.max(0, Math.min(worldHeight - cacheHeight, fromY - marginY));
+    if (terrainSurface.width !== cacheWidth) terrainSurface.width = cacheWidth;
+    if (terrainSurface.height !== cacheHeight) terrainSurface.height = cacheHeight;
+    ctx = terrainSurface.getContext('2d');
+    ctx.setTransform(scaleX, 0, 0, scaleY, -x, -y);
+    ctx.imageSmoothingEnabled = false;
+    try {
+      drawBase();
+    } finally {
+      ctx = sceneContext;
+    }
+    bgCache = {x, y, worldWidth, worldHeight};
+    bgMode = mode;
+  }
+
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(terrainSurface, offsetX + bgCache.x, offsetY + bgCache.y);
+  ctx.setTransform(scaleX, 0, 0, scaleY, offsetX, offsetY);
+  ctx.beginPath();
+  ctx.rect(0, 0, W * T, H * T);
+  ctx.clip();
+  return true;
+}
+
+function draw(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now);
+ if(!beginSceneFrame()){requestAnimationFrame(draw);return}
+
  incidentFloor();const pos=positionAt(now),nearId=nearest()?.id,depth=[];
  for(const f of furniture)depth.push({z:(f.y+f.h)*T-3,order:0,paint:()=>{drawFurniture(f);if(mode==='relief'&&f.t==='table'){let a=f.x*T+8,b=f.y*T+8;for(let x=0;x<Math.min(3,f.w);x++){tileRect(a+x*26,b,22,16,'#bb9b69','#806b4c');r(a+x*26+8,b+2,4,12,'#e1cda6')}}}});
  if(mode==='final')for(const [x,y] of TREE_TILES)depth.push({z:(y+1)*T+2,order:0,paint:()=>drawTree(x,y)});
@@ -353,7 +487,7 @@ function draw(now){worldTick(now);incidentTick(now);frame++;if(!bgCache||bgMode!
  depth.push({z:(pos.y+1)*T,order:2,paint:()=>drawNPC(pos.x,pos.y,'#426d98',true,S.dir,pos.moving,now)});depth.sort((a,b)=>a.z-b.z||a.order-b.order);depth.forEach(d=>d.paint());ambient(now);worldAtmosphere(now);incidentDark(now);
  // labels and interaction prompts are screen overlays, never mixed into sprite depth.
  for(const o of objects){if(o.npc){if(o.kind==='incident'&&!incidentVisible(o))continue;let np=worldPos(o,now),a=np.x*T,b=np.y*T;if(o.kind||questsFor(o.id).length){let bx=a+16,by=b+3+(frame%60<30?0:2);r(bx-7,by-7,14,14,'#3c3528');r(bx-5,by-5,10,10,o.kind==='incident'?'#eec98a':o.kind?'#b8d8b0':'#f5d081');label(o.kind==='incident'?'!':o.kind?'➜':'·',bx,by+3,'#594627',11)}if(mode==='stairs'&&o.kind==='down')continue;let tw=o.n.length*12+10,x=Math.max(1,Math.min(W*T-tw-1,a+16-tw/2));r(x,b+33,tw,15,'#23383be0');label(o.n,x+tw/2,b+44,'#e9ebd3',11)}else if(o.items?.length&&S.phase==='prep'&&(hoverId===o.id||(!hoverId&&nearId===o.id))){let k=o.items[0],a=o.x*T,b=o.y*T,t=ITEMS[k].n+' · '+ITEMS[k].w+'格',tw=t.length*10+14,xx=Math.max(2,Math.min(W*T-tw-2,a+16-tw/2));r(xx,b-20,tw,18,'#273a3cf8');label(t,xx+tw/2,b-7,'#fff0ce',11)}}
- if(path.length){const last=path[path.length-1];ctx.strokeStyle='#f8e1a6';ctx.lineWidth=2;ctx.strokeRect(last.x*T+4,last.y*T+4,T-8,T-8)}drawCollect(now);worldBubble(now);if(S.phase==='tutorial'&&$('overlay').hidden){if([3,4,6].includes(tutorialStep)){r(0,0,W*T,H*T,'#0e1a2299')}else tutorialFocus()}if(['prep','evacuate'].includes(S.phase)&&S.seconds<=10){ctx.strokeStyle='#dca076';ctx.lineWidth=6;ctx.strokeRect(3,3,W*T-6,H*T-6)}drawTouchMarks(now);updateMapCamera(now);requestAnimationFrame(draw)}
+ if(path.length){const last=path[path.length-1];ctx.strokeStyle='#f8e1a6';ctx.lineWidth=2;ctx.strokeRect(last.x*T+4,last.y*T+4,T-8,T-8)}drawCollect(now);worldBubble(now);if(S.phase==='tutorial'&&$('overlay').hidden){if([3,4,6].includes(tutorialStep)){r(0,0,W*T,H*T,'#0e1a2299')}else tutorialFocus()}if(['prep','evacuate'].includes(S.phase)&&S.seconds<=10){ctx.strokeStyle='#dca076';ctx.lineWidth=6;ctx.strokeRect(3,3,W*T-6,H*T-6)}drawTouchMarks(now);sceneContext.restore();requestAnimationFrame(draw)}
 
 function has(k){return S.bag.includes(k)}function capacity(){return S.bag.reduce((n,k)=>n+ITEMS[k].w,0)}function clamp(n){return Math.max(0,Math.min(100,n))}
 const STEPS=[['移動角色','按方向鍵、WASD 或點擊亮起的地板，走到標記格。'],['靠近道具','走到地上的行動電源旁，或點擊它自動靠近。'],['拾取物品','按 E／拾取按鈕，或再次點擊行動電源。'],['查看背包','點擊右側背包中亮起的行動電源。'],['練習丟棄','按「丟棄物品」，騰出背包空間。'],['前往出口','沿走廊走到大門前的亮起格子。'],['準備正式挑戰','按亮起的「開始60秒挑戰」。練習物品將重置。']];
@@ -554,8 +688,8 @@ function showBag(i){if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(
 function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!has('cable')||S.flags.used_charge)return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true);changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
 function epilogue(o){let line=characterAftermath(o.id);openDialog(`<div class="eyebrow">72 小時後 · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">道別</button></div>`,'npc');if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
 function end(failed){S.phase='end';let name,desc;let rel=S.relations, used=Object.keys(S.used).length, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天';desc='你未能在這次虛構危機中存活。'+(S.flags.deathCause||'先前的傷勢與危險決策累積，最終使角色死亡。')+' 現實危機中，受傷或身體不適應儘速尋求救援與醫療協助。';}else if(failed){name='下一站：醫療照護';desc='你的狀態需要優先照護。工作人員安排後續醫療協助，本次生存挑戰提早結束。'}else if(S.stats.health<30){name='下一站：醫療照護';desc='你仍然活著，但傷勢需要優先照護。工作人員安排後續醫療協助。'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了';desc='原本占空間的玩偶，讓小晴在等待家人的時候得到安慰。你在救濟站陪她完成聯繫。這不代表玩偶是優先物資，但這段故事會留下來。'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園';desc='你保持自身安全，也讓居民得到更多可靠的協助。許志工與你建立了信任。'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭';desc='背了沉重電子產品的你，也意外和阿哲成為朋友。笑聲是禮物，水和食物仍是優先。'}else if(flags.late){name='晚了幾秒';desc='你錯過了整備期限，但立即停止搜集並安全避難，在工作人員協助下完成安置。下次記得留出走到門口的時間。'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意';desc='你的物資或體力不足，但居民和工作人員伸出援手，陪你度過困難。'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人';desc='你在訊息混亂時選擇查證，讓身邊的人也得到可靠消息。'}else if(flags.family){name='我回來了';desc='你在危機中保留聯絡方式，終於與家人建立聯繫。大家約好下一步的安置安排。'}else if(flags.noodles){name='泡麵富翁';desc='你等到了安全配餐。下次大概會記得，泡麵沒有附熱水。'}else if(S.stats.comm<15){name='永遠的離線';desc='手機電力不足讓聯絡受限，你依靠工作人員與公告完成安置。'}else if(S.packed.length<=3&&!S.late){name='極簡生存者';desc='你帶得很少，但靠安全決策與公共協助度過危機。這不是建議刻意少帶物資。'}else{name='平安度過';desc='你走完了最初的72小時。危機尚未結束，但你與其他居民一同走向復原。'}S.outcome=name;let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();let ledger=Object.entries(S.used),dead=name==='未能抵達明天';openDialog(`<div class="eyebrow">${dead?'生存失敗 · 角色死亡':'終章'} · 結局收藏 ${unlocked.length}/13</div><img class="event-art" src="${dead?deathArt():eventArt({loc:'relief'},11)}" alt="${dead?'停止的時鐘':'復原中的城市'}"><h1 id="dialogTitle">${name}</h1><p>${desc}</p><div class="effect">${stages.map(s=>`<span class="chip">${s.n} ${S.stats[s.k]}</span>`).join('')}<span class="chip">${S.late?'撤離超時':`提前 ${S.readySec} 秒撤離`}</span><span class="chip">道具實際影響 ${used} 種</span></div><div class="foot"><button class="primary" data-action="restart">再次挑戰</button></div><h2 class="endHeading">${dead?`未完成的旅程 · H + ${S.clock}`: '你的72小時故事'}</h2><div class="timeline">${S.decisions.length?S.decisions.map(d=>`<div><b>${d.title}</b><small>${d.result}</small>${d.items?.length?`<em>道具：${d.items.map(k=>ITEMS[k].n).join('、')}</em>`:''}</div>`).join(''):'<p>你主要依現場人員協助安置。</p>'}</div>${characterEndingCards()}${worldHistory()}${incidentHistory()}<h2 class="endHeading">背包裡真正派上用場的東西</h2>${ledger.length?ledger.map(([k,events])=>`<div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div class="detail"><b>${ITEMS[k].n}</b><p>${events.join('、')}${S.spent[k]?` · 消耗 ${S.spent[k]} 件`:''}</p></div></div>`).join(''):'<p class="caption">未使用自備道具。</p>'}<p class="caption">開局帶走：${S.packed.map(k=>ITEMS[k].n).join('、')||'無'}。剩餘：${S.bag.map(k=>ITEMS[k].n).join('、')||'無'}。</p><h2 class="endHeading">還可以補強的物資</h2><div class="result-grid">${groups.map(g=>{let ok=g.slice(1).some(k=>S.packed.includes(k));return `<div class="check ${ok?'good':'miss'}">${ok?'✓':'○'} ${g[0]}</div>`}).join('')}</div><p class="caption">遊戲道具與數值為抽象化設計，不代表真實物資數量足夠。</p><details class="review"><summary>防災知識與史實參考</summary>${S.decisions.filter(d=>d.fact).map(d=>`<p><b>${d.title}</b>：${d.fact}${d.history?`<br><small>${d.history}</small>`:''}${d.source?` <a href="${d.source}" target="_blank" rel="noopener">參考資料</a>`:''}</p>`).join('')}<p>現實請平時備妥避難包，正式警報後立即避難，遵循官方指引。<a href="${sourceBag}" target="_blank" rel="noopener">官方避難包清單</a></p></details><details class="review"><summary>已解鎖結局</summary><p>${unlocked.join('、')}</p></details><div class="foot"><button class="primary" data-action="restart">再玩一次</button></div>`,'end');$('dialog').classList.toggle('death',name==='未能抵達明天')}
-function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，窗外機車聲與往常一樣。誰也不知道，今晚的城市會發生什麼。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板走路，點物資拾取。</strong> 拖曳可看遠處，點「全圖」找出口。</p>':''}<div class="mission"><b>遊戲目標</b><br>練習操作 → 60 秒搜集物資並抵達大門 → 探索樓道、避難空間與救濟站 → 寫下你的故事。</div><p class="caption">倒數是虛構整備挑戰。現實中平時備妥物資，正式警報響起時立即避難。</p><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">進入家中｜開始教學</button></div>`,'intro')}
-function help(){openDialog(`<h2 id="dialogTitle">操作指南</h2>${phoneLayout.matches?'<p>點地板，角色會自己找路。點物資或居民會走近拾取或交談；也可以點下方的動作鍵。</p><p>拖曳地圖查看附近，點「回到角色」繼續跟隨。點「全圖」可以看整層；點「前往大門」會帶你走到住宅出口。</p>':'<p>WASD、方向鍵或點地圖移動；靠近物品、人物或出口按 E。點擊目標也可自動走近。</p>'}<p>60 秒內必須走到大門並離開，重量越高越慢。超時會鎖住搜集，仍須立即撤離。</p><p>警報後走安全樓梯；NPC 故事完全可選，也可在安全處等候官方通知。危險行動可能造成傷害或死亡結局；物品與關係解鎖不同選擇。</p><p class="caption">開啟說明或背包不暫停整備倒數。所有事件均為虛構演練，非真實事件重演。</p><div class="foot"><button class="primary" data-action="close">返回</button></div>`,'help')}
+function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，窗外機車聲與往常一樣。誰也不知道，今晚的城市會發生什麼。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板走路，點物資拾取。</strong> 右下角的小地圖會顯示你的位置，點一下可展開全圖。</p>':''}<div class="mission"><b>遊戲目標</b><br>練習操作 → 60 秒搜集物資並抵達大門 → 探索樓道、避難空間與救濟站 → 寫下你的故事。</div><p class="caption">倒數是虛構整備挑戰。現實中平時備妥物資，正式警報響起時立即避難。</p><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">進入家中｜開始教學</button></div>`,'intro')}
+function help(){openDialog(`<h2 id="dialogTitle">操作指南</h2>${phoneLayout.matches?'<p>點地板，角色會自己找路。點物資或居民會走近拾取或交談；也可以點下方的動作鍵。</p><p>拖曳地圖查看附近，點「回到角色」繼續跟隨。右下角小地圖的青色箭頭是你，金色菱形標示目前目標。點小地圖看整層，再點地板就能前往。點「前往大門」會帶你走到住宅出口。</p>':'<p>WASD、方向鍵或點地圖移動；靠近物品、人物或出口按 E。點擊目標也可自動走近。</p>'}<p>60 秒內必須走到大門並離開，重量越高越慢。超時會鎖住搜集，仍須立即撤離。</p><p>警報後走安全樓梯；NPC 故事完全可選，也可在安全處等候官方通知。危險行動可能造成傷害或死亡結局；物品與關係解鎖不同選擇。</p><p class="caption">開啟說明或背包不暫停整備倒數。所有事件均為虛構演練，非真實事件重演。</p><div class="foot"><button class="primary" data-action="close">返回</button></div>`,'help')}
 
 const NPC_IDLE={manager:'「我以前送信，現在送包裹。怎麼退休了還是在幫大家找東西。」',uncle:'「這棟樓我住了三十年，閉著眼睛都知道哪扇門是誰家。今天可不能閉著眼走。」',aunt:'「我兒子總說我想太多。其實我只是想知道他吃飯了沒有。」',kid:'「我把今天的事都畫下來，媽媽看到就會知道我在這裡。」',gamer:'「現實副本沒有存檔點。希望下一關可以有熱水。」',volunteer:'「先照顧好自己。等我換班，也想打個電話回家。」',nurse:'「你不用忍著不舒服。有需要就告訴我，這不是比誰能撐。」',supply:'「每一批物資都在登記。先說你的需求，不用不好意思。」',reg:'「我先記下聯絡方式；不必因為證件沒帶就不敢來。」',notice:'公告上的時間正在更新。',rest:'休息區有居民坐著等候。'};
 function deathArt(){let cv=document.createElement('canvas');cv.width=280;cv.height=80;let c=cv.getContext('2d'),p=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)};p(0,0,280,80,'#17232d');for(let i=0;i<8;i++){p(i*35,0,2,80,'#25333b')}p(110,4,60,72,'#35444a');p(114,8,52,64,'#0e1a23');p(119,12,42,3,'#ab9e80');p(119,15,42,3,'#526367');p(140,18,1,42,'#35444a');p(133,37,3,4,'#b5a88a');p(174,61,60,3,'#30414a');p(34,62,72,3,'#30414a');p(22,13,42,20,'#303d45');p(25,16,36,14,'#121c25');c.fillStyle='#ab9082';c.font='bold 12px monospace';c.fillText('—:—',28,27);return cv.toDataURL()}
@@ -902,18 +1036,132 @@ const camera = { width: 0, height: 0, tile: 0, left: 0, top: 0, follow: true, ov
 let gesture = null;
 let tapMark = null;
 
+const miniMap = $('miniMap');
+const miniInk = miniMap.getContext('2d');
+const miniTerrain = document.createElement('canvas');
+const miniTutorialGoals = [[5,5], [7,3], [7,3], null, null, [13,17]];
+const miniPortals = {home: 'door', hall: 'stairs', stairs: 'down', basement: 'transfer', relief: 'transfer', final: 'ending'};
+let miniWorld, miniFurniture, miniLastFrame;
+let miniWidth = miniMap.clientWidth;
+
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(([entry]) => { miniWidth = entry.contentRect.width; }).observe(miniMap);
+} else {
+  window.addEventListener('resize', () => { miniWidth = miniMap.clientWidth; });
+}
+
+function miniGoal() {
+  if (S.phase === 'tutorial') {
+    const goal = miniTutorialGoals[tutorialStep];
+    return goal && {x: goal[0], y: goal[1]};
+  }
+  if (S.phase === 'end' || (mode === 'basement' && S.clock < 10) || (mode === 'relief' && S.clock < 70)) return null;
+  return objects.find(o => o.kind === miniPortals[mode]);
+}
+
+// Cache only the architecture. Doors, player and camera are placed over it from live state.
+function buildMiniTerrain(width, height) {
+  miniTerrain.width = width;
+  miniTerrain.height = height;
+  const c = miniTerrain.getContext('2d');
+  const col = x => Math.round(x * width / W);
+  const row = y => Math.round(y * height / H);
+  c.fillStyle = '#20363b';
+  c.fillRect(0, 0, width, height);
+  c.fillStyle = '#78918b';
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (map[y][x] !== 'wall') {
+        c.fillRect(col(x), row(y), col(x+1)-col(x), row(y+1)-row(y));
+      }
+    }
+  }
+  c.fillStyle = '#435958';
+  for (const f of furniture) c.fillRect(col(f.x), row(f.y), col(f.x+f.w)-col(f.x), row(f.y+f.h)-row(f.y));
+  miniWorld = map;
+  miniFurniture = furniture;
+  miniLastFrame = null;
+}
+
+function drawMiniMap(now) {
+  if (camera.overview || !miniWidth || !map?.length || !camera.tile) return;
+  const ratio = window.devicePixelRatio || 1;
+  const width = Math.max(1, Math.round(miniWidth*ratio));
+  const height = Math.max(1, Math.round(miniWidth*H/W*ratio));
+  if (miniMap.width !== width || miniMap.height !== height) {
+    miniMap.width = width;
+    miniMap.height = height;
+  }
+  if (miniWorld !== map || miniFurniture !== furniture || miniTerrain.width !== width || miniTerrain.height !== height) {
+    buildMiniTerrain(width, height);
+  }
+  const pos = positionAt(now);
+  const goal = miniGoal();
+  const cx = Math.round((pos.x+.5)*width/W), cy = Math.round((pos.y+.5)*height/H);
+  const clip = (value, max) => Math.max(0, Math.min(max, Math.round(value)));
+  const left = clip(-camera.left / camera.tile * width / W, width);
+  const top = clip(-camera.top / camera.tile * height / H, height);
+  const right = clip((camera.width-camera.left) / camera.tile * width / W, width);
+  const bottom = clip((camera.height-camera.top) / camera.tile * height / H, height);
+  const frameKey = [cx,cy,S.dir,left,top,right,bottom,goal?.x,goal?.y].join('/');
+  if (frameKey === miniLastFrame) return;
+  miniLastFrame = frameKey;
+
+  miniInk.drawImage(miniTerrain, 0, 0);
+  const stroke = Math.max(1, ratio);
+  miniInk.fillStyle = 'rgba(208,245,231,.12)';
+  miniInk.fillRect(left, top, right-left, bottom-top);
+  miniInk.strokeStyle = '#d8f1e7';
+  miniInk.lineWidth = stroke;
+  miniInk.strokeRect(left+stroke/2, top+stroke/2, right-left-stroke, bottom-top-stroke);
+
+  if (goal) {
+    const gx = (goal.x+.5)*width/W, gy = (goal.y+.5)*height/H, radius = 3.6*ratio;
+    miniInk.beginPath();
+    miniInk.moveTo(gx, gy-radius);
+    miniInk.lineTo(gx+radius, gy);
+    miniInk.lineTo(gx, gy+radius);
+    miniInk.lineTo(gx-radius, gy);
+    miniInk.closePath();
+    miniInk.lineWidth = 1.4*ratio;
+    miniInk.strokeStyle = '#302915';
+    miniInk.stroke();
+    miniInk.fillStyle = '#ffd476';
+    miniInk.fill();
+  }
+  miniInk.save();
+  miniInk.translate(cx, cy);
+  miniInk.scale(ratio, ratio);
+  miniInk.rotate({up:0, right:Math.PI/2, down:Math.PI, left:-Math.PI/2}[S.dir] || 0);
+  miniInk.beginPath();
+  miniInk.moveTo(0,-4.7);
+  miniInk.lineTo(3.8,3.5);
+  miniInk.lineTo(0,2.1);
+  miniInk.lineTo(-3.8,3.5);
+  miniInk.closePath();
+  miniInk.lineJoin = 'round';
+  miniInk.lineWidth = 2;
+  miniInk.strokeStyle = '#0d3237';
+  miniInk.stroke();
+  miniInk.fillStyle = '#79ffea';
+  miniInk.fill();
+  miniInk.restore();
+}
+
 function setMapView(overview, follow = true) {
   camera.overview = overview;
   camera.follow = follow;
   $('mapOverview').setAttribute('aria-pressed', String(overview));
-  $('mapOverview').textContent = overview ? '近看' : '全圖';
+  $('mapOverview').setAttribute('aria-label', overview ? '收合全圖，回到角色' : '小地圖，展開全圖');
+  $('miniMapCaption').textContent = overview ? '收合全圖' : '小地圖';
   $('mapRecenter').hidden = follow || overview;
   updateMapCamera(performance.now());
 }
 
 function updateMapCamera(now) {
   if (!phoneLayout.matches || !S || !camera.width || !camera.height) return;
-  const w = camera.width, h = camera.height;
+  // Keep the return control clear of the tiles on the expanded map.
+  const w = camera.width, h = camera.overview ? Math.max(1, camera.height - 56) : camera.height;
   const tile = camera.overview ? Math.min(w / W, h / H) : Math.max(44, w / W, h / H);
   const width = W * tile, height = H * tile;
   let left = camera.left, top = camera.top;
@@ -938,9 +1186,11 @@ function updateMapCamera(now) {
   }
   camera.left = left;
   camera.top = top;
+  drawMiniMap(now);
 }
 
 function measureMap() {
+  desktopMapBounds = null;
   camera.width = mapViewport.clientWidth;
   camera.height = mapViewport.clientHeight;
   if (phoneLayout.matches) updateMapCamera(performance.now());
@@ -1043,7 +1293,7 @@ function tapMap(clientX, clientY) {
   target = null;
   let object = objectAtTouch(wx, wy);
   if (S.phase === 'tutorial') {
-    const goal = [[5,5], [7,3], [7,3], null, null, [13,17]][tutorialStep];
+    const goal = miniTutorialGoals[tutorialStep];
     if (!goal) return;
     const [gx, gy] = goal;
     const rectPad = Math.min(1.2, Math.max(0.5, 22 / camera.tile));
