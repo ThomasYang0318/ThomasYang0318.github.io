@@ -139,6 +139,18 @@ export const projectTracks = [
     otherLabel: 'Other software projects',
     otherProjects: [
       {
+        id: 'evacuation-72h',
+        title: 'Evacuation Countdown: 72 Hours',
+        type: 'Disaster preparedness · Browser RPG',
+        description: 'When the evacuation countdown starts, search your apartment and choose what to pack. A heavier bag slows you down on the way to the door.',
+        href: 'evacuation-72h/',
+        linkLabel: 'Play in browser →',
+        image: {
+          src: 'assets/images/projects/software/evacuation-72h.svg',
+          alt: 'A flashlight lights the way through a dark apartment in the game'
+        }
+      },
+      {
         id: 'nebula',
         title: 'Nebula Market',
         type: 'Blockchain product',

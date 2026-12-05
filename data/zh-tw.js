@@ -1,6 +1,11 @@
 // Traditional Chinese copy. English source text is the lookup key.
 // Keep product names, code identifiers, URLs, and media files unchanged.
 export const zhTW = {
+  "Evacuation Countdown: 72 Hours": "撤離倒數：72 小時",
+  "Disaster preparedness · Browser RPG": "防災教育 · 網頁角色扮演遊戲",
+  "When the evacuation countdown starts, search your apartment and choose what to pack. A heavier bag slows you down on the way to the door.": "撤離倒數開始後，在公寓裡尋找物資，決定哪些要放進背包。背包越重，走到大門就越慢。",
+  "Play in browser →": "開始遊戲 →",
+  "A flashlight lights the way through a dark apartment in the game": "遊戲角色用手電筒照亮昏暗公寓裡的走道",
   "Person: Open the personal layer walkthrough": "個人：開啟個人模式功能介紹",
   "Friend: Open the friend layer walkthrough": "朋友：開啟朋友模式功能介紹",
   "Community: Open the community layer walkthrough": "社群：開啟社群模式功能介紹",
