@@ -252,7 +252,21 @@ canvas{box-shadow:0 0 0 1px #52636a,0 12px 30px #050d12a0}
   .touch-map-tools #mapRecenter { position: absolute; bottom: calc(100% + 4px); right: 0; white-space: nowrap; }
 }
 
-</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="eyebrow">CIVIL DEFENSE · SURVIVAL RPG</div><div class="title">撤離倒數：72小時</div><div class="small muted">全民國防教育｜我的防災避難包</div></div></div><div class="top-actions"><button class="ghost" id="sound">音效：關</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div id="coachFloat" class="coach-float" hidden></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span><button id="incidentFlash" class="ghost" hidden>打開手電筒</button></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">遊戲數值，不代表真實健康或生存機率。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal" hidden>人物手帳</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">原型 v0.9｜像素地圖、負重與生存數值皆為遊戲設計；情境與倒數為虛構，不代表真實警報時序。警報響起時應立即避難，不可延誤。教育依據：<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle"></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
+</style><style>
+.intro-audio {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#ece4cf;cursor:pointer;font-size:14px}
+.intro-audio input{width:18px;height:18px;accent-color:#edc782}
+.mix-panel{display:grid;gap:12px;margin-top:14px}
+.mix-panel #mix-master{justify-self:start;min-height:44px;padding:8px 13px}
+.mix-track{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;color:#efe5d1;font-size:15px}
+.mix-track output{color:#f2cd87;font-variant-numeric:tabular-nums}
+.mix-track input{grid-column:1/-1;accent-color:#ecca88;width:100%;height:26px;margin:0;cursor:pointer;touch-action:pan-y}
+.mix-preview{border-top:1px solid #53666a;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mix-preview span{margin-right:auto}
+.mix-preview button{min-height:44px}
+.coaching .top{opacity:1}
+.coaching .top-actions #sound{pointer-events:auto}
+@media(max-width:740px),(pointer:coarse) and (max-width:1100px){.mix-track input{height:44px}.mix-panel{gap:5px}.intro-audio{font-size:15px}}
+</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="eyebrow">CIVIL DEFENSE · SURVIVAL RPG</div><div class="title">撤離倒數：72小時</div><div class="small muted">全民國防教育｜我的防災避難包</div></div></div><div class="top-actions"><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div id="coachFloat" class="coach-float" hidden></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span><button id="incidentFlash" class="ghost" hidden>打開手電筒</button></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">遊戲數值，不代表真實健康或生存機率。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal" hidden>人物手帳</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">原型 v0.9｜像素地圖、負重與生存數值皆為遊戲設計；情境與倒數為虛構，不代表真實警報時序。警報響起時應立即避難，不可延誤。教育依據：<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle"></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
 const $=id=>document.getElementById(id), T=32,W=26,H=19,CAP=14;
 const sceneSurface=$('mapSurface'), sceneContext=sceneSurface.getContext('2d');
@@ -307,7 +321,7 @@ const E=[
 {title:'重新連上世界',hour:60,loc:'relief',npc:'公告欄',text:'通訊逐漸恢復。救濟站提供聯絡管道，也公告下一階段安置資訊。你要怎麼做？',fact:'向官方或可信的人員核對消息，利用預先約定的聯絡方式報平安。',options:[{t:'核對官方公告，聯繫家人',r:'你透過救濟站的通訊協助聯繫家人，確認接下來的安置安排。',d:{comm:30,trust:10},flag:'family'},{t:'協助志工把正確資訊轉告居民',r:'你在能力範圍內協助居民，大家掌握了可靠的下一步資訊。',d:{trust:20,comm:12},flag:'truth'},{t:'轉傳未經查證的熱門訊息',r:'錯誤訊息增加居民困擾。志工提醒你先查證再轉傳。',d:{trust:-20,comm:-5}}]},
 {title:'第72小時',hour:72,loc:'relief',npc:'登記志工',text:'救濟站公告最新安置安排。危機尚未完全結束，但你已度過最初的72小時。',fact:'個人準備、正確應變、公共服務與社區互助，共同提升城鎮韌性。',options:[{t:'確認後續安排，與家人及居民互相報平安',r:'你踏出暫時安置的下一步。最重要的是，大家都知道接下來要去哪裡。',d:{trust:8}},{t:'感謝現場人員，依指引繼續安置',r:'你遵循指引，安心等待後續復原。',d:{trust:4}}]}
 ];
-let S, objects=[], furniture=[], map=[], mode='home', currentEvent=0, target=null, path=[], keys={}, lastMove=0, toastTimer, audioCtx, sound=false, modalType='', tutorialMoved=false, tutorialSearched=false, frame=0, tutorialStep=0;
+let S, objects=[], furniture=[], map=[], mode='home', currentEvent=0, target=null, path=[], keys={}, lastMove=0, toastTimer, modalType='', tutorialMoved=false, tutorialSearched=false, frame=0, tutorialStep=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let anim={x:5,y:4,fromX:5,fromY:4,start:0,end:0}, collectFx=[], recentPickup=null, sceneTimer, lastPhaseMarker='', tutorialRouteKey='',tutorialRoute=[];
 function resetMotion(){resetMapCamera();anim={x:S.px,y:S.py,fromX:S.px,fromY:S.py,start:0,end:0};collectFx=[];recentPickup=null;tutorialRouteKey='';}
@@ -496,10 +510,522 @@ function tutorMove(){if(S.phase!=='tutorial')return;if(tutorialStep===0&&S.px===
 function pickup(o){if(!o?.items?.length||!['prep','tutorial'].includes(S.phase))return;if(S.phase==='tutorial'&&(tutorialStep!==2||o.id!==TRAIN_ITEM)){toast('先完成目前教學步驟。');return}if(!near(o)){toast('請先靠近物品。');return}let k=o.items[0];if(capacity()+ITEMS[k].w>CAP){toast('背包空間不足，請先丟棄物品。');return}S.bag.push(k);pickupAnimation(k,o);o.items.shift();hoverId=null;playCue('pickup');log(`拾取 ${ITEMS[k].n}`);toast(`取得 ${ITEMS[k].n} · ${ITEMS[k].w} 格`);if(S.phase==='tutorial')advance(3);else renderUI()}
 function base_renderUI(){const phase=S.phase, chapter=$('chapter');chapter.textContent=phase==='tutorial'?'序章 · 操作教學':phase==='prep'?'第一章 · 緊急整備':phase==='end'?'終章 · 防災回顧':mode==='home'?'第二章 · 警報響起':mode==='basement'?'第二章 · 地下避難':'第三章 · 臨時安置';$('location').textContent=mode==='home'?'自家公寓・三房兩廳':mode==='basement'?'地下避難空間':'社區救濟站';$('timerLabel').textContent=phase==='prep'?'整備剩餘時間':phase==='story'?'模擬生存時間':'整備演練';$('timer').textContent=phase==='prep'?`${String(Math.floor(S.seconds/60)).padStart(2,'0')}:${String(S.seconds%60).padStart(2,'0')}`:phase==='story'?`H + ${String(E[currentEvent]?.hour||0).padStart(2,'0')}`:phase==='end'?'72 H':'--:--';$('timer').classList.toggle('urgent',phase==='prep'&&S.seconds<=10);document.querySelector('.maphead').classList.toggle('prep-urgent',phase==='prep'&&S.seconds<=15);const status=$('sceneStatus');status.hidden=!(phase==='prep'||phase==='story'&&mode!=='home');const marker=phase==='prep'?(S.seconds>45?'整備中｜19:42':S.seconds>30?'緊急消息｜19:43':S.seconds>15?'家人來訊｜19:43':S.seconds>5?'電力不穩｜注意時間':'整備即將結束'):mode==='basement'?'地下避難｜等候指示':'救濟站｜依指示安置';if(marker!==lastPhaseMarker){status.innerHTML=`<b>${marker}</b>`;lastPhaseMarker=marker;}$('capacity').textContent=`${capacity()} / ${CAP} 格`;$('bagBar').style.width=`${capacity()/CAP*100}%`;$('stats').innerHTML=stages.map(s=>`<div class="stat"><span>${s.n}</span><div class="track"><div class="bar" style="width:${S.stats[s.k]}%"></div></div><span>${S.stats[s.k]}</span></div>`).join('');$('inventory').innerHTML=S.bag.map((k,i)=>`<button class="slot filled ${recentPickup?.k===k&&i===S.bag.length-1&&performance.now()-recentPickup.time<480?'just-picked':''}" data-bag="${i}" aria-label="${ITEMS[k].n}"><img class="item-icon" src="${ICONS[k]}" alt=""><b>${ITEMS[k].n}</b><em>${ITEMS[k].w}格</em></button>`).join('')+Array.from({length:Math.max(0,9-S.bag.length)},()=>'<div class="slot">·</div>').join('');$('bagHint').textContent=phase==='tutorial'||phase==='prep'?'點擊物品查看；整備時可丟棄。':'避難後不能返回住宅搜集物資。';$('log').innerHTML=S.log.length?S.log.map(t=>`<p>${t}</p>`).join(''):'<p>等待你的第一個行動。</p>';$('startprep').style.display=phase==='tutorial'?'inline-block':'none';$('startprep').disabled=phase==='tutorial'&&tutorialStep!==6;$('startprep').textContent='開始60秒挑戰';$('finishprep').style.display=phase==='prep'?'inline-block':'none';let o=nearest();let a=getActive();$('interact').disabled=!o||!['tutorial','prep','story'].includes(phase);$('interact').classList.toggle('active',!!o);$('hint').innerHTML=phase==='tutorial'?(!tutorialMoved?' <b>01</b> 移動：方向鍵／WASD／點擊地圖。':!tutorialSearched?' <b>02</b> 靠近黃色驚嘆號，再按 E 或點擊家具搜尋。':' <b>03</b> 教學完成！按「開始倒數」進入正式整備。'):phase==='prep'?(o?.items?.length?`<b>E</b> 拾取：${ITEMS[o.items[0]].n} · ${ITEMS[o.items[0]].w} 格`:'<b>任務</b> 搜集適當物資；背包容量有限，選好可提前完成。'):phase==='story'?(o?`<b>E</b> 與 ${o.n} 互動，繼續故事。`:`<b>前往</b> ${a?.n||'任務地點'}（黃色驚嘆號）｜${E[currentEvent]?.title||''}`):'本局結束，查看回顧或重新挑戰。';const isT=phase==='tutorial';$('tutorialBar').hidden=!isT;if(isT){$('stepnum').textContent=`${String(tutorialStep+1).padStart(2,'0')}/07`;$('stepTitle').textContent=STEPS[tutorialStep][0];$('stepCopy').textContent=STEPS[tutorialStep][1];$('stepDots').innerHTML=STEPS.map((_,i)=>`<i class="${i<=tutorialStep?'on':''}"></i>`).join('');$('hint').innerHTML=`<b>練習</b> ${STEPS[tutorialStep][1]} · 不計時`;$('startprep').style.display=tutorialStep===6?'inline-block':'none'}$('interact').textContent=phase==='story'?'E｜對話':'E｜拾取';$('interact').classList.toggle('focus-control',isT&&tutorialStep===2);$('startprep').classList.toggle('focus-control',isT&&tutorialStep===6);document.querySelector('.dpad').classList.toggle('focus-control',isT&&[0,1,5].includes(tutorialStep));const bagPanel=document.querySelector('.bag-panel');bagPanel.classList.toggle('focus-control',isT&&[3,4].includes(tutorialStep));bagPanel.classList.toggle('tutorial-bag',isT&&[3,4].includes(tutorialStep));document.querySelectorAll('[data-dir]').forEach(b=>b.disabled=isT&&![0,1,5].includes(tutorialStep));document.querySelectorAll('[data-bag]').forEach(b=>b.disabled=isT&&![3,4].includes(tutorialStep));}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400)}
-function beep(freq=420,dur=.12){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch{}}
-function playCue(name){if(!sound)return;const cues={pickup:[[660,.06,0],[880,.09,65]],notify:[[440,.12,0],[550,.16,150]],count:[[330,.06,0]],alert:[[240,.15,0],[360,.18,220]],step:[[500,.06,0],[625,.08,75]],arrival:[[392,.12,0],[494,.12,140],[587,.14,280]]};for(const [f,d,t] of cues[name]||[])setTimeout(()=>beep(f,d),t);}
-function openDialog(html,type='general'){modalType=type;$('dialog').classList.remove('death');$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').focus()}
-function closeDialog(){modalType='';$('overlay').hidden=true;$('dialog').innerHTML=''}
+// Original four-part chip arrangements. Each row is one 4/4 bar in MML:
+// melody / answering voice / triangle bass / noise. Rests leave room for game cues.
+const CHIP_SCORES = {
+  home: chipScore(78, 'soft', [
+    ['o4 r8 a8 b4 f#4 e8 r8', 'o4 d2 r2',                 'o3 d2 a4 r4'],
+    ['o4 f#4 e8 d8 r4 a4',    'o4 r4 d4 c#4 r4',           'o2 b2 o3 f#2'],
+    ['o4 r8 g8 a4 d4 b8 a8',  'o4 b2 r4 g4',               'o2 g2 o3 d4 r4'],
+    ['o4 e2 r4 c#4',          'o4 a4 r4 e2',               'o2 a2 e4 a4'],
+    ['o4 r8 a8 b4 o5 d4 o4 a4','o4 f#2 r2',                'o3 f#2 a4 r4'],
+    ['o4 g4 e4 r4 d4',        'o4 b4 r4 g2',               'o2 g2 o3 d4 r4'],
+    ['o4 f#4. e8 d4 c#4',     'o4 r4 g4 a4 g4',            'o3 e2 o2 a2'],
+    ['o4 d2. r4',             'o4 a4 f#4 e4 r4',           'o3 d2 a4 r4']
+  ]),
+  prep: chipScore(112, 'pulse', [
+    ['o4 r4 a8 b8 f#4 r4',      'o4 r8 c#8 r4 r8 c#8 e8 r8',  'o3 f#4 r8 f#8 c#4 f#4', 'o5 r4 n8 r8 r4 n8 r8'],
+    ['o4 r8 f#8 e4 c#4 r4',     'o3 r8 a8 o4 c#8 r8 e4 r4',   'o3 d4 r8 d8 a4 d4',    'o5 r4 n8 r4 r8 n8 r8'],
+    ['o4 r4 a8 b8 d4 e4',       'o4 r8 d8 r4 r8 d8 f#8 r8',   'o2 b4 r8 b8 o3 f#4 d4','o5 r4 n8 r8 r4 n8 r8'],
+    ['o4 f#8 e8 c#4 r2',        'o4 r8 e8 r4 c#8 e8 g#8 r8',  'o3 c#4 r8 c#8 g#4 e4', 'o5 r4 n8 r8 r8 n8 r8 n8'],
+    ['o4 a8 r8 b4 c#8 e8 r4',   'o4 c#4 r8 e8 r4 c#4',       'o3 f#4 r8 f#8 c#4 f#4','o5 r4 n8 r8 r4 n8 r8'],
+    ['o4 d4 c#8 a8 r4 e4',      'o3 a8 o4 d8 r4 f#8 r8 e8 r8','o3 d4 r8 d8 a4 f#4',   'o5 r4 n8 r8 r4 n8 r8'],
+    ['o4 b4 r8 a8 f#4 d4',      'o4 r8 d8 r8 f#8 r4 d4',     'o2 b4 r8 b8 o3 f#4 e4','o5 r4 n8 r8 r4 n8 r8'],
+    ['o4 c#4 e8 r8 r2',         'o3 g#8 o4 c#8 e4 r2',       'o3 c#4 r4 c#4 r4',     'o5 r4 n8 r8 r2']
+  ]),
+  escape: chipScore(94, 'pulse', [
+    ['o4 r8 a8 b4 f4 e4',       'o4 d2 r2',               'o3 d4. a8 r4 d4', 'o4 r4 r8 n8 r2'],
+    ['o4 d4 r4 r8 a8 g4',       'o4 r4 c4 d4 r4',         'o2 f2 o3 c4 r4'],
+    ['o4 e8 g8 a2 r4',          'o4 c2 r4 g4',            'o3 c4. g8 r4 c4', 'o4 r4 r8 n8 r2'],
+    ['o4 r4 g4 d4 r4',          'o3 b4 r4 o4 d4 f4',      'o2 g2 o3 d4 r4'],
+    ['o4 r8 a8 b4 o5 d4 o4 a4', 'o4 f2 r2',               'o3 d4. a8 r4 d4', 'o4 r4 r8 n8 r2'],
+    ['o4 g4 f8 e8 r4 c4',       'o4 e4 r4 c2',            'o3 c2 g4 r4'],
+    ['o4 d4 f4 a4 g4',          'o4 r4 d4 c4 r4',         'o2 a4. o3 e8 r4 c4','o4 r4 r8 n8 r2'],
+    ['o4 e4 c#4 r2',            'o4 a2 r2',               'o2 a2 e4 r4']
+  ]),
+  shelter: chipScore(70, 'soft', [
+    ['o4 r4 a8 b8 g2',        'o4 d2 r2',            'o2 g2 o3 d2'],
+    ['o4 e4. d8 b4 r4',       'o4 b2 r2',            'o3 e2 o2 b4 r4'],
+    ['o4 r4 g8 a8 e4 d4',     'o4 e2 r4 g4',         'o3 c2 g2'],
+    ['o4 f#2 r2',             'o4 d4 r4 a2',          'o3 d2 a4 r4'],
+    ['o4 r4 a8 b8 o5 d2',     'o4 g2 r2',            'o2 b2 o3 d2'],
+    ['o4 b4 a8 g8 e2',        'o4 e2 r4 g4',         'o3 c2 g4 r4'],
+    ['o4 d4 g8 a8 f#2',       'o4 r4 e4 d2',         'o2 a2 o3 d2'],
+    ['o4 g2. r4',             'o4 b4 a4 g4 r4',      'o2 g2 o3 d4 r4']
+  ]),
+  ending: chipScore(76, 'soft', [
+    ['o4 r8 a8 b4 o5 d2',     'o4 f#2 a4 r4',       'o3 d2 a4 r4'],
+    ['o5 c#4 o4 a4 f#4 r4',   'o4 d2 r4 f#4',       'o2 b2 o3 f#2'],
+    ['o4 g4 a8 b8 o5 e2',     'o4 b2 r4 g4',        'o2 g2 o3 d2'],
+    ['o5 d4 c#8 o4 b8 a2',    'o4 e4 r4 g2',        'o2 a2 o3 e4 r4'],
+    ['o4 a8 b8 o5 d4 f#4 e4', 'o4 a2 r2',           'o3 f#2 a4 r4'],
+    ['o5 d4 o4 b4 a2',        'o4 g4 r4 d2',        'o2 g2 o3 d2'],
+    ['o4 g4 e4 f#4 c#4',      'o4 r4 d4 e2',        'o3 e2 o2 a2'],
+    ['o4 d2. r4',             'o4 a4 f#4 d4 r4',    'o3 d2. r4']
+  ]),
+  loss: chipScore(60, 'soft', [
+    ['o4 r4 a4 f4 e4',  'o4 d2 r2',          'o3 d2. r4'],
+    ['o4 d2. r4',       'o3 a2 r2',          'o2 b-2. r4'],
+    ['o4 r4 f4 e4 c4',  'o3 a2 r2',          'o2 f2. r4'],
+    ['o4 d2 r2',        'o3 a4 e4 r2',       'o2 a2. r4']
+  ])
+};
+
+function chipScore(bpm, melodyWave, parts) {
+  const waves = [melodyWave, melodyWave === 'pulse' ? 'soft' : 'pulse', 'triangle', 'noise'];
+  const levels = [0.42, 0.16, 0.53, 0.17];
+  const gates = [0.83, 0.72, 0.85, 0.13];
+  const pitches = {c:0, d:2, e:4, f:5, g:7, a:9, b:11};
+  const bars = parts.map(strings => {
+    const beats = Array.from({length:8}, () => []);
+    strings.forEach((part, channel) => {
+      let octave = 4, beat = 0;
+      for (const token of part.split(/\s+/)) {
+        if (token.startsWith('o')) { octave = Number(token.slice(1)); continue; }
+        const [, note, accidental, length, dot] = /^([a-grn])([#-]?)([1248])(\.?)$/.exec(token);
+        const duration = (8 / Number(length)) * (dot ? 1.5 : 1);
+        if (note !== 'r') {
+          const pitch = 12 * (octave + 1) + (pitches[note] ?? 0)
+            + (accidental === '#' ? 1 : accidental === '-' ? -1 : 0);
+          beats[beat].push([waves[channel], pitch, duration * gates[channel], levels[channel]]);
+        }
+        beat += duration;
+      }
+      if (beat !== 8) throw new Error('Expected eight eighth notes: ' + part);
+    });
+    return beats;
+  });
+  return {bpm, bars};
+}
+
+function scoreBeat(name, step, voice) {
+  const {bars} = CHIP_SCORES[name];
+  const bar = bars[Math.floor(step / 8) % bars.length];
+  for (const note of bar[step % 8]) voice(...note);
+}
+
+// One-shot cues: [wave, MIDI note, duration in seconds, level, optional delay, optional ending pitch].
+const CHIP_CUES = {
+  pickup:   [['soft',78,.055,.53], ['pulse',85,.115,.40,.072]],
+  drop:     [['soft',70,.10,.41,0,63], ['noise',64,.027,.23,.098], ['triangle',55,.10,.48,.10]],
+  bag:      [['noise',75,.028,.25], ['triangle',65,.075,.42,.030], ['soft',70,.050,.29,.096]],
+  decision: [['triangle',62,.095,.50], ['soft',69,.15,.38,.085]],
+  step:     [['soft',74,.062,.30], ['triangle',81,.060,.36,.07]],
+  notify:   [['soft',73,.085,.45], ['soft',80,.14,.43,.15]],
+  count:    [['noise',81,.012,.24], ['pulse',76,.058,.45]],
+  alert:    [['triangle',50,.17,.64], ['pulse',63,.095,.44], ['soft',62,.18,.48,.21]],
+  arrival:  [['triangle',57,.23,.52], ['soft',66,.085,.43,.048], ['soft',69,.084,.43,.16], ['soft',74,.20,.46,.275]],
+  ending:   [['triangle',62,.36,.48], ['soft',69,.105,.48,.06], ['soft',71,.11,.44,.21], ['pulse',78,.24,.36,.38]],
+  loss:     [['triangle',50,.35,.43], ['soft',69,.14,.30,.035], ['soft',65,.18,.27,.20], ['triangle',62,.28,.36,.39]]
+};
+function cueNotes(name, voice) {
+  for (const note of CHIP_CUES[name] || []) voice(...note);
+}
+
+// One audio clock for the score, UI effects and short character phrases.
+const gameAudio = (() => {
+  const key = 'evac72-audio-v1';
+  const prefs = {muted:false, music:55, effects:75, voice:70};
+  const levels = {music:.33, effects:.43, voice:.42};
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved && typeof saved.muted === 'boolean') prefs.muted = saved.muted;
+    for (const bus of Object.keys(levels)) {
+      if (Number.isFinite(saved?.[bus])) prefs[bus] = Math.min(100, Math.max(0, saved[bus]));
+    }
+  } catch {} // Private browsing can disable persistent storage.
+
+  let context, master, duck, noise;
+  const buses = {}, waves = {};
+  const notes = {music:new Set(), effects:new Set(), voice:new Set()};
+  let playing = false, track = '', timer = 0, step = 0, nextTime = 0;
+  let lastPickup = -10, foregroundUntil = 0;
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(prefs)); } catch {}
+  }
+
+  function chipWave(duty, softness) {
+    const real = new Float32Array(25), imag = new Float32Array(25);
+    for (let h = 1; h < real.length; h++) {
+      const angle = 2 * Math.PI * duty * h;
+      const divisor = Math.PI * h * (1 + softness*h*h);
+      real[h] = Math.sin(angle) / divisor;
+      imag[h] = (1 - Math.cos(angle)) / divisor;
+    }
+    return context.createPeriodicWave(real, imag);
+  }
+
+  function gainTo(node, value, time = .014) {
+    const now = context.currentTime;
+    node.gain.cancelScheduledValues(now);
+    node.gain.setTargetAtTime(value, now, time);
+  }
+
+  function applyLevels() {
+    if (!context) return;
+    gainTo(master, prefs.muted || document.hidden ? 0 : .88);
+    for (const bus of Object.keys(buses)) {
+      gainTo(buses[bus], levels[bus] * prefs[bus] / 100);
+    }
+  }
+
+  function initialize() {
+    if (context) return true;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return false;
+    try {
+      context = new Audio();
+      master = context.createGain();
+      master.gain.value = 0;
+      master.connect(context.destination);
+      duck = context.createGain();
+      duck.connect(master);
+      for (const name of Object.keys(levels)) {
+        const bus = context.createGain();
+        bus.gain.value = levels[name] * prefs[name] / 100;
+        const tone = context.createBiquadFilter();
+        tone.type = 'lowpass';
+        tone.frequency.value = name === 'music' ? 3450 : 4250;
+        tone.Q.value = .65;
+        bus.connect(tone);
+        tone.connect(name === 'music' ? duck : master);
+        buses[name] = bus;
+      }
+      waves.pulse = chipWave(.25, .001);
+      waves.soft = chipWave(.5, .025);
+      noise = context.createBuffer(1, Math.ceil(context.sampleRate * .5), context.sampleRate);
+      const samples = noise.getChannelData(0);
+      let seed = 0x581391;
+      for (let i=0; i<samples.length; i++) {
+        seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+        samples[i] = seed / 2147483648 - 1;
+      }
+      context.onstatechange = () => {
+        if (context.state === 'running') sync();
+        else if (context.state === 'interrupted' || document.hidden) silence();
+      };
+      applyLevels();
+      return true;
+    } catch {
+      if (context) context.close().catch(() => {});
+      context = null;
+      return false;
+    }
+  }
+
+  function emit(bus, wave, midi, length, level, start, endMidi) {
+    if (!(length > 0 && level > 0)) return;
+    const frequency = pitch => 440 * Math.pow(2, (pitch-69) / 12);
+    const end = start + length;
+    const envelope = context.createGain();
+    let source, filter;
+    if (wave === 'noise') {
+      source = context.createBufferSource();
+      source.buffer = noise;
+      source.loop = true;
+      filter = context.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = .85;
+      filter.frequency.value = Math.max(180, Math.min(6000, frequency(midi)));
+      source.connect(filter);
+      filter.connect(envelope);
+    } else {
+      source = context.createOscillator();
+      if (wave === 'triangle') source.type = 'triangle';
+      else source.setPeriodicWave(waves[wave] || waves.soft);
+      source.frequency.setValueAtTime(frequency(midi), start);
+      if (Number.isFinite(endMidi)) source.frequency.exponentialRampToValueAtTime(frequency(endMidi), end);
+      source.connect(envelope);
+    }
+    const peak = Math.max(.001, Math.min(1, level));
+    const attack = Math.min(.008, length*.22), release = Math.min(.045, length*.42);
+    envelope.gain.setValueAtTime(0,start);
+    envelope.gain.linearRampToValueAtTime(peak,start+attack);
+    envelope.gain.linearRampToValueAtTime(peak*.78,end-release);
+    envelope.gain.exponentialRampToValueAtTime(.0001,end);
+    envelope.connect(buses[bus]);
+    const note = {source,envelope};
+    notes[bus].add(note);
+    source.onended = () => {
+      source.disconnect();
+      if (filter) filter.disconnect();
+      envelope.disconnect();
+      notes[bus].delete(note);
+    };
+    source.start(start);
+    source.stop(end+.009);
+  }
+
+  function stopNotes(bus) {
+    if (!context) return;
+    const now = context.currentTime;
+    for (const {source,envelope} of notes[bus]) {
+      envelope.gain.cancelScheduledValues(now);
+      envelope.gain.setTargetAtTime(0, now, .003);
+      try { source.stop(now+.014); } catch {}
+    }
+    notes[bus].clear();
+  }
+
+  function stopTalk() {
+    stopNotes('voice');
+    foregroundUntil = 0;
+    if (duck) gainTo(duck, 1, .06);
+  }
+
+  function stopScore() {
+    clearInterval(timer);
+    timer = 0;
+    track = '';
+    stopNotes('music');
+  }
+
+  function silence() {
+    stopScore();
+    stopTalk();
+    stopNotes('effects');
+  }
+
+  function wake() {
+    if (!playing || document.hidden || prefs.muted || !initialize()) return;
+    applyLevels();
+    if (context.state !== 'running') context.resume().then(sync, () => {});
+    else sync();
+  }
+
+  function start() {
+    playing = true;
+    wake();
+  }
+
+  function enterTitle() {
+    playing = false;
+    silence();
+  }
+
+  function scene() {
+    if (S.phase === 'end') return ['未能抵達明天','下一站：醫療照護'].includes(S.outcome) ? 'loss' : 'ending';
+    if (S.phase === 'tutorial') return 'home';
+    if (S.phase === 'prep') return 'prep';
+    if (S.phase === 'evacuate' || mode === 'hall' || mode === 'stairs') return 'escape';
+    if (mode === 'final') return 'ending';
+    return 'shelter';
+  }
+
+  function schedule() {
+    if (!track || context.state !== 'running' || document.hidden || prefs.muted) return;
+    const now = context.currentTime;
+    const beat = 30 / CHIP_SCORES[track].bpm;
+    if (nextTime < now) nextTime = now+.012;
+    while (nextTime <= now+.13) {
+      const at = nextTime;
+      scoreBeat(track, step, (wave,midi,duration,amplitude,offset=0,endMidi=null) =>
+        emit('music',wave,midi,duration*beat,amplitude,at+offset*beat,endMidi));
+      nextTime += beat;
+      step = (step+1) % (CHIP_SCORES[track].bars.length*8);
+    }
+  }
+
+  function sync() {
+    if (!S || !playing || !context || context.state !== 'running' || document.hidden || prefs.muted || !prefs.music) {
+      if (track) stopScore();
+      return;
+    }
+    const desired = scene();
+    if (desired === track) return;
+    stopScore();
+    track = desired;
+    step = 0;
+    nextTime = context.currentTime+.025;
+    schedule();
+    timer = setInterval(schedule,35);
+  }
+
+  function audible(bus) {
+    return playing && context && !document.hidden && !prefs.muted && prefs[bus] > 0;
+  }
+
+  function cue(name) {
+    if (!audible('effects') || context.state === 'interrupted') return;
+    const now = context.currentTime;
+    if (name === 'pickup') lastPickup = now;
+    if (name === 'step' && now-lastPickup < .15) return;
+    cueNotes(name,(wave,midi,sec,amp,delay=0,endMidi=null) =>
+      emit('effects',wave,midi,sec,amp,now+.008+delay,endMidi));
+  }
+
+  function talk(speaker, text, options={}) {
+    if (!audible('voice') || context.state !== 'running' || !text) return;
+    const now = context.currentTime;
+    if (options.ambient && now < foregroundUntil) return;
+    stopTalk();
+    let end = now;
+    speakChipLine(speaker,text,(wave,midi,sec,amp,delay=0,endMidi=null) => {
+      const at = now+.012+delay;
+      end = Math.max(end,at+sec);
+      emit('voice',wave,midi,sec,amp*(options.ambient ? .69 : 1),at,endMidi);
+    });
+    if (end > now) {
+      if (!options.ambient) foregroundUntil = end;
+      gainTo(duck,options.ambient ? .72 : .48,.018);
+      duck.gain.setTargetAtTime(1,end,.085);
+    }
+  }
+
+  function setMuted(muted) {
+    prefs.muted = muted;
+    save();
+    if (muted) { applyLevels(); silence(); }
+    else wake();
+    reflectAudioControls();
+  }
+
+  function setLevel(bus, value) {
+    if (!(bus in levels)) return;
+    prefs[bus] = Math.min(100, Math.max(0, Number(value)||0));
+    save();
+    if (!prefs[bus]) {
+      if (bus === 'voice') stopTalk();
+      else stopNotes(bus);
+    }
+    applyLevels();
+    sync();
+    reflectAudioControls();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      silence();
+      if (context) {
+        applyLevels();
+        context.suspend().catch(() => {});
+      }
+    } else wake();
+  });
+  window.addEventListener('pagehide', () => {
+    silence();
+    if (context) context.suspend().catch(() => {});
+  });
+  window.addEventListener('pageshow', wake);
+  function recover() {
+    if (playing && context && context.state !== 'running' && !prefs.muted) wake();
+  }
+  document.addEventListener('pointerup',recover,{capture:true,passive:true});
+  document.addEventListener('keydown',recover,true);
+  return {prefs,start,enterTitle,sync,talk,stopTalk,cue,setLevel,setMuted};
+})();
+
+const mixLabels = {music:'背景音樂', effects:'遊戲音效', voice:'角色電子音'};
+
+function reflectAudioControls() {
+  const values = gameAudio.prefs;
+  $('sound').textContent = values.muted ? '聲音設定（靜音）' : '聲音設定';
+  if ($('introAudio')) $('introAudio').checked = !values.muted;
+  if (!$('mix-master')) return;
+  $('mix-master').textContent = values.muted ? '全部靜音中・開啟聲音' : '聲音已開啟・全部靜音';
+  $('mix-master').setAttribute('aria-pressed', String(values.muted));
+  for (const name of Object.keys(mixLabels)) {
+    $('mix-'+name).value = values[name];
+    $('mix-level-'+name).textContent = values[name]+'%';
+  }
+  $('dialog').querySelectorAll('[data-try-voice]').forEach(button => {
+    button.disabled = values.muted || values.voice === 0;
+  });
+}
+
+function openAudioSettings() {
+  const sliders = Object.entries(mixLabels).map(([name,label]) =>
+    '<label class="mix-track" for="mix-'+name+'"><span>'+label+'</span>' +
+    '<output id="mix-level-'+name+'" for="mix-'+name+'"></output>' +
+    '<input id="mix-'+name+'" data-mix="'+name+'" type="range" min="0" max="100" step="1"></label>'
+  ).join('');
+  openDialog('<h2 id="dialogTitle">聲音設定</h2><div class="mix-panel"><button id="mix-master" aria-label="全部靜音" type="button"></button>'+
+    sliders+'<div class="mix-preview"><span>試聽角色</span><button data-try-voice="manager">周管理員</button><button data-try-voice="kid">小晴</button></div></div>'+
+    '<div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>','audio');
+  reflectAudioControls();
+  $('mix-master').onclick = () => gameAudio.setMuted(!gameAudio.prefs.muted);
+  for (const input of $('dialog').querySelectorAll('[data-mix]')) {
+    input.oninput = () => gameAudio.setLevel(input.dataset.mix, input.value);
+    if (input.dataset.mix === 'effects') input.onchange = () => playCue('pickup');
+  }
+  for (const button of $('dialog').querySelectorAll('[data-try-voice]')) {
+    button.onclick = () => gameAudio.talk(button.dataset.tryVoice, button.dataset.tryVoice === 'kid' ? '你看見我的熊了嗎？' : '大家都到了嗎？');
+  }
+}
+
+document.addEventListener('change',event => {
+  if (event.target.id === 'introAudio') gameAudio.setMuted(!event.target.checked);
+});
+
+function playCue(name){gameAudio.cue(name)}
+
+// Narrow pulse, mellow triangle and short vowel glides give each resident a recognizable voice.
+const chipSpeakers = {
+  manager:   { wave: 'soft',     pitch: 56, pace: .117, glide: -1.8 },
+  uncle:     { wave: 'triangle', pitch: 50, pace: .142, glide: -2.7 },
+  aunt:      { wave: 'soft',     pitch: 65, pace: .091, glide:  1.2 },
+  kid:       { wave: 'pulse',    pitch: 74, pace: .082, glide:  2.3 },
+  gamer:     { wave: 'pulse',    pitch: 61, pace: .086, glide: -1.3 },
+  volunteer: { wave: 'triangle', pitch: 64, pace: .109, glide: -1.0 },
+  nurse:     { wave: 'soft',     pitch: 69, pace: .101, glide: -1.6 },
+  reg:       { wave: 'triangle', pitch: 60, pace: .099, glide:  1.8 },
+  supply:    { wave: 'pulse',    pitch: 57, pace: .122, glide:  1.0 }
+};
+
+function speakChipLine(speakerId, text, voice) {
+  const tone = chipSpeakers[speakerId];
+  if (!tone || !text) return;
+  const rises = /[？?][。！!？?]*$/.test(text.trim());
+  const units = Array.from(text.trim());
+  const spokenUnits = units.filter(char => /[\p{L}\p{N}]/u.test(char));
+  const limit = Math.min(7, spokenUnits.length);
+  let time = 0, syllable = 0;
+  for (const char of units) {
+    if (syllable >= limit || time > .84) break;
+    if (!/[\p{L}\p{N}]/u.test(char)) {
+      if (syllable && /[，、,。!！…？?]/.test(char)) time += char === '…' ? .035 : .076;
+      continue;
+    }
+    const shape = char.codePointAt(0) % 5;
+    const pitch = tone.pitch + [0, 2, -2, 3, -1][shape];
+    const last = syllable + 1 === limit;
+    const length = tone.pace * (last ? .88 : .49 + .055 * shape);
+    const endPitch = last ? (rises ? tone.pitch + 4 : tone.pitch - 2) : pitch + tone.glide;
+    voice(tone.wave, pitch, length, syllable % 3 === 0 ? .48 : .34, time, endPitch);
+    time += tone.pace * (.88 + .08 * shape);
+    syllable++;
+  }
+}
+
+// Typeset direct speech carries sentence punctuation inside its quotes. The shorter
+// unpunctuated quotation here is spoken aloud; most others are notes, labels or texts.
+function playQuotedDialogue(speaker, questId, prose) {
+  const quotes = Array.from(prose.matchAll(/「([^」]+)」/g), match => match[1]);
+  const words = quotes.find(line => /[。？！?!…]$/.test(line) || line === '路上小心');
+  if (!words) return;
+  // Some scenes are hosted by a different resident (or by the notice board).
+  if (questId === 'rumor') speaker = 'gamer';
+  if (questId === 'sharedNeighbors') speaker = 'uncle';
+  if (questId === 'sharedLetters') speaker = 'kid';
+  if (questId === 'sharedStock' && prose.includes('美霞阿姨說')) speaker = 'supply';
+  if (chipSpeakers[speaker]) gameAudio.talk(speaker, words);
+}
+
+function playNearbyDialogue(bubble, part, actor, line, pos) {
+  if (bubble.voicedPart === part || document.hidden || $('touchDrawer').open) return;
+  if (worldDistance(actor, {x:S.px, y:S.py}) > 5) return;
+  if (phoneLayout.matches) {
+    const x = camera.left + (pos.x + .5) * camera.tile;
+    const y = camera.top + pos.y * camera.tile;
+    if (x < 0 || x > camera.width || y < 0 || y > camera.height) return;
+  }
+  bubble.voicedPart = part;
+  gameAudio.talk(actor.id, line, {ambient:true});
+}
+
+function openDialog(html,type='general',speaker=null,questId=null){gameAudio.stopTalk();modalType=type;$('dialog').classList.remove('death');$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').focus();if(speaker)playQuotedDialogue(speaker,questId,$('dialog').querySelector(':scope > p')?.textContent||'')}
+function closeDialog(){gameAudio.stopTalk();modalType='';$('overlay').hidden=true;$('dialog').innerHTML=''}
 function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，城市和平常一樣。手機放在書桌上，窗外的機車聲不斷。</p><p>今晚，一則突如其來的整備通知，將打亂你的日常。</p><div class="notice">本作是虛構的全民防衛動員情境。倒數是遊戲機制；現實應平時備妥避難包，正式警報響起後立即避難。</div><p class="caption">先在房子裡練習移動與搜集物品，不會開始倒數。</p><div class="foot"><button class="primary" data-action="tutorial">進入家中｜開始教學</button></div>`,'intro')}
 function help(){openDialog(`<div class="eyebrow">操作指南</div><h2 id="dialogTitle">如何遊玩</h2><p>① 使用 WASD、方向鍵、下方方向控制或點擊地圖移動。</p><p>② 靠近地上的可視化物品，按 E 或點擊物品即可拾取；黃色驚嘆號用於劇情 NPC。</p><p>③ 物資占用不同背包格數；整備時可點選背包物品丟棄。</p><p>④ 警報後，依官方指引避難，前往地圖標記的 NPC 觸發故事。</p><p>⑤ 物品會解鎖特定行動，缺少道具仍可求助。</p><div class="notice">倒數期間開啟說明或背包不會暫停時間。</div><div class="foot"><button data-action="close">返回遊戲</button></div>`,'help')}
 function startPrep(){if(S.phase!=='tutorial'||tutorialStep!==6)return;closeDialog();S.bag=[];S.stats={health:100,energy:85,comm:35,trust:0};S.log=[];S.flags={};S.decisions=[];setMap('home');S.phase='prep';S.seconds=60;S.deadline=performance.now()+60000;renderUI();log('19:42｜虛構緊急整備通知，開始60秒挑戰。');toast('緊急整備通知｜做好準備，留意後續官方消息');playCue('notify')}
@@ -604,7 +1130,7 @@ const oldSetMap=base_setMap, oldRender=base_renderUI, oldDrawBase=base_drawBase,
 let activeQuest=null;
 function resetState(){S={phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null};currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';clearTimeout(sceneTimer);$('sceneCurtain').classList.remove('on');setMap('home');renderUI()}
 function addNPCs(arr){for(const n of arr)if(!objects.some(o=>o.id===n.id))objects.push(n)}
-function setMap(m){if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){let groupsByArea={};for(let o of objects){let g=rooms.findIndex(r=>o.x>=r.x&&o.x<r.x+r.w&&o.y>=r.y&&o.y<r.y+r.h);(groupsByArea[g]??=[]).push(o)}for(let grp of Object.values(groupsByArea)){let items=shuffle(grp.map(o=>o.items[0]));grp.forEach((o,i)=>o.items=[items[i]])}addNPCs([portal('exit',13,17,'住宅大門','door')])}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',13,16,'安置集合點','transfer')];furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=13;S.py=13;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',13,17,'安置出口','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=13;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);}resetMotion();bgCache=null;lightCache=null;return}
+function setMap(m){gameAudio.stopTalk();if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){let groupsByArea={};for(let o of objects){let g=rooms.findIndex(r=>o.x>=r.x&&o.x<r.x+r.w&&o.y>=r.y&&o.y<r.y+r.h);(groupsByArea[g]??=[]).push(o)}for(let grp of Object.values(groupsByArea)){let items=shuffle(grp.map(o=>o.items[0]));grp.forEach((o,i)=>o.items=[items[i]])}addNPCs([portal('exit',13,17,'住宅大門','door')])}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',13,16,'安置集合點','transfer')];furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=13;S.py=13;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',13,17,'安置出口','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=13;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);}resetMotion();bgCache=null;lightCache=null;return}
  mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));furniture=[];objects=[];if(m==='hall'){for(let y=1;y<9;y++){map[y][9]='wall';map[y][17]='wall'}for(let x=1;x<25;x++)if(![5,13,21].includes(x))map[9][x]='wall';furniture=[{x:2,y:1,w:5,h:2,t:'bench',col:'#8a9684'},{x:11,y:2,w:5,h:2,t:'table',col:'#8c8575'},{x:22,y:1,w:2,h:2,t:'cabinet',col:'#899b97'},{x:2,y:13,w:4,h:2,t:'bench',col:'#9e947f'},{x:20,y:13,w:4,h:2,t:'bench',col:'#9e947f'}];objects=[person('manager',13,6),portal('elevator',5,7,'電梯','lift'),portal('stairsDoor',21,7,'樓梯入口','stairs')];S.px=13;S.py=16;for(let y=4;y<=6;y++){for(const x of [4,5,20,21])map[y][x]='wall'}}
  else if(m==='stairs'){
   // Two real flights joined by an upper landing, central stairwell is impassable.
@@ -646,7 +1172,7 @@ function renderUI(){oldRender();let p=S.phase;let prep=p==='prep'||p==='evacuate
  if(p==='story'){const cnt=S.done.filter(id=>byID(id)?.loc===mode).length, needed=mode==='basement'?2:mode==='relief'?5:0;$('chapter').textContent=mode==='hall'?'第二章 · 警報之後':mode==='stairs'?'第二章 · 樓梯間':mode==='basement'?'第三章 · 地下避難':mode==='relief'?'第四章 · 城鎮韌性':'終章 · 雨過之後';$('timerLabel').textContent='模擬時間';$('timer').textContent=`H + ${String(Math.floor(S.clock)).padStart(2,'0')}`;$('hint').innerHTML=nearest()?`<b>E</b> 與「${nearest().n}」互動`:`<b>自由探索</b> ${mode==='basement'?'等待解除警報，或自由探索居民故事':mode==='relief'?'自由探索或休息至下一階段安置':mode==='final'?'可直接開啟結局手帳；道別為選擇性故事':'沿安全通道前往下一場景'}`;$('sceneStatus').hidden=false;$('sceneStatus').innerHTML=`<b>${mode==='basement'?(S.clock>=10?'解除警報 · 集合點開放':'等候解除警報 · NPC 故事可選'):mode==='relief'?(S.clock>=70?'安置通知 · 出口開放':'休息或探索 · 人物故事可選'):mode==='final'?'結局手帳已開放 · 道別可選':'沿安全通道撤離'}</b>`;$('interact').disabled=!nearest();$('interact').textContent='E｜互動';$('bagHint').textContent='點物品可查看／使用。用掉的物資會記錄在結局。'}
  if(p==='tutorial'){$('hint').innerHTML=`<b>STEP ${tutorialStep+1}</b> ${STEPS[tutorialStep][1]} · 完成後自動前進`;$('inventory').querySelectorAll('.slot.filled').forEach(el=>el.classList.toggle('coach-hot',tutorialStep===3));$('interact').classList.toggle('coach-hot',tutorialStep===2);$('startprep').classList.toggle('coach-hot',tutorialStep===6)}
  if($('relList')){$('relList').innerHTML=p==='story'||p==='end'?Object.keys(PERSON).filter(k=>!['notice','rest','family'].includes(k)&&(S.relations[k]||S.done.some(id=>byID(id)?.npc===k))).map(k=>`<span class="relchip">${PERSON[k][0]} <b>${['陌生','認識','熟悉','信任','夥伴'][Math.min(4,Math.max(0,Math.ceil((S.relations[k]||0)/2)))]}</b></span>`).join('')||'<span class="small muted">和居民交流，建立關係。</span>':'<span class="small muted">危機之後，選擇會改變人物關係。</span>'}
- $('peopleJournal').hidden=p!=='story';$('wait').hidden=!(p==='story'&&['basement','relief'].includes(mode)&&S.clock<(mode==='basement'?10:70));updateCoach();renderTouchCopy()}
+ $('peopleJournal').hidden=p!=='story';$('wait').hidden=!(p==='story'&&['basement','relief'].includes(mode)&&S.clock<(mode==='basement'?10:70));updateCoach();renderTouchCopy();gameAudio.sync()}
 function startPrep(){if(S.phase!=='tutorial'||tutorialStep!==6)return;closeDialog();S.bag=[];S.stats={health:100,energy:85,comm:35,trust:0};S.log=[];S.flags={};S.decisions=[];S.phase='prep';S.seconds=60;S.deadline=performance.now()+60000;S.steps=0;S.lastStep=0;S.scenario=shuffle(['rain','network','blackout'])[0];S.pool=[...new Set([...coreIDs,'manager','stairsUncle','kidToy','gamer','kidReunion','gamerTrade','auntAfter','volunteer','shoe',...ARC_IDS,...sampleIDs('basement',4,['kidToy','gamer',...(S.scenario==='network'?['offline']:[])]),...sampleIDs('relief',6,['kidReunion','gamerTrade','volunteer',...(S.scenario==='rain'?['rain']:[])])])];setMap('home');renderUI();log('19:42｜緊急整備通知 · 60 秒內拾取物資並走到大門。');toast('倒數開始！記得保留回到大門的時間');playCue('notify')}
 function timeUp(){if(S.phase!=='prep')return;S.seconds=0;S.phase='evacuate';S.late=true;S.flags.late=true;S.readySec=0;S.bagAtAlarm=[...S.bag];changeStats({energy:-12});keys={};path=[];target=null;closeDialog();playCue('alert');log('00:00｜正式警報響起，停止搜集，立即走向出口。');toast('超時！不能再撿道具，立即撤離。');renderUI()}
 function finishPrep(){if(!['prep','evacuate'].includes(S.phase))return;if(!atDoor()){toast('必須先走到大門前。');return}if(S.phase==='prep'&&performance.now()>=S.deadline)timeUp();S.readySec=S.late?0:Math.max(0,Math.ceil((S.deadline-performance.now())/1000));S.packed=[...S.bag];S.phase='story';S.clock=0;S.route.push('住宅');for(const [k,id] of [['shoes','shoe'],['hygiene','hygiene'],['whistle','offline'],['console','gamer'],['laptop','gamer']])if(has(k)&&!S.pool.includes(id))S.pool.push(id);closeDialog();changeStats({energy:S.late?-5:0});setMap('hall');log(S.late?'超時後撤離｜住宅整備挑戰未達成。':`準時撤離｜剩餘 ${S.readySec} 秒，負重 ${capacity()}。`);sceneTransition('五樓 · 警報響起','模擬防空警報 · 停止搜集');playCue('alert');renderUI()}
@@ -679,16 +1205,16 @@ function waitGoal(){return mode==='basement'?10:S.clock<36?36:70}
 function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=isBas?'flash':S.scenario==='rain'?'blanket':S.scenario==='network'?'radio':'flash',alt=gear==='blanket'&&has('jacket')?'jacket':gear;let situation=isBas?'燈光不穩，地下室悶熱，大家等候廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'照明又中斷了一次，工作人員正重新安排休息區。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室的漫長等待':'安靜的夜晚'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p><div class="story-note">可以選擇休息，也可以繼續探索。${has(alt)?`你攜帶了${ITEMS[alt].n}，有機會在這段等待中派上用場。`:''}</div><div class="choices"><button class="choice" data-wait="self" ${w||f?'':'disabled'}><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')||'沒有可用飲食'}</span></button><button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>不需要道具；等候配發會消耗體力</span></button><button class="choice" data-wait="gear" ${has(alt)&&!S.flags.stairInjury?'':'disabled'}><strong>使用${ITEMS[alt].n}，減輕這段等待的困難</strong><span>${S.flags.stairInjury?'傷勢尚未處理，應先接受照護':has(alt)?'保留飲食，消耗少量體力':'背包缺少道具'}</span></button><button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
 function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=isBas?'flash':S.scenario==='rain'?(has('blanket')?'blanket':'jacket'):S.scenario==='network'?'radio':'flash';if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){recordItem('water','長時間等候',true);items.push('water')}if(f){recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='你在現場安排下休息，有需要時得到安全飲水與照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}S.clock=goal;S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
 
-function interactObject(o){if(!o)return;if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}let es=questsFor(o.id);if(es.length===1){showQuest(es[0]);return}if(es.length>1){openDialog(`<div class="eyebrow">${LOC[mode]} · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p class="caption">你想聊什麼？也可以直接離開。</p><div class="choices">${es.map(e=>`<button class="choice" data-quest="${e.id}"><strong>${e.title}</strong></button>`).join('')}</div><div class="foot"><button data-action="close">離開</button></div>`,'npc');return}let done=QUESTS.filter(e=>e.npc===o.id&&S.done.includes(e.id));let line=characterIdle(o.id,done);openDialog(`<div class="eyebrow">${LOC[mode]}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">離開</button></div>`,'npc')}}
+function interactObject(o){if(!o)return;if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}let es=questsFor(o.id);if(es.length===1){showQuest(es[0]);return}if(es.length>1){openDialog(`<div class="eyebrow">${LOC[mode]} · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p class="caption">${chipSpeakers[o.id]?'「你想聊什麼？」':'請選擇要查看的主題。'}</p><div class="choices">${es.map(e=>`<button class="choice" data-quest="${e.id}"><strong>${e.title}</strong></button>`).join('')}</div><div class="foot"><button data-action="close">離開</button></div>`,'npc',o.id);return}let done=QUESTS.filter(e=>e.npc===o.id&&S.done.includes(e.id));let line=characterIdle(o.id,done);openDialog(`<div class="eyebrow">${LOC[mode]}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">離開</button></div>`,'npc',o.id)}}
 function interact(){if(!$('overlay').hidden)return;let o=nearest();if(!o){toast('靠近道具、居民或出口，再按 E。');return}interactObject(o)}
 function goObject(o){if(!o||!incidentVisible(o))return;if(o.kind==='door'){if(atDoor()){finishPrep();return}path=bfs(13,17)||[];target=o.id;return}if(near(o)){interactObject(o);return}let opts=[[o.x,o.y],[o.x+1,o.y],[o.x-1,o.y],[o.x,o.y+1],[o.x,o.y-1]].map(([x,y])=>pass(x,y)?bfs(x,y):null).filter(p=>p!==null).sort((a,b)=>a.length-b.length);if(opts.length){path=opts[0];target=o.id}else toast('無法前往，請走其他通道。')}
-function showQuest(e){if(!questAvailable(e))return;activeQuest=e;currentEvent=Math.max(1,coreIDs.indexOf(e.id)+1);let options=e.options.map((o,i)=>`<button class="choice ${o.risky?'danger-choice':''}" data-choice="${i}" ${optionOK(o)?'':'disabled'}><strong>${o.t}</strong>${o.risky?'<span>高風險行動</span>':''}${condition(o)?`<span>${condition(o)}</span>`:''}</button>`).join('');openDialog(`<div class="eyebrow">H + ${String(S.clock).padStart(2,'0')} · ${PERSON[e.npc]?.[0]||'居民'}</div><img class="event-art" src="${eventArt({...e,loc:mode==='stairs'||mode==='hall'?'basement':mode},currentEvent)}" alt="像素劇情插畫"><div class="portrait-row"><img src="${portrait(e.npc)}" alt=""><div><div class="small muted">${PERSON[e.npc]?.[0]||'居民'}</div>${characterProfile(e.npc)}<h2 id="dialogTitle">${e.title}</h2></div></div><p>${typeof e.text==='function'?e.text():e.text}</p><div class="choices">${options}</div><div class="foot"><button data-action="close">暫時離開</button></div>`,'quest')}
-function choose(i){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o))return;changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;if(e.id==='medical'||e.id==='nurseShift')S.flags.stairInjury=false;S.done.push(e.id);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}let delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;if(delta){let cost=e.loc==='basement'?3:6;cost+=(capacity()>=10?2:0);if(S.scenario==='rain'&&e.loc==='relief')cost+=1;changeStats({energy:-cost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});if(S.stats.energy<18)changeStats({health:-5});}S.clock=Math.max(S.clock,Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));S.decisions.push({id:e.id,title:e.title,choice:o.t,result:o.r,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects:o.d,rel:o.rel});log(`${e.title}｜${o.t}`);S.lastResult=o.r;const chips=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k)?.n||k} ${v>0?'+':''}${v}</span>`).join('')+Object.entries(o.rel||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${PERSON[k]?.[0]} ${v>0?'+':''}${v} 關係</span>`).join('')+(keysUsed.length?`<span class="chip">使用：${[...new Set(keysUsed)].map(k=>ITEMS[k].n).join('、')}</span>`:'');activeQuest=null;openDialog(`<div class="eyebrow">${e.title} · ${PERSON[e.npc]?.[0]||''}</div><h2 id="dialogTitle">接下來發生的事</h2><p>${o.r}</p><div class="effect">${chips}</div>${delta?'<p class="caption">時間經過，體力與電力略為消耗。</p>':''}<div class="foot"><button class="primary" data-action="returnStory">回到場景</button></div>`,'result');renderUI()}
-function showBag(i){if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&!(k==='power'&&(!has('cable')||S.flags.used_charge));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 負重單位 · 已使用 ${S.used[k]?.length||0} 次</p></div></div>${k==='power'&&S.phase==='story'&&!has('cable')?'<p class="caption">缺少充電線，無法為手機充電。</p>':''}<div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${use?`<button class="primary" data-use="${i}">${k==='power'?'充電':'使用'}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
+function showQuest(e){if(!questAvailable(e))return;activeQuest=e;currentEvent=Math.max(1,coreIDs.indexOf(e.id)+1);let options=e.options.map((o,i)=>`<button class="choice ${o.risky?'danger-choice':''}" data-choice="${i}" ${optionOK(o)?'':'disabled'}><strong>${o.t}</strong>${o.risky?'<span>高風險行動</span>':''}${condition(o)?`<span>${condition(o)}</span>`:''}</button>`).join('');openDialog(`<div class="eyebrow">H + ${String(S.clock).padStart(2,'0')} · ${PERSON[e.npc]?.[0]||'居民'}</div><img class="event-art" src="${eventArt({...e,loc:mode==='stairs'||mode==='hall'?'basement':mode},currentEvent)}" alt="像素劇情插畫"><div class="portrait-row"><img src="${portrait(e.npc)}" alt=""><div><div class="small muted">${PERSON[e.npc]?.[0]||'居民'}</div>${characterProfile(e.npc)}<h2 id="dialogTitle">${e.title}</h2></div></div><p>${typeof e.text==='function'?e.text():e.text}</p><div class="choices">${options}</div><div class="foot"><button data-action="close">暫時離開</button></div>`,'quest',e.npc,e.id)}
+function choose(i){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o))return;playCue('decision');changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;if(e.id==='medical'||e.id==='nurseShift')S.flags.stairInjury=false;S.done.push(e.id);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}let delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;if(delta){let cost=e.loc==='basement'?3:6;cost+=(capacity()>=10?2:0);if(S.scenario==='rain'&&e.loc==='relief')cost+=1;changeStats({energy:-cost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});if(S.stats.energy<18)changeStats({health:-5});}S.clock=Math.max(S.clock,Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));S.decisions.push({id:e.id,title:e.title,choice:o.t,result:o.r,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects:o.d,rel:o.rel});log(`${e.title}｜${o.t}`);S.lastResult=o.r;const chips=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k)?.n||k} ${v>0?'+':''}${v}</span>`).join('')+Object.entries(o.rel||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${PERSON[k]?.[0]} ${v>0?'+':''}${v} 關係</span>`).join('')+(keysUsed.length?`<span class="chip">使用：${[...new Set(keysUsed)].map(k=>ITEMS[k].n).join('、')}</span>`:'');activeQuest=null;openDialog(`<div class="eyebrow">${e.title} · ${PERSON[e.npc]?.[0]||''}</div><h2 id="dialogTitle">接下來發生的事</h2><p>${o.r}</p><div class="effect">${chips}</div>${delta?'<p class="caption">時間經過，體力與電力略為消耗。</p>':''}<div class="foot"><button class="primary" data-action="returnStory">回到場景</button></div>`,'result',e.npc,e.id);renderUI()}
+function showBag(i){if(!phoneLayout.matches && S.bag[i])playCue('bag');if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&!(k==='power'&&(!has('cable')||S.flags.used_charge));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 負重單位 · 已使用 ${S.used[k]?.length||0} 次</p></div></div>${k==='power'&&S.phase==='story'&&!has('cable')?'<p class="caption">缺少充電線，無法為手機充電。</p>':''}<div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${use?`<button class="primary" data-use="${i}">${k==='power'?'充電':'使用'}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
 function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!has('cable')||S.flags.used_charge)return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true);changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
-function epilogue(o){let line=characterAftermath(o.id);openDialog(`<div class="eyebrow">72 小時後 · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">道別</button></div>`,'npc');if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
-function end(failed){S.phase='end';let name,desc;let rel=S.relations, used=Object.keys(S.used).length, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天';desc='你未能在這次虛構危機中存活。'+(S.flags.deathCause||'先前的傷勢與危險決策累積，最終使角色死亡。')+' 現實危機中，受傷或身體不適應儘速尋求救援與醫療協助。';}else if(failed){name='下一站：醫療照護';desc='你的狀態需要優先照護。工作人員安排後續醫療協助，本次生存挑戰提早結束。'}else if(S.stats.health<30){name='下一站：醫療照護';desc='你仍然活著，但傷勢需要優先照護。工作人員安排後續醫療協助。'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了';desc='原本占空間的玩偶，讓小晴在等待家人的時候得到安慰。你在救濟站陪她完成聯繫。這不代表玩偶是優先物資，但這段故事會留下來。'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園';desc='你保持自身安全，也讓居民得到更多可靠的協助。許志工與你建立了信任。'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭';desc='背了沉重電子產品的你，也意外和阿哲成為朋友。笑聲是禮物，水和食物仍是優先。'}else if(flags.late){name='晚了幾秒';desc='你錯過了整備期限，但立即停止搜集並安全避難，在工作人員協助下完成安置。下次記得留出走到門口的時間。'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意';desc='你的物資或體力不足，但居民和工作人員伸出援手，陪你度過困難。'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人';desc='你在訊息混亂時選擇查證，讓身邊的人也得到可靠消息。'}else if(flags.family){name='我回來了';desc='你在危機中保留聯絡方式，終於與家人建立聯繫。大家約好下一步的安置安排。'}else if(flags.noodles){name='泡麵富翁';desc='你等到了安全配餐。下次大概會記得，泡麵沒有附熱水。'}else if(S.stats.comm<15){name='永遠的離線';desc='手機電力不足讓聯絡受限，你依靠工作人員與公告完成安置。'}else if(S.packed.length<=3&&!S.late){name='極簡生存者';desc='你帶得很少，但靠安全決策與公共協助度過危機。這不是建議刻意少帶物資。'}else{name='平安度過';desc='你走完了最初的72小時。危機尚未結束，但你與其他居民一同走向復原。'}S.outcome=name;let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();let ledger=Object.entries(S.used),dead=name==='未能抵達明天';openDialog(`<div class="eyebrow">${dead?'生存失敗 · 角色死亡':'終章'} · 結局收藏 ${unlocked.length}/13</div><img class="event-art" src="${dead?deathArt():eventArt({loc:'relief'},11)}" alt="${dead?'停止的時鐘':'復原中的城市'}"><h1 id="dialogTitle">${name}</h1><p>${desc}</p><div class="effect">${stages.map(s=>`<span class="chip">${s.n} ${S.stats[s.k]}</span>`).join('')}<span class="chip">${S.late?'撤離超時':`提前 ${S.readySec} 秒撤離`}</span><span class="chip">道具實際影響 ${used} 種</span></div><div class="foot"><button class="primary" data-action="restart">再次挑戰</button></div><h2 class="endHeading">${dead?`未完成的旅程 · H + ${S.clock}`: '你的72小時故事'}</h2><div class="timeline">${S.decisions.length?S.decisions.map(d=>`<div><b>${d.title}</b><small>${d.result}</small>${d.items?.length?`<em>道具：${d.items.map(k=>ITEMS[k].n).join('、')}</em>`:''}</div>`).join(''):'<p>你主要依現場人員協助安置。</p>'}</div>${characterEndingCards()}${worldHistory()}${incidentHistory()}<h2 class="endHeading">背包裡真正派上用場的東西</h2>${ledger.length?ledger.map(([k,events])=>`<div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div class="detail"><b>${ITEMS[k].n}</b><p>${events.join('、')}${S.spent[k]?` · 消耗 ${S.spent[k]} 件`:''}</p></div></div>`).join(''):'<p class="caption">未使用自備道具。</p>'}<p class="caption">開局帶走：${S.packed.map(k=>ITEMS[k].n).join('、')||'無'}。剩餘：${S.bag.map(k=>ITEMS[k].n).join('、')||'無'}。</p><h2 class="endHeading">還可以補強的物資</h2><div class="result-grid">${groups.map(g=>{let ok=g.slice(1).some(k=>S.packed.includes(k));return `<div class="check ${ok?'good':'miss'}">${ok?'✓':'○'} ${g[0]}</div>`}).join('')}</div><p class="caption">遊戲道具與數值為抽象化設計，不代表真實物資數量足夠。</p><details class="review"><summary>防災知識與史實參考</summary>${S.decisions.filter(d=>d.fact).map(d=>`<p><b>${d.title}</b>：${d.fact}${d.history?`<br><small>${d.history}</small>`:''}${d.source?` <a href="${d.source}" target="_blank" rel="noopener">參考資料</a>`:''}</p>`).join('')}<p>現實請平時備妥避難包，正式警報後立即避難，遵循官方指引。<a href="${sourceBag}" target="_blank" rel="noopener">官方避難包清單</a></p></details><details class="review"><summary>已解鎖結局</summary><p>${unlocked.join('、')}</p></details><div class="foot"><button class="primary" data-action="restart">再玩一次</button></div>`,'end');$('dialog').classList.toggle('death',name==='未能抵達明天')}
-function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，窗外機車聲與往常一樣。誰也不知道，今晚的城市會發生什麼。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板走路，點物資拾取。</strong> 右下角的小地圖會顯示你的位置，點一下可展開全圖。</p>':''}<div class="mission"><b>遊戲目標</b><br>練習操作 → 60 秒搜集物資並抵達大門 → 探索樓道、避難空間與救濟站 → 寫下你的故事。</div><p class="caption">倒數是虛構整備挑戰。現實中平時備妥物資，正式警報響起時立即避難。</p><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">進入家中｜開始教學</button></div>`,'intro')}
+function epilogue(o){let line=characterAftermath(o.id);openDialog(`<div class="eyebrow">72 小時後 · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">道別</button></div>`,'npc',o.id);if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
+function end(failed){S.phase='end';let name,desc;let rel=S.relations, used=Object.keys(S.used).length, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天';desc='你未能在這次虛構危機中存活。'+(S.flags.deathCause||'先前的傷勢與危險決策累積，最終使角色死亡。')+' 現實危機中，受傷或身體不適應儘速尋求救援與醫療協助。';}else if(failed){name='下一站：醫療照護';desc='你的狀態需要優先照護。工作人員安排後續醫療協助，本次生存挑戰提早結束。'}else if(S.stats.health<30){name='下一站：醫療照護';desc='你仍然活著，但傷勢需要優先照護。工作人員安排後續醫療協助。'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了';desc='原本占空間的玩偶，讓小晴在等待家人的時候得到安慰。你在救濟站陪她完成聯繫。這不代表玩偶是優先物資，但這段故事會留下來。'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園';desc='你保持自身安全，也讓居民得到更多可靠的協助。許志工與你建立了信任。'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭';desc='背了沉重電子產品的你，也意外和阿哲成為朋友。笑聲是禮物，水和食物仍是優先。'}else if(flags.late){name='晚了幾秒';desc='你錯過了整備期限，但立即停止搜集並安全避難，在工作人員協助下完成安置。下次記得留出走到門口的時間。'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意';desc='你的物資或體力不足，但居民和工作人員伸出援手，陪你度過困難。'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人';desc='你在訊息混亂時選擇查證，讓身邊的人也得到可靠消息。'}else if(flags.family){name='我回來了';desc='你在危機中保留聯絡方式，終於與家人建立聯繫。大家約好下一步的安置安排。'}else if(flags.noodles){name='泡麵富翁';desc='你等到了安全配餐。下次大概會記得，泡麵沒有附熱水。'}else if(S.stats.comm<15){name='永遠的離線';desc='手機電力不足讓聯絡受限，你依靠工作人員與公告完成安置。'}else if(S.packed.length<=3&&!S.late){name='極簡生存者';desc='你帶得很少，但靠安全決策與公共協助度過危機。這不是建議刻意少帶物資。'}else{name='平安度過';desc='你走完了最初的72小時。危機尚未結束，但你與其他居民一同走向復原。'}S.outcome=name;playCue(failed||S.stats.health<30?'loss':'ending');let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();let ledger=Object.entries(S.used),dead=name==='未能抵達明天';openDialog(`<div class="eyebrow">${dead?'生存失敗 · 角色死亡':'終章'} · 結局收藏 ${unlocked.length}/13</div><img class="event-art" src="${dead?deathArt():eventArt({loc:'relief'},11)}" alt="${dead?'停止的時鐘':'復原中的城市'}"><h1 id="dialogTitle">${name}</h1><p>${desc}</p><div class="effect">${stages.map(s=>`<span class="chip">${s.n} ${S.stats[s.k]}</span>`).join('')}<span class="chip">${S.late?'撤離超時':`提前 ${S.readySec} 秒撤離`}</span><span class="chip">道具實際影響 ${used} 種</span></div><div class="foot"><button class="primary" data-action="restart">再次挑戰</button></div><h2 class="endHeading">${dead?`未完成的旅程 · H + ${S.clock}`: '你的72小時故事'}</h2><div class="timeline">${S.decisions.length?S.decisions.map(d=>`<div><b>${d.title}</b><small>${d.result}</small>${d.items?.length?`<em>道具：${d.items.map(k=>ITEMS[k].n).join('、')}</em>`:''}</div>`).join(''):'<p>你主要依現場人員協助安置。</p>'}</div>${characterEndingCards()}${worldHistory()}${incidentHistory()}<h2 class="endHeading">背包裡真正派上用場的東西</h2>${ledger.length?ledger.map(([k,events])=>`<div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div class="detail"><b>${ITEMS[k].n}</b><p>${events.join('、')}${S.spent[k]?` · 消耗 ${S.spent[k]} 件`:''}</p></div></div>`).join(''):'<p class="caption">未使用自備道具。</p>'}<p class="caption">開局帶走：${S.packed.map(k=>ITEMS[k].n).join('、')||'無'}。剩餘：${S.bag.map(k=>ITEMS[k].n).join('、')||'無'}。</p><h2 class="endHeading">還可以補強的物資</h2><div class="result-grid">${groups.map(g=>{let ok=g.slice(1).some(k=>S.packed.includes(k));return `<div class="check ${ok?'good':'miss'}">${ok?'✓':'○'} ${g[0]}</div>`}).join('')}</div><p class="caption">遊戲道具與數值為抽象化設計，不代表真實物資數量足夠。</p><details class="review"><summary>防災知識與史實參考</summary>${S.decisions.filter(d=>d.fact).map(d=>`<p><b>${d.title}</b>：${d.fact}${d.history?`<br><small>${d.history}</small>`:''}${d.source?` <a href="${d.source}" target="_blank" rel="noopener">參考資料</a>`:''}</p>`).join('')}<p>現實請平時備妥避難包，正式警報後立即避難，遵循官方指引。<a href="${sourceBag}" target="_blank" rel="noopener">官方避難包清單</a></p></details><details class="review"><summary>已解鎖結局</summary><p>${unlocked.join('、')}</p></details><div class="foot"><button class="primary" data-action="restart">再玩一次</button></div>`,'end');$('dialog').classList.toggle('death',name==='未能抵達明天')}
+function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，窗外機車聲與往常一樣。誰也不知道，今晚的城市會發生什麼。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板走路，點物資拾取。</strong> 右下角的小地圖會顯示你的位置，點一下可展開全圖。</p>':''}<div class="mission"><b>遊戲目標</b><br>練習操作 → 60 秒搜集物資並抵達大門 → 探索樓道、避難空間與救濟站 → 寫下你的故事。</div><p class="caption">倒數是虛構整備挑戰。現實中平時備妥物資，正式警報響起時立即避難。</p><label class="intro-audio"><input type="checkbox" id="introAudio" ${gameAudio.prefs.muted?'':'checked'}> 開啟遊戲聲音</label><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">進入家中｜開始教學</button></div>`,'intro')}
 function help(){openDialog(`<h2 id="dialogTitle">操作指南</h2>${phoneLayout.matches?'<p>點地板，角色會自己找路。點物資或居民會走近拾取或交談；也可以點下方的動作鍵。</p><p>拖曳地圖查看附近，點「回到角色」繼續跟隨。右下角小地圖的青色箭頭是你，金色菱形標示目前目標。點小地圖看整層，再點地板就能前往。點「前往大門」會帶你走到住宅出口。</p>':'<p>WASD、方向鍵或點地圖移動；靠近物品、人物或出口按 E。點擊目標也可自動走近。</p>'}<p>60 秒內必須走到大門並離開，重量越高越慢。超時會鎖住搜集，仍須立即撤離。</p><p>警報後走安全樓梯；NPC 故事完全可選，也可在安全處等候官方通知。危險行動可能造成傷害或死亡結局；物品與關係解鎖不同選擇。</p><p class="caption">開啟說明或背包不暫停整備倒數。所有事件均為虛構演練，非真實事件重演。</p><div class="foot"><button class="primary" data-action="close">返回</button></div>`,'help')}
 
 const NPC_IDLE={manager:'「我以前送信，現在送包裹。怎麼退休了還是在幫大家找東西。」',uncle:'「這棟樓我住了三十年，閉著眼睛都知道哪扇門是誰家。今天可不能閉著眼走。」',aunt:'「我兒子總說我想太多。其實我只是想知道他吃飯了沒有。」',kid:'「我把今天的事都畫下來，媽媽看到就會知道我在這裡。」',gamer:'「現實副本沒有存檔點。希望下一關可以有熱水。」',volunteer:'「先照顧好自己。等我換班，也想打個電話回家。」',nurse:'「你不用忍著不舒服。有需要就告訴我，這不是比誰能撐。」',supply:'「每一批物資都在登記。先說你的需求，不用不好意思。」',reg:'「我先記下聯絡方式；不必因為證件沒帶就不敢來。」',notice:'公告上的時間正在更新。',rest:'休息區有居民坐著等候。'};
@@ -851,7 +1377,7 @@ function worldTick(now){if(!S||S.phase!=='story'){if($('worldActivity'))$('world
  worldSync()
 }
 function worldAtmosphere(now){if(S.phase!=='story')return;if(mode==='relief'){if(S.clock>=70)r(0,0,W*T,H*T,'#f1cb8320');else if(S.clock>=24&&S.clock<36)r(0,0,W*T,H*T,'#122a4a32');else if(S.scenario==='rain')r(0,0,W*T,H*T,'#304d6330');if(S.scenario==='blackout'&&S.clock<24)r(0,0,W*T,H*T,'#15283d36')}if(mode==='final')r(0,0,W*T,H*T,'#f5dc8c15')}
-function worldBubble(now){let b=S.world?.bubble;if(!b||S.phase!=='story'||now>=b.end||!$('overlay').hidden)return;let i=now-b.start<3900?0:1,o=worldActor(i?b.t.b:b.t.a);if(!o||!S.flags['heard_'+b.t.id])return;let p=worldPos(o,now),line=worldChatterLines(b.t)[i];ctx.save();ctx.font='bold 13px system-ui, sans-serif';let width=Math.min(W*T-8,Math.max(92,ctx.measureText(line).width+22)),x=Math.max(4,Math.min(W*T-width-4,(p.x+.5)*T-width/2)),y=Math.max(5,p.y*T-31);r(x,y,width,27,'#e9e2c8');r(x+2,y+2,width-4,23,'#fff4da');label(line,x+width/2,y+18,'#263e41',13);r(Math.max(x+6,Math.min(x+width-10,(p.x+.5)*T-3)),y+27,6,4,'#e9e2c8');ctx.restore()}
+function worldBubble(now){let b=S.world?.bubble;if(!b||S.phase!=='story'||now>=b.end||!$('overlay').hidden)return;let i=now-b.start<3900?0:1,o=worldActor(i?b.t.b:b.t.a);if(!o||!S.flags['heard_'+b.t.id])return;let p=worldPos(o,now),line=worldChatterLines(b.t)[i];playNearbyDialogue(b,i,o,line,p);ctx.save();ctx.font='bold 13px system-ui, sans-serif';let width=Math.min(W*T-8,Math.max(92,ctx.measureText(line).width+22)),x=Math.max(4,Math.min(W*T-width-4,(p.x+.5)*T-width/2)),y=Math.max(5,p.y*T-31);r(x,y,width,27,'#e9e2c8');r(x+2,y+2,width-4,23,'#fff4da');label(line,x+width/2,y+18,'#263e41',13);r(Math.max(x+6,Math.min(x+width-10,(p.x+.5)*T-3)),y+27,6,4,'#e9e2c8');ctx.restore()}
 function worldHistory(){let notes=S.worldNotes||[];return notes.length?'<h2 class="endHeading">你聽見的街坊故事</h2><div class="timeline">'+notes.map(n=>'<div><b>H + '+n.hour+'</b><small>'+n.note+'</small></div>').join('')+'</div>':''}
 function worldAftermath(id){let F=S.flags,lines={manager:F.sharedNeighbors?'他和陳伯互相提醒，住戶聯絡簿由接班人員接手。':'',uncle:F.sharedNeighbors?'老周把椅子拉過來，兩人約好之後一起喝茶。':'',aunt:F.sharedLetters?'她把小晴畫的星星留在聯絡紙上。':'',kid:F.sharedLetters?'她還記得那位一起寫信的阿姨。':F.sharedGame?'她把不用電的遊戲地圖收進書包。':'',gamer:F.sharedGame?'他把不用電的遊戲地圖摺好，說下次要畫兩個玩家。':'',volunteer:F.sharedShift?'她和小周都已把工作交給接班同事。':'',nurse:F.sharedShift?'她看到許志工也開始休息，終於笑了。':'',reg:F.sharedStock?'他把確認過的公告交給負責人，沒有猜測補給數量。':'',supply:F.sharedStock?'她拍拍蔡志工肩膀，讓他和前輩一起核對庫存。':''};return lines[id]||''}
 
@@ -1428,10 +1954,10 @@ $('incidentFlash').onclick=incidentFlash;
 $('peopleJournal').onclick=personJournal;
 $('map').addEventListener('pointerdown',e=>{if(phoneLayout.matches||!$('overlay').hidden||S.phase==='end')return;let b=$('map').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);let o=objects.find(a=>a.x===x&&a.y===y&&(a.npc||a.items?.length)&&incidentVisible(a));if(S.phase==='tutorial'){if(tutorialStep===0){if(x===5&&y===5){path=bfs(x,y)||[];target=null}return}if(tutorialStep===1){if(o?.id===TRAIN_ITEM){goObject(o);return}path=bfs(x,y)||[];target=null;return}if(tutorialStep===2){if(o?.id===TRAIN_ITEM)pickup(o);return}if(tutorialStep===5){path=bfs(x===12&&y===18||x===13&&y===18?13:x,y===18?17:y)||[];target=null}return}if(mode==='home'&&[12,13].includes(x)&&y>=17&&S.phase!=='tutorial'){goObject(objects.find(a=>a.id==='exit'));return}if(o&&(S.phase!=='evacuate'||o.kind)){goObject(o);return}path=bfs(x,y)||[];target=null;});
 $('map').addEventListener('pointermove',e=>{if(phoneLayout.matches||S.phase!=='prep')return;let b=$('map').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);hoverId=objects.find(o=>o.x===x&&o.y===y&&o.items?.length)?.id||null;$('map').style.cursor=hoverId?'pointer':'default'});$('map').addEventListener('pointerleave',()=>{hoverId=null;$('map').style.cursor='default'});
-const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(keyMap[k]&&$('overlay').hidden){e.preventDefault();keys[keyMap[k]]=true;path=[];target=null}if(k==='e'&&$('overlay').hidden&&!e.repeat){e.preventDefault();interact()}if(k==='escape'&&['bag','help','confirm','quest','npc'].includes(modalType)){closeDialog();activeQuest=null;renderUI()}});window.addEventListener('keyup',e=>{let k=keyMap[e.key.toLowerCase()];if(k)keys[k]=false});window.addEventListener('blur',()=>{keys={}});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('overlay').hidden)return;b.setPointerCapture(e.pointerId);keys[b.dataset.dir]=true;path=[];target=null;move(...dirs[b.dataset.dir])});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>keys[b.dataset.dir]=false))});
-$('wait').onclick=waitScene;$('interact').onclick=interact;$('startprep').onclick=startPrep;$('finishprep').onclick=()=>phoneLayout.matches?walkToDoor():finishPrep();$('help').onclick=help;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音效：'+(sound?'開':'關');beep()};$('reset').onclick=()=>openDialog(`<h2 id="dialogTitle">重新開始？</h2><p>本局進度將清除，已解鎖結局保留。</p><div class="foot"><button data-action="close">取消</button><button class="primary" data-action="restart">重新開始</button></div>`,'confirm');$('inventory').addEventListener('click',e=>{let b=e.target.closest('[data-bag]');if(b)showBag(Number(b.dataset.bag))});$('dialog').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.action;if(a==='tutorial'||a==='close'||a==='returnStory'){closeDialog();activeQuest=null;if(a==='returnStory'&&(S.flags.medicalTransfer||S.stats.health<=0)){end(true)}else renderUI()}else if(a==='skipTutorial'){tutorialStep=6;startPrep()}else if(a==='waitBasement'||a==='waitRelief')waitScene();else if(a==='relief')moveScene('relief',12);else if(a==='final')moveScene('final',72);else if(a==='restart'){closeDialog();resetState();intro()}else if(b.dataset.cross!==undefined)crossStairs(b.dataset.cross);else if(b.dataset.wait!==undefined)resolveWait(b.dataset.wait);else if(b.dataset.quest!==undefined){let q=byID(b.dataset.quest);if(q)showQuest(q)}else if(b.dataset.use!==undefined)useItem(Number(b.dataset.use));else if(b.dataset.drop!==undefined){let i=Number(b.dataset.drop);if(['prep','tutorial'].includes(S.phase)&&S.bag[i]){let k=S.bag.splice(i,1)[0];log(`丟棄 ${ITEMS[k].n}`);closeDialog();if(S.phase==='tutorial')advance(5);else{let spots=[[S.px,S.py],[S.px+1,S.py],[S.px-1,S.py],[S.px,S.py+1],[S.px,S.py-1]];let loc=spots.find(([x,y])=>pass(x,y)&&!objects.some(o=>o.x===x&&o.y===y&&(o.items?.length||o.kind)));if(loc)objects.push({id:'drop'+frame+'-'+objects.length,x:loc[0],y:loc[1],n:'地上物品',items:[k]});renderUI()}}}else if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice))});
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(keyMap[k]&&$('overlay').hidden){e.preventDefault();keys[keyMap[k]]=true;path=[];target=null}if(k==='e'&&$('overlay').hidden&&!e.repeat){e.preventDefault();interact()}if(k==='escape'&&['bag','help','confirm','quest','npc','audio'].includes(modalType)){closeDialog();activeQuest=null;renderUI()}});window.addEventListener('keyup',e=>{let k=keyMap[e.key.toLowerCase()];if(k)keys[k]=false});window.addEventListener('blur',()=>{keys={}});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('overlay').hidden)return;b.setPointerCapture(e.pointerId);keys[b.dataset.dir]=true;path=[];target=null;move(...dirs[b.dataset.dir])});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>keys[b.dataset.dir]=false))});
+$('wait').onclick=waitScene;$('interact').onclick=interact;$('startprep').onclick=startPrep;$('finishprep').onclick=()=>phoneLayout.matches?walkToDoor():finishPrep();$('help').onclick=help;$('sound').onclick=openAudioSettings;$('reset').onclick=()=>openDialog(`<h2 id="dialogTitle">重新開始？</h2><p>本局進度將清除，已解鎖結局保留。</p><div class="foot"><button data-action="close">取消</button><button class="primary" data-action="restart">重新開始</button></div>`,'confirm');$('inventory').addEventListener('click',e=>{let b=e.target.closest('[data-bag]');if(b)showBag(Number(b.dataset.bag))});$('dialog').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.action;if(a==='tutorial'||a==='skipTutorial')gameAudio.start();if(a==='tutorial'||a==='close'||a==='returnStory'){closeDialog();activeQuest=null;if(a==='returnStory'&&(S.flags.medicalTransfer||S.stats.health<=0)){end(true)}else renderUI()}else if(a==='skipTutorial'){tutorialStep=6;startPrep()}else if(a==='waitBasement'||a==='waitRelief')waitScene();else if(a==='relief')moveScene('relief',12);else if(a==='final')moveScene('final',72);else if(a==='restart'){gameAudio.enterTitle();closeDialog();resetState();intro()}else if(b.dataset.cross!==undefined)crossStairs(b.dataset.cross);else if(b.dataset.wait!==undefined)resolveWait(b.dataset.wait);else if(b.dataset.quest!==undefined){let q=byID(b.dataset.quest);if(q)showQuest(q)}else if(b.dataset.use!==undefined)useItem(Number(b.dataset.use));else if(b.dataset.drop!==undefined){let i=Number(b.dataset.drop);if(['prep','tutorial'].includes(S.phase)&&S.bag[i]){playCue('drop');let k=S.bag.splice(i,1)[0];log(`丟棄 ${ITEMS[k].n}`);closeDialog();if(S.phase==='tutorial')advance(5);else{let spots=[[S.px,S.py],[S.px+1,S.py],[S.px-1,S.py],[S.px,S.py+1],[S.px,S.py-1]];let loc=spots.find(([x,y])=>pass(x,y)&&!objects.some(o=>o.x===x&&o.y===y&&(o.items?.length||o.kind)));if(loc)objects.push({id:'drop'+frame+'-'+objects.length,x:loc[0],y:loc[1],n:'地上物品',items:[k]});renderUI()}}}else if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice))});
 setInterval(()=>{const now=performance.now();if(S.phase==='prep'){let prev=S.seconds;S.seconds=Math.max(0,Math.ceil((S.deadline-now)/1000));if(prev!==S.seconds){renderUI();if(S.seconds===45){toast('電視插播整備消息');playCue('notify')}if(S.seconds===30){toast('家人：留出走到出口的時間。');playCue('notify')}if(S.seconds===15)toast('剩 15 秒！注意負重，前往大門');if(S.seconds<=5&&S.seconds>0)playCue('count')}if(S.seconds===0){timeUp();return}}if(!$('overlay').hidden||S.phase==='end')return;if(now-S.lastStep>=stepDelay()){let dir=Object.keys(keys).find(k=>keys[k]);if(dir){move(...dirs[dir])}else if(path.length){let p=path[0],oldPath=path;let ok=move(p.x-S.px,p.y-S.py);if(ok&&path===oldPath){path.shift();if(!path.length&&target){let o=objects.find(a=>a.id===target);target=null;if(o&&near(o))interactObject(o)}}else if(!ok){path=[];target=null}}}},35);
-resetState();intro();requestAnimationFrame(draw);
+resetState();intro();reflectAudioControls();requestAnimationFrame(draw);
 
 </script><script>
 (() => {
@@ -1509,6 +2035,8 @@ resetState();intro();requestAnimationFrame(draw);
       document.getElementById('drawerTitle').textContent = title;
       body.append(...parts);
       openedPhase = S.phase;
+      if (id === 'touchBag') playCue('bag');
+      gameAudio.stopTalk();
       drawer.showModal();
       syncTimer();
       body.scrollTop = 0;
@@ -1517,7 +2045,7 @@ resetState();intro();requestAnimationFrame(draw);
   // The game's item, journal and settings handlers can open another modal.
   // Close the native sheet first so the game dialog receives touches and focus.
   body.addEventListener('click', event => {
-    if (event.target.closest('[data-bag], #peopleJournal, #reset, #help')) closeDrawer();
+    if (event.target.closest('[data-bag], #peopleJournal, #reset, #help, #sound')) closeDrawer();
   }, true);
   document.getElementById('closeTouchDrawer').addEventListener('click', closeDrawer);
   drawer.addEventListener('close', () => { if (!drawer.open) closeDrawer(); });
