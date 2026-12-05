@@ -1369,7 +1369,10 @@ mapCanvas.addEventListener('pointerup', event => {
 });
 $('mapOverview').onclick = () => setMapView(!camera.overview);
 $('mapRecenter').onclick = () => setMapView(false);
-if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureMap).observe(mapViewport);
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(measureMap).observe(mapViewport);
+  new ResizeObserver(() => { desktopMapBounds = null; }).observe(mapCanvas);
+}
 window.addEventListener('resize', measureMap);
 phoneLayout.addEventListener('change', () => {
   resetMapCamera();
