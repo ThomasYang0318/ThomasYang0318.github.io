@@ -336,7 +336,34 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 .profile-head{display:flex;align-items:center;gap:.85rem}.profile-head img{width:46px;height:46px;image-rendering:pixelated;background:#cbd2b8;padding:6px;border:1px solid #a6b495;border-radius:5px}.run-profile .profile-head h2{color:#233731;font-size:clamp(1.38rem,5vw,1.88rem);margin:0;line-height:1.25}.profile-head small{color:#555f4f;font-weight:650;letter-spacing:.08em}
 #dialog .run-profile p,#dialog .run-profile li{color:#304039}.profile-evidence{padding-left:1.2rem;list-style:disc;font-size:.87rem}.trait-list{display:grid;gap:.5rem;padding:.75rem 0;border-top:1px solid #aeb8a4}.trait{display:grid;grid-template-columns:max-content minmax(2rem,1fr) auto;align-items:center;gap:.8rem;font-size:.85rem;font-weight:650}.trait i{display:flex;gap:3px}.trait i b{display:block;flex:1;height:.48rem;background:#b9c3ad;border-radius:1px}.trait i .filled{background:#507767}.trait small{font-variant-numeric:tabular-nums;color:#465748}.trait-key{font-size:.82rem}.trait-key summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2rem}.run-tips{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.run-tips li{border:1px solid #576860;border-radius:.45rem;padding:.8rem .9rem;background:#213236}.run-tips p{margin:.25rem 0;font-size:.92rem}.run-tips a{font-size:.8rem}
 @media(prefers-reduced-motion:no-preference){#badgeToast:not([hidden]){animation:badge-enter .18s ease-out}@keyframes badge-enter{from{transform:translateY(-.5rem);opacity:0}to{transform:translateY(0);opacity:1}}}
-</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span><button id="incidentFlash" class="ghost" hidden>打開手電筒</button></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">數值僅供遊戲模擬。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
+</style><style>.dialog:has(>.exchange){width:min(100%,510px);padding:0;background:#192b2e;border:1px solid #728985;border-radius:14px;box-shadow:0 14px 42px #06101180;overflow-y:auto;overscroll-behavior:contain}
+.exchange{padding:0 clamp(13px,3.5vw,22px) 12px;color:#f4eedf;text-align:left}
+.talk-head{display:flex;align-items:center;gap:13px;padding:15px 0 13px;border-bottom:1px solid #465c5a}
+.talk-head img{flex:none;image-rendering:pixelated;object-fit:contain;background:#647c73;border-radius:7px;border:1px solid #87988a;padding:2px}
+.talk-head small{font-size:.76rem;color:#c1d1c9}
+#dialog .talk-head h2{font-size:clamp(1.12rem,4.6vw,1.4rem);color:#ffedc4;margin:.12rem 0 0;line-height:1.32}
+.talk-flow{display:grid;gap:10px;margin:16px 0}.talk-turn{max-width:93%;justify-self:start}.turn-name,.reply-label{font-size:.78rem;letter-spacing:.035em;font-weight:700;color:#eac988}
+#dialog .talk-turn p{line-height:1.6;background:#304549;color:#f9f3e4;border:1px solid #586b66;border-radius:2px 11px 11px 11px;margin:3px 0 0;padding:9px 13px;font-size:1rem;overflow-wrap:anywhere}
+.turn-mine{justify-self:end}.turn-mine .turn-name{display:block;text-align:right;color:#a7d6b8}
+#dialog .turn-mine p{background:#324f43;border-color:#6c8770;border-radius:11px 2px 11px 11px;color:#f0f5e7}
+.talk-replies{display:grid;gap:7px;margin:9px 0 0}.talk-replies .reply-label{color:#c2d0c7;padding-left:1px}
+.talk-answer,.talk-question{min-height:44px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;border:1px solid #687f71;background:#263e36;color:#f7edda;border-radius:8px;padding:9px 11px;font-size:.96rem;line-height:1.4;overflow-wrap:anywhere;font-weight:600}
+.talk-answer:hover:not(:disabled),.talk-answer:focus-visible{background:#3a5445;border-color:#e9c687}
+.talk-answer.is-risk{border-color:#a57d6d}.talk-risk{flex:none;font-size:.7rem;color:#f5bba4}.talk-question{background:transparent;color:#bdd7d4;border-color:#57706e}
+.talk-foot{margin-top:12px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;border-top:1px solid #425b57;padding-top:8px}
+.talk-foot button{min-height:44px}.talk-leave{background:transparent;border-color:transparent;color:#cfdbcf;font-size:.9rem}
+.talk-detail{font-size:.83rem;color:#c6d4ca}.talk-detail summary{cursor:pointer;padding:5px 0}.talk-detail .effect{margin-block:4px}
+@media(max-width:740px){.overlay:has(.exchange){align-items:flex-end;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.dialog:has(>.exchange){width:min(100%,510px);max-height:100%}.talk-head{padding-top:11px}}
+@media(max-height:450px){.dialog:has(>.exchange){max-height:100%}.talk-head{padding-block:8px}.talk-head img{width:38px;height:38px}}
+#dialog .talk-setting{font-size:.84rem;color:#bdc9bc;line-height:1.5;margin:9px 0 0}
+.dialog:has(>.exchange){overflow:hidden}
+.exchange{display:flex;flex-direction:column;max-height:min(89dvh,850px)}
+.talk-head,.talk-foot{flex:none}
+.talk-sheet-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 2px 2px}
+.talk-foot{margin-top:8px}
+@media(max-width:740px){.exchange{max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 6px)}}
+@media(max-height:450px){.exchange{max-height:calc(100dvh - 34px)}}
+</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">數值僅供遊戲模擬。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
 const $=id=>document.getElementById(id), T=32,W=26,H=19,CAP=14;
 const sceneSurface=$('mapSurface'), sceneContext=sceneSurface.getContext('2d');
@@ -533,7 +560,7 @@ const stages=[{n:'健康',k:'health'},{n:'體力',k:'energy'},{n:'通訊',k:'com
 const sourceDanas='https://den.ncdr.nat.gov.tw/special/2025%E5%A4%A9%E7%84%B6%E7%81%BD%E5%AE%B3%E7%B4%80%E5%AF%A6/events/2025-TW-07_danas/', sourceMnd='https://prepare.mnd.gov.tw/emergency-responses', sourceBag='https://prepare.mnd.gov.tw/emergency-supplies/go-bag';
 const E=[
 {title:'警報響起',hour:0,loc:'alarm',npc:'緊急廣播',text:'整備通知突然中斷，防空警報響起。現在不是繼續翻找物品的時候。你已經拿起避難包，該如何行動？',fact:'防空警報時，立即就近前往合適避難空間，不搭電梯，遠離窗戶。',options:[{t:'經樓梯前往附近地下避難空間',r:'你依指引迅速避難，並遠離出入口與窗戶。',d:{trust:4}},{t:'先搭電梯，下樓會比較快',r:'管理員提醒你電梯可能停電受困。你改走樓梯，延誤使你更加疲憊。',d:{energy:-14,health:-8}},{t:'再回房間補拿物品',r:'警報已經響起，不能為了物品延誤避難。你立即停止搜尋，依指引避難。',d:{energy:-12,health:-5}}]},
-{title:'黑暗中的腳步聲',hour:2,loc:'basement',npc:'民防志工',text:'地下空間突然停電。志工正在引導居民，旁邊有位長者看不清路。你可以怎麼做？',history:'史實啟發：2025 丹娜絲颱風曾造成廣泛停電。',source:sourceDanas,fact:'手電筒與電池是避難包建議用品。無照明時應避免冒險移動並尋求協助。',options:[{t:'打開手電筒，協助照明',need:['flash'],r:'光照讓志工順利引導居民，你也認識了隔壁的林阿姨。',d:{trust:18},flag:'light'},{t:'請志工協助，留在安全位置',r:'志工借來照明設備，你在安全處等待。',d:{trust:7}},{t:'摸黑穿過走道',r:'你撞到障礙物，手肘擦傷。所幸志工帶你到安全位置。',d:{health:-22,energy:-10}}]},
+{title:'黑暗中的腳步聲',hour:2,loc:'basement',npc:'民防志工',text:'B1 頂燈還沒修好。志工提著營燈引導居民，旁邊有位長者看不清路。你可以怎麼做？',history:'史實啟發：2025 丹娜絲颱風曾造成廣泛停電。',source:sourceDanas,fact:'手電筒與電池是避難包建議用品。無照明時應避免冒險移動並尋求協助。',options:[{t:'打開手電筒，協助照明',need:['flash'],r:'光照讓志工順利引導居民，你也認識了隔壁的林阿姨。',d:{trust:18},flag:'light'},{t:'請志工協助，留在安全位置',r:'志工借來照明設備，你在安全處等待。',d:{trust:7}},{t:'摸黑穿過走道',r:'你撞到障礙物，手肘擦傷。所幸志工帶你到安全位置。',d:{health:-22,energy:-10}}]},
 {title:'最後的 3%',hour:4,loc:'basement',npc:'林阿姨',text:'基地臺服務不穩，手機只剩3%。家人傳來「你還好嗎？」群組也不斷跳出影片。',history:'史實啟發：2025 丹娜絲颱風造成基地臺故障與通訊中斷。',source:sourceDanas,fact:'保留手機電力，優先簡短報平安；準備紙本聯絡資訊與備援電力。',options:[{t:'使用行動電源及充電線，簡短報平安',need:['power','cable'],r:'你補充手機電力，傳出平安訊息。家人終於放下心。',d:{comm:35,trust:5},flag:'family'},{t:'簡短報平安，保留剩餘電力',r:'你傳出簡短訊息，關閉非必要功能，留住最後的通訊機會。',d:{comm:-7},flag:'family'},{t:'滑完群組影片再說',r:'手機耗盡電力。你想起背包裡那些不會自己發電的電子產品。',d:{comm:-30,energy:-5}}]},
 {title:'網路上的解除警報',hour:6,loc:'basement',npc:'廣播與公告',text:'有人轉傳「警報已解除」的截圖，催促大家離開。現場還沒有官方解除通知。',fact:'應等待正式解除警報，勿依未經證實的社群訊息擅自離開。',options:[{t:'用收音機核對官方消息，繼續等候',need:['radio'],r:'廣播尚未解除警報。你提醒附近居民不要轉傳未證實訊息。',d:{trust:16},flag:'truth'},{t:'向現場民防人員確認並等待',r:'志工確認警報尚未解除。你留在避難空間。',d:{trust:10},flag:'truth'},{t:'相信截圖，先跑出去',r:'志工及時阻止你，並解釋必須等待正式解除通知。',d:{health:-12,trust:-12}}]},
 {title:'暫時回不了家',hour:10,loc:'basement',npc:'民防志工',text:'正式解除警報後，救災人員確認你的住宅受到損害，暫不宜返回。附近已開設救濟站。',fact:'警報解除後，若災情嚴重，應依救災人員指示前往救濟站，不擅自進入危險建築。',options:[{t:'依人員指示，帶避難包前往救濟站',r:'你隨居民安全抵達臨時收容場所。',d:{trust:8}},{t:'堅持先回受損住家拿筆電',r:'現場人員勸阻你進入危險建築。你接受指引，但多耗費了體力。',d:{health:-10,energy:-12}}]},
@@ -597,6 +624,62 @@ if(mode==='home'){drawHomeDetails()}else{label(mode==='basement'?'地 下 避 �
 function spotlight(x,y,w,h){ctx.save();ctx.fillStyle='#0e1a22bd';ctx.beginPath();ctx.rect(0,0,W*T,H*T);ctx.rect(x,y,w,h);ctx.fill('evenodd');ctx.strokeStyle='#fbe5a1';ctx.lineWidth=3;ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.restore()}
 function targetTile(x,y,text){const a=x*T,b=y*T;ctx.strokeStyle='#fff0a2';ctx.lineWidth=3;ctx.strokeRect(a+2,b+2,T-4,T-4);if([0,5].includes(tutorialStep)){r(a+4,b+4,T-8,T-8,'#fff0ac40');r(a+12,b+10,8,8,'#f8d97a')}if(text){let tw=Math.max(58,text.length*13+12),xx=Math.max(2,Math.min(W*T-tw-2,a+T+5));r(xx,b+6,tw,20,'#26383aed');label(text,xx+tw/2,b+20,'#ffebba',12)}}
 let lightCache=null,lightMode='';
+// Map positions of the fixtures that still have power. Portable lamps sit on furniture.
+const waitingLamps = [[12.3,2.7],[4.1,14.5],[21.3,14.6]];
+const basementExitLight = [13.5,17.8];
+const stairExitLight = [21.3,15.5];
+
+function drawBuildingLight(c,w,h) {
+  c.save();
+  const cutPool = (x,y,reach,strength) => {
+    const g=c.createRadialGradient(x*T,y*T,0,x*T,y*T,reach*T);
+    g.addColorStop(0,'rgba(0,0,0,'+strength+')');
+    g.addColorStop(1,'transparent');
+    c.fillStyle=g;c.fillRect((x-reach)*T,(y-reach)*T,reach*2*T,reach*2*T);
+  };
+  if(mode==='basement'){
+    c.fillStyle='rgba(9,21,35,.72)';c.fillRect(0,0,w,h);
+    c.globalCompositeOperation='destination-out';
+    for(const [x,y] of waitingLamps)cutPool(x,y,5.6,.94);
+    cutPool(...basementExitLight,1.5,.62);
+  }else{
+    c.fillStyle='rgba(22,39,49,.19)';c.fillRect(0,0,w,h);
+    if(S.flags.stairBlackout){
+      // Only the lower flight on the right shares the B1 lighting circuit.
+      c.save();c.beginPath();c.rect(14.6*T,4.7*T,7.7*T,13.3*T);c.clip();
+      const falloff=c.createLinearGradient(0,5*T,0,12*T);
+      falloff.addColorStop(0,'transparent');falloff.addColorStop(1,'rgba(8,19,34,.81)');
+      c.fillStyle=falloff;c.fillRect(14*T,4*T,9*T,14*T);c.restore();
+    }
+    c.globalCompositeOperation='destination-out';
+    cutPool(...stairExitLight,1.4,.70);
+  }
+  c.restore();
+}
+
+function drawWorkingLights(){
+  function exitSign([x,y]) {
+    const a=Math.round(x*T),b=Math.round(y*T);
+    r(a-16,b-8,32,16,'#284a45');r(a-14,b-6,28,12,'#7ac9a4');
+    r(a-8,b-1,13,3,'#edf6cf');r(a+2,b-4,4,9,'#edf6cf');r(a+6,b-2,2,5,'#edf6cf');
+  }
+  if(mode==='stairs'){
+    exitSign(stairExitLight);
+    // Keep the light housing visible when the failed tube goes out.
+    r(21*T+5,14*T+4,14,20,'#263941');
+    r(21*T+8,14*T+7,8,12,S.flags.stairBlackout?'#485257':'#e5cba0');
+  }
+  if(mode==='basement'){
+    exitSign(basementExitLight);
+    for(const [x,y] of waitingLamps){
+      const a=Math.round(x*T),b=Math.round(y*T);
+      r(a-4,b-13,8,2,'#a1ada0');r(a-5,b-12,2,5,'#a1ada0');r(a+3,b-12,2,5,'#a1ada0');
+      r(a-7,b-8,14,19,'#3d514e');r(a-5,b-6,10,12,'#e6bf7e');
+      r(a-3,b-5,6,10,'#fff3bd');r(a-7,b+7,14,4,'#5c6755');
+    }
+  }
+}
+
 function makeLight(){let cv=document.createElement('canvas');cv.width=W*T;cv.height=H*T;let c=cv.getContext('2d');let w=cv.width,h=cv.height;
  const glow=(x,y,radius,color)=>{let g=c.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-radius,y-radius,radius*2,radius*2)};
  if(mode==='home'){
@@ -605,10 +688,10 @@ function makeLight(){let cv=document.createElement('canvas');cv.width=W*T;cv.hei
       for(const p of currentHome.windows) glow((p.x+.5)*T,(p.y+.5)*T,3*T,'#79c7e440');
       c.globalCompositeOperation='source-over';
     }
-    else if(mode==='basement'){c.fillStyle='#17304434';c.fillRect(0,0,w,h);c.globalCompositeOperation='screen';for(const x of [5,12,21])glow(x*T,4*T,4*T,'#87b5ce35');c.globalCompositeOperation='source-over';}
+    else if(mode==='basement'||mode==='stairs'){drawBuildingLight(c,w,h);}
  else{c.fillStyle='#23374416';c.fillRect(0,0,w,h);c.globalCompositeOperation='screen';for(const x of [4,13,22])glow(x*T,6*T,4*T,'#c6ca9350');c.globalCompositeOperation='source-over';}
  let v=c.createRadialGradient(w/2,h/2,h*.3,w/2,h/2,w*.65);v.addColorStop(0,'transparent');v.addColorStop(1,'#101f2b55');c.fillStyle=v;c.fillRect(0,0,w,h);return cv;}
-function ambient(now){if(!lightCache||lightMode!==mode){lightCache=makeLight();lightMode=mode}ctx.drawImage(lightCache,0,0);
+function ambient(now){if(!lightCache||lightMode!==mode){lightCache=makeLight();lightMode=mode}ctx.drawImage(lightCache,0,0);drawWorkingLights();
 
 }
 function pickupAnimation(k,o){let now=performance.now();recentPickup={k,time:now};if(!reduced)collectFx.push({k,x:(o.x+.5)*T,y:(o.y+.5)*T,at:now});}
@@ -630,7 +713,7 @@ function drawStairwell(){
  r(4*T+10,2*T+5,18*T-20,7,'#e0d6ba');r(11*T,4*T+9,4*T,10,'#d3b976');for(let x=11*T;x<15*T;x+=16)r(x,4*T+9,8,10,'#55655c');label('轉折平台',13*T,3*T+19,'#52625c',14);
  for(const [x,y,txt] of [[7,17,'5F · 入口'],[18,17,'B1 · 出口']]){r(x*T-28,y*T+7,88,22,'#264d49');r(x*T-26,y*T+9,84,18,'#47796a');label(txt,x*T+16,y*T+22,'#f0ebcd',12)}
  for(const [x,y] of [[4,4],[21,4],[4,14],[21,14]]){r(x*T+6,y*T+5,12,18,'#233c43');r(x*T+8,y*T+7,8,12,'#e5cba0');r(x*T+3,y*T+23,18,2,'#927d5c')}
- label('樓梯間 / 緊急照明',13*T,18*T+21,'#c4d0c5',13);
+ label('公寓樓梯間',13*T,18*T+21,'#c4d0c5',13);
 }
 // The hit-testing canvas follows the camera in CSS pixels. Paint the visible world
 // onto a separate viewport surface so text is rasterized at the current display density.
@@ -1264,7 +1347,7 @@ function eventArt(e,index){let cv=document.createElement('canvas');cv.width=280;
  // silhouette of a resident, original pixel drawing
  for(const [x,col] of [[45,'#a78b6d'],[219,'#789a9a']]){R(x,30,11,12,'#362e32');R(x+1,34,9,8,'#b59278');R(x-2,42,15,13,col);R(x,55,5,12,'#263b48');R(x+7,55,5,12,'#263b48');}
  return cv.toDataURL();}
-function showEvent(){let e=E[currentEvent];if(!e)return;const opts=e.options.map((o,i)=>`<button class="choice" data-choice="${i}" ${optionOK(o)?'':'disabled'}><strong>${o.t}</strong>${!optionOK(o)?`<span>缺少：${(o.need||o.any||[]).filter(k=>!has(k)).map(k=>ITEMS[k].n).join('、')}</span>`:''}</button>`).join('');openDialog(`<div class="eyebrow">${currentEvent===0?'正式模擬防空警報':`H + ${String(e.hour).padStart(2,'0')} · ${e.npc}`}</div><div class="progress">${E.map((_,i)=>`<span class="${i<=currentEvent?'done':''}"></span>`).join('')}</div><img class="event-art" src="${eventArt(e,currentEvent)}" alt="原創像素風事件插畫"><div class="event-tag">${e.loc==='alarm'?'模擬警報｜停止整備':e.loc==='basement'?'地下避難｜安全優先':'救濟站｜互助與安置'}</div><h2 id="dialogTitle">${e.title}</h2>${currentEvent===0?'<div class="alert-line">整備階段已結束；請立即依避難指引行動。</div>':''}<p>${e.text}</p><div class="choices">${opts}</div>${e.history?`<p class="caption">${e.history}</p>`:''}`,'event')}
+function showEvent(){let e=E[currentEvent];if(!e)return;const opts=offeredQuestOptions(e).map(({o,i})=>`<button class="choice" data-choice="${i}"><strong>${o.t}</strong></button>`).join('');openDialog(`<div class="eyebrow">${currentEvent===0?'正式模擬防空警報':`H + ${String(e.hour).padStart(2,'0')} · ${e.npc}`}</div><div class="progress">${E.map((_,i)=>`<span class="${i<=currentEvent?'done':''}"></span>`).join('')}</div><img class="event-art" src="${eventArt(e,currentEvent)}" alt="原創像素風事件插畫"><div class="event-tag">${e.loc==='alarm'?'模擬警報｜停止整備':e.loc==='basement'?'地下避難｜安全優先':'救濟站｜互助與安置'}</div><h2 id="dialogTitle">${e.title}</h2>${currentEvent===0?'<div class="alert-line">整備階段已結束；請立即依避難指引行動。</div>':''}<p>${e.text}</p><div class="choices">${opts}</div>${e.history?`<p class="caption">${e.history}</p>`:''}`,'event')}
 function choose(i){let e=E[currentEvent],o=e.options[i];if(!o||!optionOK(o))return;for(const [k,v] of Object.entries(o.d||{}))S.stats[k]=clamp(S.stats[k]+v);for(const k of o.use||[]){let j=S.bag.indexOf(k);if(j>=0)S.bag.splice(j,1)}if(o.useAny){let k=o.useAny.find(has);if(k)S.bag.splice(S.bag.indexOf(k),1)}if(o.flag)S.flags[o.flag]=true;S.decisions.push({title:e.title,choice:o.t,result:o.r,fact:e.fact});log(`${e.hour}h｜${e.title}：${o.t}`);let effects=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k).n} ${v>0?'+':''}${v}</span>`).join('');openDialog(`<div class="eyebrow">事件結果 · ${e.hour} 小時</div><h2 id="dialogTitle">${e.title}</h2><p>${o.r}</p><div class="effect">${effects}</div><div class="notice"><b>防災知識</b><br>${e.fact}</div><div class="source"><a href="${e.source||sourceMnd}" target="_blank" rel="noopener">查看參考資料</a></div><div class="foot"><button class="primary" data-action="next">${currentEvent===E.length-1?'查看結局':'繼續'}</button></div>`,'result');renderUI()}
 function next(){if(S.stats.health<=10){end(true);return}currentEvent++;if(currentEvent>=E.length){end(false);return}let m=E[currentEvent].loc;if(m!==mode&&m!=='alarm'){setMap(m);sceneTransition(m==='basement'?'地下避難':'臨時安置',`H + ${String(E[currentEvent].hour).padStart(2,'0')} · 新場景`);playCue('arrival');log(m==='basement'?'抵達地下避難空間。':'依官方人員指示抵達救濟站。')}closeDialog();renderUI();toast(`新任務｜${E[currentEvent].title} · 前往${E[currentEvent].npc}`)}
 function base_end(failed){S.phase='end';const packed=S.packed;let name,desc;if(failed){name='如果能重來';desc='累積風險使本次模擬提前中止。真實危機中應立即尋求救災與醫療協助。'}else if(S.stats.trust>=85&&S.flags.helper&&S.stats.health>=65){name='守護家園';desc='你在照顧自己的同時，安全地協助居民，成為社區韌性的一部分。'}else if(S.flags.family&&S.stats.comm>=35&&S.stats.health>=55){name='我回來了';desc='你平安度過危機最初72小時，也與家人建立了可靠的聯繫。'}else if(S.flags.truth&&S.stats.trust>=55){name='真相守門人';desc='你選擇相信可靠資訊，避免謠言擴散，幫助大家採取正確行動。'}else if(S.stats.health<45||S.stats.energy<25){name='陌生人的善意';desc='物資或體力不足，所幸你在救濟站及其他居民協助下度過危機。'}else if(S.flags.noodles){name='泡麵富翁';desc='你的泡麵存量相當驚人，卻沒有熱水。下次先準備不用煮的食物吧。'}else if(S.stats.comm<20){name='永遠的離線';desc='通訊資源不足造成不便，你依賴現場人員的可靠資訊度過危機。'}else{name='平安度過';desc='你遵循指引，在個人準備及公共協助下平安度過最初72小時。'}let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem('evac72-endings')||'[]');if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-endings',JSON.stringify(unlocked))}catch{unlocked=[name]}renderUI();openDialog(`<div class="eyebrow">結局解鎖 · ${unlocked.length} / 8</div><h1 id="dialogTitle">${name}</h1><p>${desc}</p><div class="effect">${stages.map(s=>`<span class="chip">${s.n} ${S.stats[s.k]}</span>`).join('')}</div><h2 style="font-size:18px;margin-top:20px">你的避難包檢查</h2><p class="caption">依開局攜帶物品評估，分類覆蓋不代表實際數量足夠。</p><div class="result-grid">${groups.map(g=>{let ok=g.slice(1).some(k=>packed.includes(k));return `<div class="check ${ok?'good':'miss'}">${ok?'✓ 已準備':'○ 建議補充'}｜${g[0]}</div>`}).join('')}</div><p class="caption">原始攜帶：${packed.length?packed.map(k=>ITEMS[k].n).join('、'):'無'}</p><div class="notice">現實中請平時準備個人1–3天份緊急避難包、依能力負重，並定期更新；不要等到警報才搜集物資。</div><h2 style="font-size:18px">你的決策紀錄</h2>${S.decisions.map(d=>`<details style="border-bottom:1px solid #52695a;padding:7px 0"><summary>${d.title}</summary><p class="caption">你的選擇：${d.choice}</p><p class="caption">${d.fact}</p></details>`).join('')}<p class="source"><a href="${sourceBag}" target="_blank" rel="noopener">官方避難包清單</a> · <a href="${sourceMnd}" target="_blank" rel="noopener">官方災害應對</a> · <a href="${sourceDanas}" target="_blank" rel="noopener">丹娜絲颱風災害紀實</a></p><div class="foot"><button class="primary" data-action="restart">再挑戰一次</button></div>`,'end')}
@@ -1280,12 +1363,12 @@ const portal=(id,x,y,n,kind)=>({id,x,y,n,kind,npc:true,col:'#d4c782'});
 const opt=(t,r,d={},other={})=>({t,r,d,...other});
 const ev=(id,loc,npc,title,text,options,fact,other={})=>({id,loc,npc,title,text,options,fact,...other});
 const QUESTS=[
- ev('manager','hall','manager','五樓的最後一盞燈','周管理員拿著一串鑰匙，手上夾著住戶名單。樓道裡有人還沒搞清楚狀況。你聽見他問：「有人知道陳伯在哪裡嗎？」',[
+ ev('manager','hall','manager','五樓的住戶名單','周管理員拿著一串鑰匙，手上夾著住戶名單。樓道裡有人還沒搞清楚狀況。你聽見他問：「有人知道陳伯在哪裡嗎？」',[
  opt('告訴他陳伯住哪一側，請管理員協助','管理員點頭，聯繫了其他住戶。', {trust:5},{rel:{manager:2},flag:'managerHelp'}),opt('先走到樓梯入口，不耽誤避難','他揮手示意你注意腳下。',{}, {rel:{manager:1}})],'警報響起後以立即避難為優先，在安全情況下協助他人。'),
- ev('stairsUncle','stairs','uncle','樓梯上的陳伯','陳伯走得慢，緊張地扶著扶手。樓梯照明忽明忽暗，其他住戶在後面。',[
+ ev('stairsUncle','stairs','uncle','樓梯上的陳伯','陳伯走得慢，緊張地扶著扶手。他身後的住戶放慢了腳步。',[
  opt('用手電筒照明，請管理員安排協助','陳伯看清台階，記住了你。', {trust:12,energy:-3},{need:['flash'],rel:{uncle:3},flag:'stairsHelp'}),opt('保持安全距離，通知管理員協助','管理員來到樓梯間，陳伯安下心。',{trust:7},{rel:{uncle:2},flag:'stairsHelp'}),opt('專心走樓梯，將通道留給其他人','你跟著居民向下，陳伯也有人照應。',{})],'避免搭電梯；遵循現場指引，不因協助他人而危及自己。'),
- ev('blackout','basement','volunteer','黑暗中的腳步聲','燈熄滅了。許志工正用手機照明，一位居民找不到座位。你背包裡的東西突然變得很重要。',[
- opt('拿出手電筒，協助安全照明','志工騰出了雙手整理通道。陳伯遠遠向你點頭。',{trust:12,energy:-2},{need:['flash'],rel:{volunteer:2,uncle:1},flag:'light'}),opt('把備用電池交給志工','志工的手電筒重新亮了起來。',{trust:10},{need:['battery'],use:['battery'],rel:{volunteer:2},flag:'light'}),opt('留在安全位置，請志工協助','你等到照明恢復，避免在黑暗裡走動。',{trust:3,energy:-3}),opt('用手機當手電筒，留在原地照亮附近','有了一點光，但電力變得更緊張。',{comm:-14,trust:5},{min:{comm:15},rel:{volunteer:1}})],'停電時使用手電筒等安全照明，無照明時避免冒險移動。',{source:sourceDanas,history:'史實啟發：2025 丹娜絲颱風造成大範圍停電。'}),
+ ev('blackout','basement','volunteer','黑暗中的腳步聲','許志工把營燈放到通道邊。長椅另一頭還暗著，一位居民伸手摸索座位。',[
+ opt('拿出手電筒，協助安全照明','志工騰出了雙手整理通道。陳伯遠遠向你點頭。',{trust:12,energy:-2},{need:['flash'],rel:{volunteer:2,uncle:1},flag:'light'}),opt('把備用電池交給志工','志工的手電筒重新亮了起來。',{trust:10},{need:['battery'],use:['battery'],rel:{volunteer:2},flag:'light'}),opt('留在安全位置，請志工協助','你在原地等。許志工把營燈移近，帶你和那位居民坐下。',{trust:3,energy:-3}),opt('用手機當手電筒，留在原地照亮附近','有了一點光，但電力變得更緊張。',{comm:-14,trust:5},{min:{comm:15},rel:{volunteer:1}})],'停電時使用手電筒等安全照明，無照明時避免冒險移動。',{source:sourceDanas,history:'史實啟發：2025 丹娜絲颱風造成大範圍停電。'}),
  ev('phone','basement','aunt','最後的 3%','林阿姨的手機沒訊號。你的家人傳來「還好嗎？」她也在等兒子的回覆。兩個人盯著同一格訊號，像在等考試成績。',[
  opt('接上自己的行動電源與線，聯絡家人','你的訊息傳出去了。林阿姨也鬆了一口氣。',{comm:35,trust:3},{need:['power','cable'],once:'charge',flag:'family',rel:{aunt:1}}),opt('簡短傳出平安訊息，關閉非必要功能','訊息有機會送出；你省下剩餘的電。',{comm:-7},{min:{comm:8},flag:'family',rel:{aunt:1}}),opt('一起寫下紙本聯絡資料，請現場人員協助','你們留下可靠聯絡方式，林阿姨記得你的名字。',{trust:8},{need:['contact'],flag:'contactPlan',rel:{aunt:3}}),opt('先等通訊恢復，和林阿姨聊天','她告訴你小晴住在附近，請你有機會關心她。',{energy:-3,trust:4},{rel:{aunt:2},flag:'knowKid'})],'保留通訊設備電力，使用簡短訊息報平安，備妥紙本聯絡資料。',{source:sourceDanas,history:'史實啟發：颱風造成基地臺及通訊服務受損。'}),
  ev('rumor','basement','notice','三十七個未讀訊息','群組瘋傳一張「解除警報」截圖。阿哲說：「這個轉傳次數超多欸。」廣播還沒說可以離開。',[
@@ -1299,7 +1382,7 @@ const QUESTS=[
  ev('offline','basement','gamer','沒有網路的一小時','阿哲把手機舉得很高，還是只有一格訊號。你們開始討論要怎樣在收容站找到彼此。',[
  opt('拿紙本資訊寫下集合點','你們約好到了救濟站再碰面。',{trust:7},{need:['contact'],rel:{gamer:3},flag:'meetPlan'}),opt('用哨子提醒附近志工（不干擾現場指揮）','志工回應並協助確認安置安排。',{trust:5},{need:['whistle'],rel:{volunteer:2},flag:'signal'}),opt('一起詢問志工，記住集合處','你們知道接下來去哪裡。',{trust:4},{rel:{gamer:2}})],'預先約定聯絡方式與集合點；依現場指揮使用求救用品。',{optional:true}),
  ev('register','relief','reg','名字先寫這裡','你走進國小體育館。桌上放著一疊登記表，志工忙得連原子筆都快找不到。',[
- opt('出示證件和紙本聯絡資訊','資料很快核對完成，志工幫你登記聯繫需求。',{trust:8,comm:12},{need:['id','contact'],flag:'registered',rel:{reg:3},extraFlag:'contactPlan'}),opt('出示證件，口頭提供聯絡方式','你完成登記。',{trust:5},{need:['id'],flag:'registered',rel:{reg:2}}),opt('說明沒有帶證件的情況，請志工協助','志工依程序協助登記。沒有證件也能求助。',{trust:4,energy:-3},{flag:'registered',rel:{reg:1}})],'救濟站可提供臨時安置及聯繫等協助。沒有證件仍應尋求協助。'),
+ opt('出示證件和紙本聯絡資訊','資料很快核對完成，志工幫你登記聯繫需求。',{trust:8,comm:12},{need:['id','contact'],flag:'registered',rel:{reg:3},extraFlag:'contactPlan'}),opt('出示證件，口頭提供聯絡方式','你完成登記。',{trust:5},{need:['id'],flag:'registered',rel:{reg:2}}),opt('請志工協助確認登記方式','志工依程序協助登記。沒有證件也能求助。',{trust:4,energy:-3},{flag:'registered',rel:{reg:1}})],'救濟站可提供臨時安置及聯繫等協助。沒有證件仍應尋求協助。'),
  ev('water','relief','supply','水桶只剩一半','下一批飲水的車子延遲了。補給站阿姨看著名冊，問你是否需要飲水。',[
  opt('喝自己的飲用水，把配發留給需要的人','你補充水分，阿姨向你道謝。',{energy:14,health:8,trust:6},{need:['water'],use:['water'],rel:{supply:2}}),opt('告知需求，依序領取安全飲水','阿姨安排了安全飲水。',{energy:8,health:5},{rel:{supply:1}}),opt('先休息，等下一批補給','你沒有勉強自己外出尋找來路不明的水。',{energy:-7})],'使用安全飲水；缺水向救濟站反映需求，不喝來源不明的水。',{source:sourceDanas,history:'史實啟發：臺灣颱風、地震可能造成供水與道路中斷。'}),
  ev('food','relief','aunt','泡麵富翁','今晚的餐點延遲。林阿姨看著你背包，忍不住問：「你那個泡麵有附熱水嗎？」',[
@@ -1361,8 +1444,9 @@ function setMap(m){gameAudio.stopTalk();if(['home','basement','relief'].includes
   furniture=[];objects=[person('uncle',8,10),portal('downstairs',18,16,'B1 避難入口','down')];S.px=7;S.py=16;
  }
  else{furniture=[{x:2,y:3,w:6,h:1,t:'bench',col:'#8aa393'},{x:18,y:3,w:6,h:1,t:'bench',col:'#8aa393'},{x:10,y:3,w:6,h:1,t:'table',col:'#b49e79'},{x:2,y:12,w:5,h:2,t:'bench',col:'#8aa393'},{x:19,y:12,w:5,h:2,t:'bench',col:'#8aa393'},{x:11,y:8,w:4,h:2,t:'table',col:'#a88b62'}];objects=[{...person('family',13,5),n:S.flags.family?'家人':'聯絡服務桌'},person('aunt',5,6),person('kid',8,11),person('gamer',18,11),person('uncle',4,15),person('volunteer',21,6),person('manager',9,5),person('nurse',16,15),portal('ending',13,16,'結局手帳','ending')];S.px=13;S.py=14;for(let y=1;y<=2;y++)for(let x=1;x<25;x++)map[y][x]='wall';for(const [x,y] of [[1,4],[24,4],[1,13],[24,13],[7,8],[19,8],[7,17],[19,17]])map[y][x]='wall';addReachablePerson('reg',[[4,10],[5,10],[6,10],[8,7]]);addReachablePerson('supply',[[21,10],[22,10],[23,10],[20,7]]);}path=[];target=null;resetMotion();bgCache=null;lightCache=null}
-function drawBase(){oldDrawBase();if(mode==='hall'){rug(10*T+3,11*T+3,6*T-6,3*T-6,'#9eb0a1');r(0,18*T,W*T,T,'#384b50');label('五 樓 公 共 大 廳',13*T,18*T+21,'#ece3c7',14);for(const x of [5,21]){let a=x*T-28,b=5*T-25;tileRect(a,b,56,73,x===5?'#9da9a6':'#7c9290','#4b595b');if(x===5){r(a+27,b+5,2,62,'#4f6063');r(a+6,b+7,18,58,'#c2ccbe');r(a+31,b+7,18,58,'#bbc4b7');r(a+18,b-11,20,9,'#192b33');label('5',a+28,b-3,'#f7b679',10)}else{for(let i=0;i<7;i++){r(a+5,b+7+i*8,46,7,'#b0b9aa');r(a+5,b+13+i*8,46,2,'#657a76')}label('↓',a+28,b+42,'#294a45',24)}label(x===5?'電梯':'樓梯',a+28,b+85,'#354e4d',12)}for(let x=10;x<16;x++){r(x*T+2,12*T+2,T-4,T-4,'#a6b1a0');r(x*T+5,12*T+25,T-10,3,'#b8c2b1')}label('5F',13*T,8*T+18,'#455b58',18)}
+function drawBase(){oldDrawBase();if(mode==='hall'){rug(10*T+3,11*T+3,6*T-6,3*T-6,'#9eb0a1');r(0,18*T,W*T,T,'#384b50');label('五 樓 公 共 大 廳',13*T,18*T+21,'#ece3c7',14);for(const x of [5,21]){let a=x*T-28,b=5*T-25;tileRect(a,b,56,73,x===5?'#9da9a6':'#7c9290','#4b595b');if(x===5){r(a+27,b+5,2,62,'#4f6063');r(a+6,b+7,18,58,'#c2ccbe');r(a+31,b+7,18,58,'#bbc4b7');r(a+18,b-11,20,9,'#192b33');label('停用',a+28,b-3,'#f7b679',8)}else{for(let i=0;i<7;i++){r(a+5,b+7+i*8,46,7,'#b0b9aa');r(a+5,b+13+i*8,46,2,'#657a76')}label('↓',a+28,b+42,'#294a45',24)}label(x===5?'電梯':'樓梯',a+28,b+85,'#354e4d',12)}for(let x=10;x<16;x++){r(x*T+2,12*T+2,T-4,T-4,'#a6b1a0');r(x*T+5,12*T+25,T-10,3,'#b8c2b1')}label('5F',13*T,8*T+18,'#455b58',18)}
   if(mode==='stairs')drawStairwell();
+ if(mode==='basement'){r(4*T,18*T,W*T-8*T,26,'#304649');label('地下等候區 · 營燈照明',13*T,18*T+20,'#dce8cf',13);}
  if(mode==='relief'){// gym markings, station signs, boxes and folded blankets
  ctx.save();ctx.strokeStyle='#e9e1c8';ctx.lineWidth=2;ctx.strokeRect(8*T,5.5*T,10*T,9.5*T);ctx.beginPath();ctx.arc(13*T,10*T,2*T,0,Math.PI*2);ctx.stroke();ctx.restore();for(const [x,y,t] of [[5,1,'登記服務'],[21,1,'物資配發'],[21,8,'急救服務'],[4,7,'臨時休息']]){let a=x*T,b=y*T;r(a-48,b+4,96,17,'#395454');r(a-46,b+6,92,13,'#597b73');label(t,a,b+16,'#f5ebce',10)};r(0,18*T,W*T,T,'#536e69');label('國小體育館 · 臨時安置',13*T,18*T+27,'#f3e7c9',12)}
  if(mode==='final'){r(0,0,W*T,H*T,'#798e74');for(let y=0;y<H;y++)for(let x=0;x<W;x++){let q=(x*13+y*17)%5;r(x*T,y*T,T,T,['#8da485','#92a987','#879d80','#8ea583','#95aa89'][q]);if(q===0){r(x*T+5,y*T+13,3,5,'#69896e');r(x*T+20,y*T+21,4,2,'#b5bf87')}}
@@ -1382,12 +1466,27 @@ function nearest(){if(S.phase==='story')return objects.filter(o=>o.npc&&near(o)&
 function atDoor(){return mode==='home'&&S.py===currentHome.door.y&&S.px===currentHome.door.x}
 function stepDelay(){return S.phase==='tutorial'?115:S.phase==='prep'||S.phase==='evacuate'?175+capacity()*35:125+capacity()*9+(S.stats.energy<30?55:0)}
 function doorDistance(){if(mode!=='home')return 0;return bfs(currentHome.door.x,currentHome.door.y)?.length??99}
-function move(dx,dy){if(performance.now()-S.lastStep<stepDelay())return false;let ok=oldMove(dx,dy);if(ok){S.lastStep=performance.now();S.steps++;if(S.phase==='story'){S.storySteps++;incidentStep();if(S.storySteps%35===0)changeStats({energy:-(capacity()>=10?3:1)});}anim.end=anim.start+(reduced?0:Math.min(stepDelay()-8,170));renderUI()}return ok}
+function move(dx,dy){if(performance.now()-S.lastStep<stepDelay())return false;let ok=oldMove(dx,dy);if(ok){S.lastStep=performance.now();S.steps++;if(S.phase==='story'){S.storySteps++;if(mode==='stairs'&&S.px>=15&&S.py>=11)playStairBlackout();incidentStep();if(S.storySteps%35===0)changeStats({energy:-(capacity()>=10?3:1)});}anim.end=anim.start+(reduced?0:Math.min(stepDelay()-8,170));renderUI()}return ok}
 function recordItem(k,where,consume=false){if(!has(k))return;S.used[k]??=[];S.used[k].push(where);if(consume){S.bag.splice(S.bag.indexOf(k),1);S.spent[k]=(S.spent[k]||0)+1}}
 function changeStats(d){for(let [k,v] of Object.entries(d||{}))if(k in S.stats)S.stats[k]=clamp(S.stats[k]+v)}
 function changeRel(d){for(let [k,v] of Object.entries(d||{}))S.relations[k]=Math.max(-2,Math.min(8,(S.relations[k]||0)+v))}
-function condition(o){if(o.fatal&&mode==='basement'&&S.clock>=10)return '已解除警報，這個事件不再適用';let missing=(o.need||[]).filter(k=>!has(k));if(missing.length)return '缺少 '+missing.map(k=>ITEMS[k].n).join('、');if(o.any&&!o.any.some(has))return '需要 '+o.any.map(k=>ITEMS[k].n).join(' 或 ');if(o.once&&S.flags['used_'+o.once])return '先前已用完電量';if(o.requires&&!S.flags[o.requires])return '尚未觸發前置劇情';if(o.relation&&Object.entries(o.relation).some(([k,v])=>(S.relations[k]||0)<v))return '需要先建立人物關係';if(o.min&&Object.entries(o.min).some(([k,v])=>S.stats[k]<v))return '目前狀態不足';if(o.max&&Object.entries(o.max).some(([k,v])=>S.stats[k]>v))return '目前不需要這項安排';return ''}
-function optionOK(o){return !condition(o)}
+function hasChoiceGear(o) {
+  if (o.once && S.flags['used_'+o.once]) return false;
+  if ((o.requires==='managerCard' || o.requires==='bear') && !S.flags[o.requires]) return false;
+  return (!o.need || o.need.every(has)) && (!o.use || o.use.every(has))
+      && (!o.any || o.any.some(has)) && (!o.useAny || o.useAny.some(has));
+}
+function offeredQuestOptions(e) {
+  return e.options.map((o,i)=>({o,i})).filter(({o})=>hasChoiceGear(o));
+}
+function waitGear() {
+  const candidates = mode==='relief' && S.scenario==='rain' ? ['blanket','jacket']
+      : mode==='relief' && S.scenario==='network' ? ['radio'] : ['flash'];
+  return candidates.find(has);
+}
+
+function condition(o){if(o.fatal&&mode==='basement'&&S.clock>=10)return '已解除警報，這個事件不再適用';if(o.requires&&!S.flags[o.requires])return '尚未觸發前置劇情';if(o.relation&&Object.entries(o.relation).some(([k,v])=>(S.relations[k]||0)<v))return '需要先建立人物關係';if(o.min&&Object.entries(o.min).some(([k,v])=>S.stats[k]<v))return '目前狀態不足';if(o.max&&Object.entries(o.max).some(([k,v])=>S.stats[k]>v))return '目前不需要這項安排';return ''}
+function optionOK(o){return hasChoiceGear(o) && !condition(o)}
 function advance(n){oldAdvance(n);requestAnimationFrame(updateCoach)}
 function updateCoach(){const active=S.phase==='tutorial'&&$('overlay').hidden;document.body.classList.toggle('coaching',active);document.body.dataset.coach=active?String(tutorialStep):'';}
 function renderUI(){checkMilestones();oldRender();let p=S.phase;let prep=p==='prep'||p==='evacuate';$('location').textContent=mode==='home'?'自家公寓 · '+currentHome.name:LOC[mode];$('capacity').textContent=`負重 ${capacity()}／${CAP}`;let b=$('weightReadout');if(b){let factor=Math.round(175/stepDelay()*100);b.innerHTML=prep?`<strong>移速 ${factor}%</strong> · ${capacity()>=10?'重裝':'輕裝'}<span>回門口估計 ${Math.ceil(doorDistance()*stepDelay()/1000)} 秒</span>`:p==='story'?'':'負重會影響移速。'}
@@ -1398,19 +1497,19 @@ function renderUI(){checkMilestones();oldRender();let p=S.phase;let prep=p==='pr
  $('wait').hidden=!(p==='story'&&['basement','relief'].includes(mode)&&S.clock<(mode==='basement'?10:70));updateCoach();renderTouchCopy();gameAudio.sync()}
 function startPrep(){if(S.phase!=='tutorial'||tutorialStep!==6)return;closeDialog();S.bag=[];S.stats={health:100,energy:85,comm:35,trust:0};S.log=[];S.flags={};S.decisions=[];S.phase='prep';S.seconds=60;S.deadline=performance.now()+60000;S.steps=0;S.lastStep=0;S.scenario=shuffle(['rain','network','blackout'])[0];S.pool=[...new Set([...coreIDs,'manager','stairsUncle','kidToy','gamer','kidReunion','gamerTrade','auntAfter','volunteer','shoe',...ARC_IDS,...sampleIDs('basement',4,['kidToy','gamer',...(S.scenario==='network'?['offline']:[])]),...sampleIDs('relief',6,['kidReunion','gamerTrade','volunteer',...(S.scenario==='rain'?['rain']:[])])])];setMap('home');renderUI();log('19:42｜緊急整備通知 · 60 秒內拾取物資並走到大門。');toast('倒數開始！記得保留回到大門的時間');playCue('notify')}
 function timeUp(){if(S.phase!=='prep')return;S.seconds=0;S.phase='evacuate';S.late=true;S.flags.late=true;S.readySec=0;S.bagAtAlarm=[...S.bag];changeStats({energy:-12});keys={};path=[];target=null;closeDialog();playEvacuationAlert();log('00:00｜正式警報響起，停止搜集，立即走向出口。');toast('超時！不能再撿道具，立即撤離。');renderUI()}
-function finishPrep(){if(!['prep','evacuate'].includes(S.phase))return;if(!atDoor()){toast('必須先走到大門前。');return}if(S.phase==='prep'&&performance.now()>=S.deadline)timeUp();S.readySec=S.late?0:Math.max(0,Math.ceil((S.deadline-performance.now())/1000));S.packed=[...S.bag];S.phase='story';S.clock=0;S.route.push('住宅');for(const [k,id] of [['shoes','shoe'],['hygiene','hygiene'],['whistle','offline'],['console','gamer'],['laptop','gamer']])if(has(k)&&!S.pool.includes(id))S.pool.push(id);closeDialog();changeStats({energy:S.late?-5:0});setMap('hall');log(S.late?'超時後撤離｜住宅整備挑戰未達成。':`準時撤離｜剩餘 ${S.readySec} 秒，負重 ${capacity()}。`);sceneTransition(S.late?'五樓 · 沿樓梯撤離':'五樓 · 警報響起',S.late?'警報仍在持續':'模擬警報');playEvacuationAlert();renderUI()}
-function moveScene(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);S.clock=Math.max(S.clock,clock);S.route.push(LOC[m]);setMap(m);renderUI();sceneTransition(LOC[m],`H + ${String(S.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`)}
+function finishPrep(){if(!['prep','evacuate'].includes(S.phase))return;if(!atDoor()){toast('必須先走到大門前。');return}if(S.phase==='prep'&&performance.now()>=S.deadline)timeUp();S.readySec=S.late?0:Math.max(0,Math.ceil((S.deadline-performance.now())/1000));S.packed=[...S.bag];S.phase='story';S.clock=0;S.route.push('住宅');for(const [k,id] of [['shoes','shoe'],['hygiene','hygiene'],['whistle','offline'],['console','gamer'],['laptop','gamer']])if(has(k)&&!S.pool.includes(id))S.pool.push(id);closeDialog();changeStats({energy:S.late?-5:0});setMap('hall');log('H + 00｜家裡和五樓大廳都還亮著。對講機通報地下層公共照明不穩，管理處已停用電梯。');log(S.late?'超時後撤離｜住宅整備挑戰未達成。':`準時撤離｜剩餘 ${S.readySec} 秒，負重 ${capacity()}。`);sceneTransition(S.late?'五樓 · 沿樓梯撤離':'五樓 · 警報響起',S.late?'警報仍在持續':'模擬警報');playEvacuationAlert();renderUI();toast('對講機響起：「五樓正常，B1 照明不穩。請走樓梯。」')}
+function moveScene(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);S.clock=Math.max(S.clock,clock);S.route.push(LOC[m]);setMap(m);renderUI();sceneTransition(LOC[m],`H + ${String(S.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`);if(m==='basement'){incidentState().next=performance.now()+3200;log('H + 02｜B1 頂燈仍未恢復。許志工已點亮營燈，在長椅旁引導居民就座。');toast('長椅旁亮著幾盞營燈。許志工招呼居民坐下。')}}
 function openPortal(o){
  if(o.kind==='door'){finishPrep();return}
- if(o.kind==='lift'){S.flags.liftTried=true;changeStats({energy:-4});openDialog(`<div class="eyebrow">五樓 · 電梯</div><h2 id="dialogTitle">沒有回應</h2><p>樓層顯示器閃了兩下，停在「—」。你白白多等了一會；樓梯入口仍然亮著緊急指示燈。</p><div class="foot"><button class="primary" data-action="close">轉身前往樓梯</button></div>`,'npc');renderUI();return}
+ if(o.kind==='lift'){if(!S.flags.liftTried){S.flags.liftTried=true;changeStats({energy:-4});}openDialog(`<div class="eyebrow">五樓 · 電梯</div><h2 id="dialogTitle">電梯已停用</h2><p>按鍵沒有回應。管理處貼了張紙：「警報期間暫停使用，請走樓梯。」樓梯入口的綠燈亮著。</p><div class="foot"><button class="primary" data-action="close">轉身前往樓梯</button></div>`,'npc');renderUI();return}
  if(o.kind==='stairs'){S.flags.stairs=true;moveScene('stairs',1);return}
  if(o.kind==='down'){
-  if(!S.flags.stairCrossed){playStairBlackout();let load=capacity(),risk=load>=10&&!has('shoes');openDialog(`<div class="eyebrow">B1 · 樓梯最後一段</div><h2 id="dialogTitle">燈，突然熄了。</h2><p>底下傳來腳步聲。幾秒後，緊急指示燈仍未亮起。${risk?'你的背包沉得讓肩膀發麻，腳上的鞋也不太穩。':''}你聽見管理員叫大家先停下。</p><div class="choices"><button class="choice" data-cross="flash" ${has('flash')?'':'disabled'}><strong>使用手電筒，確認台階後慢慢下樓</strong>${has('flash')?'':'<span>缺少手電筒</span>'}</button><button class="choice" data-cross="wait"><strong>握住扶手，等待工作人員協助通行</strong><span>耗時、消耗體力，但能安全通行</span></button><button class="choice danger-choice" data-cross="rush"><strong>不想等了，直接摸黑往下衝</strong><span>高風險 · 負重及鞋具會影響後果</span></button></div><div class="foot"><button data-action="close">再等等</button></div>`,'npc');return}
+  if(!S.flags.stairCrossed){playStairBlackout();let load=capacity(),risk=load>=10&&!has('shoes');openDialog(`<div class="eyebrow">B1 · 樓梯最後一段</div><h2 id="dialogTitle">綠燈下的最後幾階</h2><p>對講機傳來回報：「B1 公共照明迴路跳了，這段樓梯和等候區的頂燈都熄了。」五樓住家用的是另一條迴路。出口燈靠自己的電池亮著，你看得清箭頭，卻看不清腳下的台階。${risk?'你的背包沉得讓肩膀發麻，腳上的鞋也不太穩。':''}底下有人提著營燈過來。</p><div class="choices">${has('flash')?'<button class="choice" data-cross="flash"><strong>使用手電筒，確認台階後慢慢下樓</strong></button>':''}<button class="choice" data-cross="wait"><strong>握住扶手，等待工作人員協助通行</strong><span>耗時、消耗體力，但能安全通行</span></button><button class="choice danger-choice" data-cross="rush"><strong>不想等了，直接摸黑往下衝</strong><span>高風險 · 負重及鞋具會影響後果</span></button></div><div class="foot"><button data-action="close">再等等</button></div>`,'npc');return}
   moveScene('basement',2);return
  }
  if(o.kind==='transfer'&&mode==='basement'){
   if(S.clock<10){openDialog(`<div class="eyebrow">仍在防空避難</div><h2 id="dialogTitle">等候正式通知</h2><p>出口尚未開放。你可以與居民交談，也可以直接休息至收到通知。不需要完成任何人物任務。</p><div class="foot"><button data-action="close">留在場景</button><button class="primary" data-action="waitBasement">在安全處等候</button></div>`,'npc');return}
-  openDialog(`<div class="eyebrow">官方模擬通知 · 解除警報</div><h2 id="dialogTitle">下一站，國小體育館</h2><p>工作人員確認解除警報。你的住宅暫不宜返回，附近國小已開設救濟站。你可以留下告別，或跟著引導人員離開。</p><div class="foot"><button data-action="close">再待一下</button><button class="primary" data-action="relief">前往救濟站</button></div>`,'npc');return
+  openDialog(`<div class="eyebrow">官方模擬通知 · 解除警報</div><h2 id="dialogTitle">下一站，國小體育館</h2><p>廣播宣布解除警報。B1 的頂燈仍暗著，工作人員提著營燈在集合點點名。你的住宅待檢，先跟隊伍到國小體育館安置。</p><div class="foot"><button data-action="close">再待一下</button><button class="primary" data-action="relief">前往救濟站</button></div>`,'npc');return
  }
  if(o.kind==='transfer'&&mode==='relief'){
   if(S.clock<70){openDialog(`<div class="eyebrow">臨時安置中</div><h2 id="dialogTitle">安置通知尚未公布</h2><p>你可以找居民聊聊，或到休息區等候。</p><div class="foot"><button data-action="close">繼續探索</button><button class="primary" data-action="waitRelief">休息至下一階段</button></div>`,'npc');return}
@@ -1420,31 +1519,594 @@ function openPortal(o){
 }
 function crossStairs(choice){if(mode!=='stairs'||S.flags.stairCrossed)return;let load=capacity(),shoes=has('shoes'),delta=-(4+Math.ceil(load*.7)),damage=0,result='';if(choice==='flash'&&!has('flash'))return;
  if(choice==='flash'){recordItem('flash','樓梯斷電');result='手電筒照亮了踏面，你安全抵達地下室。';}
- else if(choice==='wait'){delta-=6;result='你等到有人指引通行，安全抵達地下室。';}
+ else if(choice==='wait'){delta-=6;result='工作人員提著營燈照亮台階，你扶著欄杆走到等候區。';}
  else {S.flags.riskCount=(S.flags.riskCount||0)+1;S.flags.stairInjury=true;damage=load>=11&&!shoes?80:load>=8&&!shoes?58:36;delta-=14;result='你在看不清台階的情況下失去平衡，受傷了。';if(load>=13&&!shoes){damage=100;result='你在黑暗中失去平衡，發生致命意外。';S.flags.deathCause='重裝時在黑暗樓梯冒險奔跑，發生致命意外。';}}
  if(shoes){recordItem('shoes','樓梯撤離');if(choice==='rush')damage=Math.max(0,damage-10)}changeStats({health:-damage,energy:delta});S.flags.stairCrossed=true;S.decisions.push({title:'樓梯斷電',choice:choice==='flash'?'手電筒照明':choice==='wait'?'等待協助':'摸黑奔跑',result,items:choice==='flash'?['flash']:[],fact:'照明不足時避免冒險移動，遵循現場指引。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();moveScene('basement',2);
 }
 function waitGoal(){return mode==='basement'?10:S.clock<36?36:70}
-function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=isBas?'flash':S.scenario==='rain'?'blanket':S.scenario==='network'?'radio':'flash',alt=gear==='blanket'&&has('jacket')?'jacket':gear;let situation=isBas?'燈光不穩，地下室悶熱，大家等候廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'工作人員正在測試備用照明，安排大家輪流休息。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室等候區':'體育館休息區'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p><div class="story-note">可以選擇休息，也可以繼續探索。${has(alt)?`你攜帶了${ITEMS[alt].n}，有機會在這段等待中派上用場。`:''}</div><div class="choices"><button class="choice" data-wait="self" ${w||f?'':'disabled'}><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')||'沒有可用飲食'}</span></button><button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>不需要道具；等候配發會消耗體力</span></button><button class="choice" data-wait="gear" ${has(alt)&&!S.flags.stairInjury?'':'disabled'}><strong>使用${ITEMS[alt].n}，減輕這段等待的困難</strong><span>${S.flags.stairInjury?'傷勢尚未處理，應先接受照護':has(alt)?'保留飲食，消耗少量體力':'背包缺少道具'}</span></button><button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
-function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=isBas?'flash':S.scenario==='rain'?(has('blanket')?'blanket':'jacket'):S.scenario==='network'?'radio':'flash';if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){recordItem('water','長時間等候',true);items.push('water')}if(f){recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='你在現場安排下休息，有需要時得到安全飲水與照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}S.clock=goal;S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
+function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=waitGear();let situation=isBas?'許志工把營燈放在長椅旁。地下室有些悶，大家坐著等廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'工作人員正在測試備用照明，安排大家輪流休息。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室等候區':'體育館休息區'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p><div class="story-note">可以選擇休息，也可以繼續探索。</div><div class="choices">${w||f?`<button class="choice" data-wait="self"><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')}</span></button>`:''}<button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>等候配發會消耗體力</span></button>${gear&&!S.flags.stairInjury?`<button class="choice" data-wait="gear"><strong>使用${ITEMS[gear].n}休息</strong><span>保留飲食，消耗少量體力</span></button>`:''}<button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
+function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=waitGear();if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){recordItem('water','長時間等候',true);items.push('water')}if(f){recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='你在現場安排下休息，有需要時得到安全飲水與照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}S.clock=goal;S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
 
 function interactObject(o){if(!o)return;if(S.phase==='story'&&near(o)&&Object.hasOwn(CHARACTERS,o.id))recordResidentMeeting(o.id);if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}if(RESIDENT_VISITS[mode]?.id===o.id){
       if(S.world?.visit?.offered){acceptResidentVisit();return}
       if(S.world?.visit)finishResidentVisit('met',performance.now());
       if(!S.invitations)S.invitations={};
       if(!S.invitations[mode])S.invitations[mode]='met';
-    }let es=questsFor(o.id);if(es.length===1){showQuest(es[0]);return}if(es.length>1){openDialog(`<div class="eyebrow">${LOC[mode]} · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p class="caption">${chipSpeakers[o.id]?'「你想聊什麼？」':'請選擇要查看的主題。'}</p><div class="choices">${es.map(e=>`<button class="choice" data-quest="${e.id}"><strong>${e.title}</strong></button>`).join('')}</div><div class="foot"><button data-action="close">離開</button></div>`,'npc',o.id);return}let done=QUESTS.filter(e=>e.npc===o.id&&S.done.includes(e.id));let line=characterIdle(o.id,done);openDialog(`<div class="eyebrow">${LOC[mode]}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">離開</button></div>`,'npc',o.id)}}
+    }let es=questsFor(o.id);if(es.length===1){showQuest(es[0]);return}if(es.length>1){showTalkTopics(o.id,es);return}let done=QUESTS.filter(e=>e.npc===o.id&&S.done.includes(e.id));let line=characterIdle(o.id,done);visitResident(o,line)}}
+
 function interact(){if(!$('overlay').hidden)return;let o=nearest();if(!o){toast('靠近道具、居民或出口，再按 E。');return}interactObject(o)}
 function goObject(o){if(!o||!incidentVisible(o))return;if(o.kind==='door'){if(atDoor()){finishPrep();return}path=bfs(currentHome.door.x,currentHome.door.y)||[];target=o.id;return}if(near(o)){interactObject(o);return}let opts=[[o.x,o.y],[o.x+1,o.y],[o.x-1,o.y],[o.x,o.y+1],[o.x,o.y-1]].map(([x,y])=>pass(x,y)?bfs(x,y):null).filter(p=>p!==null).sort((a,b)=>a.length-b.length);if(opts.length){path=opts[0];target=o.id}else toast('無法前往，請走其他通道。')}
+// One exchange per option, in the same order as the quest. An exchange may
+// specify another resident who is present and answers the player's line.
+const QUEST_DIALOGUE = {
+  manager: {
+    opening: '我把五樓的住戶簿翻了兩遍，還是沒看見陳伯。你最後在哪邊看到他？',
+    turns: [
+      ['我記得陳伯住哪一側。我指給你，你幫忙聯絡好嗎？', '對，四號！我用對講機請同事確認。你先下樓。'],
+      ['我得先去樓梯口了。周伯伯，你也小心。', '去吧，入口在這一側。這串鑰匙我收好就跟上。']
+    ]
+  },
+  stairsUncle: {
+    opening: () => {
+      const greeting = S.flags.managerHelp ? '老周又替我操心了啊，我在這裡。' : '年輕人，借我扶一下欄杆。';
+      return greeting + (S.flags.stairBlackout
+        ? '剛剛下段的頂燈熄了，出口燈還亮著，你看得清階緣嗎？'
+        : '剛聽對講機說下段的燈忽明忽暗，我們看清腳邊再走。');
+    },
+    turns: [
+      ['我有手電筒。我照你的腳邊，也請管理員過來。', '這樣踩得到階緣了，謝謝。老周來了，我跟著他。'],
+      ['我站這邊陪你，請管理員來接，好嗎？', '好，我扶著等。聽到老周那串鑰匙，我就知道他到了。'],
+      ['我先往下走，把這裡留給接應你的人。', '好，你慢走。我看見後面來幫忙的人了。']
+    ]
+  },
+  blackout: {
+    opening: '地下室頂燈還沒修好。這盞營燈照得到走道，可是陳伯看不清椅腳，你能幫我照一下嗎？',
+    turns: [
+      ['我有手電筒。我站在這裡照椅腳，你帶他過來。', '有了，椅腳在這。陳伯慢慢坐，我現在有手可以扶穩椅子了。'],
+      ['我帶了備用電池。你看看手電筒合不合用？', '剛好合用！手電筒亮了，營燈可以留在走道。'],
+      ['我這裡看不清楚。我先站好，麻煩你來帶我。', '好，你留在原地。我把營燈移近一點，等一下也帶你去座位。'],
+      ['我用手機照這一小塊，站在原地等你帶他過來。', '看到了，陳伯已經坐好。你可以關燈，把手機的電留著。']
+    ]
+  },
+  phone: {
+    opening: '我兒子的電話還是打不通，打了三次「吃飯了沒」又刪掉。你的手機還有電嗎？',
+    turns: [
+      ['我有行動電源和線，先試著傳一句平安回家。', '你那封傳出去了！好，我也先想好要說的那一句。'],
+      ['我只傳一句「我平安」，剩下的電先留著。', '一句就很夠了。我想等的其實也就這三個字。'],
+      ['我帶了聯絡資料。我們寫在紙上，交給服務人員好嗎？', '好，我把號碼寫清楚。你肯陪我寫，我就沒那麼慌了。'],
+      ['我先等等。阿姨，我在這陪你聊一會兒。', '那你坐這。附近那個叫小晴的孩子也在等媽媽，你碰到她就打聲招呼。']
+    ]
+  },
+  rumor: {
+    speaker: 'gamer',
+    opening: '我群組瘋傳這張截圖，說可以走了耶。可是廣播沒講，你有聽到什麼嗎？',
+    turns: [
+      ['我的收音機還能用。我聽一下正式廣播。', '原來還沒解除。好，我把那張圖收起來，繼續等。'],
+      ['我去問現場的許志工，聽她怎麼說。', '剛跟值班台確認過了，請先留在這裡。收到通知，我會來跟大家說。', 'volunteer'],
+      ['我先留在這裡。這張圖找不到出處，我不轉。', '好，我也先收手。轉得快，跟消息對不對是兩回事。'],
+      ['我把截圖轉給朋友，問他這到底是不是真的。', '你朋友也找不到來源？趁大家還沒跟著傳，先收回吧。'],
+      ['我相信這張圖。我現在就要從封著的出口出去。', '喂，先回來！出口還封著，廣播也沒說可以走！']
+    ]
+  },
+  kidToy: {
+    opening: () => S.flags.knowKid
+      ? '林阿姨說你會來。你知道媽媽要去哪裡找我嗎？我一直看門，看得眼睛酸。'
+      : '我把這排地磚數到二十七，媽媽還沒來。她知道我在這裡嗎？',
+    turns: [
+      ['我的熊熊借你抱。你願意讓牠一起等嗎？', '好。牠的耳朵好軟，我幫牠留一個位子。'],
+      ['我有點心。我們先問照顧你的志工，可不可以吃。', '志工說可以耶！謝謝，我慢慢吃。'],
+      ['我陪你把約好的集合點畫出來，再交給志工。', '那我要畫一顆大星星。這裡就是我們約好的地方！']
+    ]
+  },
+  gamer: {
+    opening: '我的遊戲機連不上線，連離線隊友都沒半個。欸，你的包裡有沒有也帶了什麼奇怪的東西？',
+    turns: [
+      ['我也帶主機了。先別開機，你都收藏哪些遊戲？', '你也玩那款喔！我們光聊收藏就夠了，省一格電。'],
+      ['我還背了筆電。現在最掛念的居然是沒存檔的期末作業。', '懂，真的懂。到收容站我留個位子，我們再來哀悼那份作業。'],
+      ['我有紙本聯絡資料，留個方式，下次再聊？', '借我一小角，我寫給你。紙不會突然跳出電量不足。'],
+      ['我來跟你打個招呼，想先坐下歇一下。', '嗨。那我也坐，這一關我們可以安靜過。']
+    ]
+  },
+  cold: {
+    opening: '這個位子有風，我這件薄外套快被它吹透了。你肩膀也縮起來了，有東西能披嗎？',
+    turns: [
+      ['我包裡有保暖的，我先披上。你要不要請志工來看看？', '你披好。志工也過來了，我跟他說說我這邊的風口。'],
+      ['我去問志工，能不能換到比較不吹風的位置。', '好，我跟你一起問。換到那排，背後就沒那股涼風了。']
+    ]
+  },
+  offline: {
+    opening: '這支手機舉再高也是一格。要是到救濟站走散，總不能在群組裡喊「我在這」吧？',
+    turns: [
+      ['我把服務人員說的集合點寫在紙上，我們各自記好。', '好，我把地點也抄一份。這張離線地圖我會留著。'],
+      ['我等廣播說完，再用哨音提醒附近的志工我們需要協助。', '志工看見我們了。好，我記下他確認的集合處。'],
+      ['我們一起問志工好了，我怕自己會記錯。', '走，一個聽、一個記。這下我們知道要在哪裡碰面了。']
+    ]
+  },
+  register: {
+    opening: '你好，我姓蔡，今天第一次輪登記桌。方便出示證件，或先跟我說想聯絡誰嗎？',
+    turns: [
+      ['我有證件，這張紙上也寫了聯絡資料。麻煩你核對。', '資料對上了。我把你的聯絡需求也記進去了。'],
+      ['我有證件。聯絡方式我念給你，你幫我記好嗎？', '好，我念回去讓你確認一遍。這樣登記就好了。'],
+      ['我想請你幫我登記。不出示證件，也有辦法辦理嗎？', '可以，我請前輩一起協助。先跟我說你的名字就好。']
+    ]
+  },
+  water: {
+    opening: '這箱水我數了兩次，下一車還沒到。你也要領水嗎？',
+    turns: [
+      ['我自己的水還夠，先喝這瓶。這份留給需要的人。', '好，我照實記。你要是喝完了，再來跟我講。'],
+      ['我需要水，麻煩幫我登記，我照順序領。', '記好了。輪到你的時候我會叫你，喝完再慢慢走。'],
+      ['我先在這邊休息，等下一批水到了再來問。', '行，休息的那排聽得到通知。等車到了我會跟大家說。']
+    ]
+  },
+  food: {
+    opening: '我以前最愛念我兒子吃泡麵，現在倒想問問誰有熱水。配餐還要等，你打算吃什麼？',
+    turns: [
+      ['我包裡有打開就能吃的，先吃一點。', '真羨慕。今天不用等熱水的那個人，就是最會點餐的人。'],
+      ['我帶了泡麵。我先去配餐處問，有沒有能用的熱水。', '問回來了？那就先放著吧。來，跟我一起等配餐。'],
+      ['我也等配餐。阿姨，我坐這裡聽你講便當店的事，好嗎？', '坐！我留的就是這個位子。等飯送來再繼續講。']
+    ]
+  },
+  medical: {
+    opening: '先坐，我是值班的小周。剛剛撤離時有跌倒，或是哪裡不舒服嗎？',
+    turns: [
+      ['我有急救包，交給你判斷哪些用得上。', '收到，我來確認用品。現在換你，跟我說說自己有沒有不舒服。'],
+      ['我有些不舒服。我把剛才的狀況說給你聽。', '謝謝你告訴我。我會先評估，再安排你休息或接受進一步照護。'],
+      ['我帶了自己的常備藥和用藥資料，想請你確認。', '把藥袋跟資料一起給我看，我跟你確認自己的用藥安排。'],
+      ['我撤離時就不舒服，現在還沒好。我需要進一步照護。', '我知道了，你先留在這裡。我替你聯繫接手的醫護人員。']
+    ]
+  },
+  night: {
+    speaker: 'uncle',
+    opening: '我以前開夜班車，聽引擎就知道哪台車來了。你聽外頭那台摩托車……對了，你找好位子了嗎？',
+    turns: [
+      ['我有帶保暖的東西，找好位置就想先睡一下。', '好，你蓋暖一點。我小聲點，不吵你。'],
+      ['陳伯，白天碰過的！我陪你聊兩句，再問問志工哪裡有床位。', '我認得你。那頭似乎還有空位，我們跟志工確認一下。'],
+      ['我想先休息。請問哪個位置可以躺？', '我幫你安排，這邊走。你躺好就可以先歇一下。', 'volunteer']
+    ]
+  },
+  reconnect: {
+    speaker: 'reg',
+    opening: '聯絡服務桌開始受理了。這邊有幾個人趕著報平安，你想怎麼聯絡家人？',
+    turns: [
+      ['我還有行動電源和線，想用自己的手機傳訊息。', '家人回了嗎？那太好了。我把公用的位子留給下一位。'],
+      ['我帶了能核對的資料，能請你們協助聯絡家人嗎？', '好，你把帶來的資料給我看，我們核對好就幫你辦。'],
+      ['林阿姨，我們之前說好的。可以陪我去聯絡桌嗎？', '當然，我還記得。走，我陪你把名字登記好。', 'aunt'],
+      ['我需要公用的聯絡協助。我在這一排等。', '輪到你了。告訴我你想聯絡誰，我幫你把需求留在這裡。']
+    ]
+  },
+  kidReunion: {
+    opening: () => S.flags.bear
+      ? '是你耶，熊熊剛剛陪我等，志工在幫我找媽媽。你可以坐一下嗎？'
+      : '我在這裡，志工在幫我聯絡家人！你可以坐一下嗎？',
+    turns: [
+      ['我在這裡陪你和熊熊一起等，讓志工跟家人聯絡。', '我要跟志工說，就是你在地下室借我熊熊的。'],
+      ['你跟家人約好的集合點，還記得嗎？我陪你再說一次給志工聽。', '記得！我說給志工聽了，他們已經聯絡到家人了。'],
+      ['我過來跟你打聲招呼。你繼續跟照顧你的志工待在一起喔。', '好，我坐原來的位置。你經過就跟我揮手！']
+    ]
+  },
+  gamerTrade: {
+    opening: '歡迎報名「背包最沒用物品」頒獎典禮！不用開機，講出你一路扛來什麼就好。',
+    turns: [
+      ['我提名我的主機！一路沒玩，倒是一路都在背。', '恭喜！這位參賽者連充電都省了，獎項暫時領先。'],
+      ['我這台筆電背了一路，大概是全場最貴的磚頭。', '咳、咳……差點笑嗆。這塊磚頭可以拿評審特別獎。'],
+      ['我來赴約了。你說要幫我留的位子還在嗎？', '留著啊，坐。我還想聽你當時怎麼決定要帶什麼。'],
+      ['我今天當觀眾就好。讓我聽聽誰最有機會得獎。', '第一排請坐。你笑得最大聲的那件，我幫它加一票。']
+    ]
+  },
+  hygiene: {
+    opening: '洗手的地方要分批用，新的清潔用品還在路上。你有帶自己的用品嗎？',
+    turns: [
+      ['我帶了衛生包。我照現場安排，輪到我再過去。', '好，我把這一批的時間指給你看。自己的用完再來問。'],
+      ['我需要清潔用品。可以告訴我去哪裡領嗎？', '我請志工帶你去領，再跟你說哪一區可以用。']
+    ]
+  },
+  volunteer: {
+    opening: '我手邊缺一個人，幫忙把核實的補給消息轉告座位區。你今天還有力氣嗎？',
+    turns: [
+      ['我可以。我先跟你核對原話，只告訴旁邊這一區。', '對，就是這則。你幫忙轉到這排，我就能去跟下一排說。'],
+      ['我有紙本資料，可以協助整理，再把資料交還給你。', '那麻煩你了。整理好直接還我，我把個人資料收起來。'],
+      ['我今天有點累，想先坐著休息。', '就坐著，真的。我也該學你，累了就說一聲。']
+    ]
+  },
+  shoe: {
+    opening: '我差點穿著拖鞋就出門了。你看那塊地還濕著，你腳上這雙好走嗎？',
+    turns: [
+      ['我包裡有耐走的鞋。我換好，再走那條開放的通道。', '鞋帶好了就慢慢走。今天腳踩得穩比走得快重要。'],
+      ['我想走乾的那一側，先問志工哪裡能過。', '好，我也聽一下。能走這頭，就省得大家繞遠。']
+    ]
+  },
+  rain: {
+    opening: '補給車晚了，路還在管制，公告也沒寫幾點會到。你現在缺什麼？',
+    turns: [
+      ['我帶了些吃的，先墊墊肚子，等等再領。', '好，你慢慢吃。有新公告我會讓大家知道。'],
+      ['我需要補給。我把需要的東西告訴你，在這裡等。', '我記好了。等在這裡就行，交給負責運送的人。'],
+      ['我不等了。我想自己穿過封閉的路去找物資。', '別過去！路還封著，我現在就叫工作人員！']
+    ]
+  },
+  auntAfter: {
+    opening: '我兒子回我了，就幾個字，我看了好幾遍。來，這個位子我有幫你留。',
+    turns: [
+      ['我想跟你說聲謝謝，也跟你交換一下平安的消息。', '謝什麼。來，我把聯絡方式也寫給你，下次換我問候你。'],
+      ['聽到他平安我就放心了。我先去辦自己的安置手續。', '去吧！你的事情也重要。路上平安。']
+    ]
+  },
+  managerLedger: {
+    opening: '以前送信少一封我都要回頭找，現在拿住戶簿還是那個毛病。你記得集合點在哪嗎？',
+    turns: [
+      ['我記住集合點了。周伯伯，住戶名單交給現場負責的人接手吧。', '有道理。這張聯絡卡你收著，該走就走，別耽誤自己。'],
+      ['我先下樓了，周伯伯。你也要記得照顧自己。', '好，路上小心！剩下的幾戶我請同事聯絡。']
+    ]
+  },
+  unclePhoto: {
+    opening: () => S.flags.stairsHelp
+      ? '樓梯上你幫過我，我記得。這張是我太太，八年了，她的號碼還排在我緊急聯絡人第一個。'
+      : '這是我跟太太在淡水拍的。她走了八年，有時填聯絡人的時候，我還是會寫她。',
+    turns: [
+      ['陳伯，我陪你去登記桌，讓志工幫你留一個現在聯絡得到的人。', '好。下次回家，我想把新的聯絡人貼在冰箱上，一眼就看得到。'],
+      ['我可以坐一下嗎？我想聽你講這張相片。', '可以啊！那天我剛把計程車停好，風一吹，她的帽子就飛了。']
+    ]
+  },
+  auntSon: {
+    opening: () => S.flags.contactPlan
+      ? '有了那張聯絡紙，心就定了一點。真要給兒子留言，我反而不知道怎麼說對不起。'
+      : '便當我會做三十種，給兒子的一句道歉卻改了三天。你覺得我從哪一句寫起？',
+    turns: [
+      ['我陪你去服務桌。想說的話，我們先寫一句就好。', '那我先寫「對不起」。寫好了，我的手總算肯把便當盒放下來。'],
+      ['我把自己的聯絡資料給你參考，也一起記下講好的集合點。', '我記好了。等以後方便，你來我的店，我做一份便當請你。'],
+      ['我讓你自己想一想。想去服務桌的時候，再照你的步調去。', '謝謝你沒催。我再坐一下，等想清楚了自己去。']
+    ]
+  },
+  kidDrawing: {
+    opening: () => S.flags.bear
+      ? '我把熊熊畫進去了，旁邊這個背大包包的就是你！媽媽看得到這張嗎？'
+      : '這一棟是學校，這一棟是家。中間我畫不出來，媽媽要怎麼知道我在哪裡？',
+    turns: [
+      ['我陪你畫上約好的集合點，請照顧你的志工收好。', '那我要在那個地方加一顆星星。志工就知道我要指哪裡了。'],
+      ['我的熊熊可以坐在旁邊，你繼續跟志工一起畫。', '牠也要有張名牌。你看，我幫牠寫了一個熊！'],
+      ['我想你家人也會喜歡這張。你要幫他們留著嗎？', '好，我摺小小的，星星這一面朝裡面。']
+    ]
+  },
+  gamerPromise: {
+    opening: () => S.flags.gamerBond
+      ? '你來啦。我跟我妹玩遊戲，昨天還嫌她雷。現在她不回訊息，我倒想聽她再罵我一次。'
+      : '我妹住在另一區，這次沒辦法在隊伍頻道裡叫她一聲。你知道哪裡可以留聯絡方式嗎？',
+    turns: [
+      ['我陪你去服務桌把聯絡方式留下。平安了，再約下一局。', '好。我先寫號碼，再記一件事：下次要帶水，不用扛整台主機。'],
+      ['我的行動電源和線借你，先傳給妹妹一個短訊息。', '送出了，就一句。線還你，謝啦，我不一直刷了。'],
+      ['我不打擾你了。手機先擱一下，你也喘口氣。', '嗯。坐這裡就好，今天難得不想講攻略。']
+    ]
+  },
+  volunteerLetter: {
+    opening: () => S.flags.helper
+      ? '剛剛有人搭了把手，我才發現這格還空著。這整張聯絡名冊上，少的居然是我自己。'
+      : '我記了半天別人的聯絡需求，突然想不起自己上次跟家裡說話是什麼時候。',
+    turns: [
+      ['我看接班的同事到了。這份交給他，你也去聯絡家人好嗎？', '好，我去。原來有人記得叫志工休息，感覺還真不錯。'],
+      ['我有安全飲水，你想喝一點嗎？這些事也可以交給同事。', '我正找水呢，謝謝。等我把名冊交過去，就坐下來喝。']
+    ]
+  },
+  nurseShift: {
+    opening: '這張卡本來是今天要交給爸爸的。先讓我問你，撤離以後，身體有哪裡跟平常不一樣嗎？',
+    turns: [
+      ['我把剛才有沒有受傷、現在的感覺都跟你說，請你幫我評估。', '好，我記下來了。替你安排好，我也去跟家裡報個平安。'],
+      ['我帶了急救包。物資桌需要哪些，由你決定。', '我來核對哪些用得上，謝謝。你的位子留著，先坐著歇一下。']
+    ]
+  },
+  managerHandoff: {
+    opening: () => S.flags.managerCard
+      ? '咦，我給你的聯絡卡你真的帶來了。我明明把資料都交了，手還一直摸鑰匙。'
+      : '我終於坐下了，鑰匙還捏在手裡。女兒看到，大概要問退休郵差怎麼又加班。',
+    turns: [
+      ['你看，聯絡卡還在。我陪你坐到同事來接班。', '這封信總算送到了。來，鑰匙交出去，我就乖乖坐著。'],
+      ['我看到工作人員在照應住戶。值班簿也可以交給他們了。', '嗯，下一班看這裡就懂了。我先把簿子給他。'],
+      ['我讓你把交接做完，晚點再來跟你打招呼。', '好，我把下一班的號碼補上。今天有人來接，我記得。']
+    ]
+  },
+  unclePromise: {
+    opening: () => S.flags.uncleTrust
+      ? '服務桌幫我找到親屬的聯絡方式了。這次回家，我的冰箱上要多貼一個名字。'
+      : '以前我開計程車，總叮嚀人下車要報平安。這次輪到我，連該打給誰都沒寫好。',
+    turns: [
+      ['我用自己的紙本資料做個例子，你也記一下聯絡人跟集合點？', '看懂了。摺起來剛好跟這張照片一樣大，我會收好。'],
+      ['我陪你去找登記志工，把聯絡方式更新成現在能用的。', '好，這次我自己跟他說。開口原來也沒我想的那麼難。'],
+      ['我想再看一眼那張淡水的相片。你太太那時候在笑什麼？', '她嫌我拍太久啊！河邊的風吹得人頭髮都亂了，我還在找角度。']
+    ]
+  },
+  auntRecipe: {
+    opening: () => S.flags.auntReconcile
+      ? '我把那句「吃飯沒」劃掉了，現在只寫對不起。沒想到我連他的便當不加蔥都記得，卻不知道怎麼好好講話。'
+      : '便當盒借我墊著寫一下。我想跟他說「等你平安」，再多寫兩句，又要變成唸他了。',
+    turns: [
+      ['我陪你把這一句交到聯絡桌。等他方便，再慢慢聊。', '好，就這樣。這次我忍住，不往後面再加五句。'],
+      ['我帶了點心，一起吃吧。我想聽你講開便當店的事。', '行啊！下次我做一份不用加熱的給你，我連菜色都想好了。'],
+      ['我把什麼時候送出去留給你決定。那張紙，你先收好。', '好，我折起來。等我真的準備好了，我自己去送。']
+    ]
+  },
+  kidPostcard: {
+    opening: () => S.flags.kidDrawing
+      ? '上次畫的集合點我還記得。今天我要做明信片，你說熊熊也要在上面寫名字嗎？'
+      : '我想畫一張給媽媽的明信片。她看到的時候，會知道我今天勇敢了一點點嗎？',
+    turns: [
+      ['我陪你畫完，再一起把畫交給照顧你的志工。', '等我一下，我要補一顆星星。好了，這次我記得集合點在哪！'],
+      ['我想聽你幫熊熊取的名字。名字畫上去，再請志工收好。', '牠叫「不會沒電」！這四個字我想很久了。'],
+      ['我來跟你揮揮手，讓你把這張卡慢慢完成。', '我也揮手！背面還有地方，我偷偷畫一個笑臉。']
+    ]
+  },
+  gamerSave: {
+    opening: () => S.flags.gamerPromise
+      ? '我本來要寫「你真雷」，後來改成「等你平安，下局我補血」。你看，攻略最後這頁有兩個玩家。'
+      : '以前我嫌隊友不夠強就想換人。現在想想，能一起等到下一關就已經很好了。',
+    turns: [
+      ['我陪你把短訊交給服務人員，先別一直刷手機。', '交好了，我的號碼也留下了。這次我等她回就好。'],
+      ['我拿紙跟你列下一次的配裝表，你會先放什麼？', '水、照明、聯絡資料。主機嘛……最後一格還有空再說！'],
+      ['我覺得這場沒存檔的冒險，可以跟設計師反映一下難度。', '真的！下次人生副本麻煩調到簡單，我會記得帶水。']
+    ]
+  },
+  volunteerRelay: {
+    opening: () => S.flags.volunteerBond
+      ? '你上次叫我也留聯絡方式，我寫好了。偏偏交班的時候，那句「我來就好」又差點說出口。'
+      : '值班單背面寫著「回家打電話」，是我自己寫的。下一班到了，我也該把名冊放下來了。',
+    turns: [
+      ['我請接班同事過來接，你先去辦自己的家庭聯繫。', '那我把自己的名字也填進這一格。謝謝你沒再叫我撐一下。'],
+      ['我能在分工範圍內幫忙轉告消息。你先跟我核對哪一則。', '麻煩你只轉這則已經確認的服務時間，其餘的讓同事接手。'],
+      ['我先把水喝了，也去吃點東西。你交完班記得輪到自己。', '說得好。你先去，我也要翻一翻自己的水杯放哪裡了。']
+    ]
+  },
+  nurseCake: {
+    opening: () => S.flags.nurseTrust
+      ? '你的照護紀錄已經交班了。今天要是能跟我爸通話，他第一句八成也是問我吃飯沒。'
+      : '我剛交完班，才看到我爸的訊息。這張生日卡壓了一整天，還留了一行沒寫。',
+    turns: [
+      ['我會照安排休息，你安心交班吧。你那行生日卡可以寫完了。', '我知道寫什麼了：等我平安回家，我們再一起吃蛋糕。'],
+      ['我還是有點不舒服，想請接班的醫護人員幫我看看。', '好，我已經跟接班同事交代了。你把現在的感覺也告訴他。'],
+      ['我來跟你說聲謝謝。下一班要開始了，我就不耽誤你。', '謝謝你特地來。今天這麼忙，你也要記得照顧自己。']
+    ]
+  },
+  regNames: {
+    opening: () => S.flags.registered
+      ? '你的名字我認得。剛才我差點填錯欄，前輩提醒我，這每一格都是有人在等消息。'
+      : '剛才有人沒帶證件，急得手一直抖。我第一次值班也怕做錯，想先把流程跟前輩確認清楚。',
+    turns: [
+      ['你願意去問前輩，我反而很安心。剛才謝謝你。', '聽你這麼說，我敢多問一句了。這張我再請前輩一起核對。'],
+      ['我有紙本聯絡資料，可以跟你一起核對要交接的欄位。', '號碼核對好了。名單我交給負責人，謝謝你等我確認。'],
+      ['我就是想來跟你說聲謝謝。你先忙下一位吧。', '好，謝謝你。我把這張收好，下一位可以過來了。']
+    ]
+  },
+  supplyNotebook: {
+    opening: () => (S.relations.supply || 0) >= 2
+      ? '你來啦。現在需要什麼照樣跟我說，這欄的「待補」可不是叫大家不准問。'
+      : '我在市場最怕人把缺貨的數量亂猜。你看，最後一欄寫「待補」，就是還在確認。',
+    turns: [
+      ['我先看正式公告。數量還沒確認，我不會亂傳。', '好，我把已經確認的寫在公告欄。大家就不用一個猜一個。'],
+      ['我來問正式的配發安排，也跟你登記我實際需要的東西。', '你說，我寫。這本簿子交給下一班，他們也找得到。'],
+      ['我目前能等，想先去休息。下一次公告我再來看。', '好，有需要就回來找我。別因為上次沒領就不好意思。']
+    ]
+  },
+  sharedNeighbors: {
+    speaker: 'uncle',
+    opening: () => S.flags.unclePromise
+      ? '我都把自己的聯絡人寫好了，老周還整天只記別人。你幫我勸他坐一下？'
+      : '你看老周，嘴上說還有一戶沒核對，手都把冊子交出去了。他跟我以前一模一樣。',
+    turns: [
+      ['我把紙本資料拿來給你們參考，請服務人員幫你們兩個都更新。', '行，這次我們兩個都填。老周啊，自己的名字也別漏啦。'],
+      ['我看到值班的人來接了。你們要不要一起坐？', '好啦，我坐。老陳，你剛剛那張淡水的相片借我看一下。', 'manager'],
+      ['我不打擾你們兩個聊天。等一下見。', '慢走！我正要叫老周猜猜照片裡是淡水哪一段。']
+    ]
+  },
+  sharedLetters: {
+    speaker: 'kid',
+    opening: () => S.flags.auntRecipe
+      ? '林阿姨把信寫得短短的，我想幫她畫一顆星星。你覺得她兒子會看到嗎？'
+      : '林阿姨也在等人耶。她用便當盒墊著紙，我可以跟她一起畫嗎？',
+    turns: [
+      ['我陪你們把聯絡需求交給照顧小晴的志工，兩張都留好。', '我的話寫短了，她的星星倒畫大了。來，我們兩張各收好。', 'aunt'],
+      ['我有點心，先請照顧你的志工確認，再分給需要的人。', '阿姨說是不加蔥的點心！我來幫袋子畫顆星星。'],
+      ['我讓你們繼續畫，等你們想給我看的時候再來。', '好！等星星的五個角都好了，我再叫你看。']
+    ]
+  },
+  sharedGame: {
+    opening: () => S.flags.bear
+      ? '熊熊今天是隱藏隊友，站在地圖中央，不用充電。欸，你要不要畫一格？'
+      : '小晴有紙，我有點子。我們把大家畫的集合點接起來，就有一座不用插電的小城。',
+    turns: [
+      ['我的紙本資料上有集合點。我跟你們一起畫一個，好嗎？', '讚！畫完我就能找到你們。這局的任務是把隊友找齊。'],
+      ['我想提名一隻紙上畫的熊！我的主機借你當頒獎台，不用開。', '我要把牠畫成滿電的熊！旁邊再畫一台快沒電的主機。', 'kid'],
+      ['我加入紙上那一局。紙和筆就好，我們輪流畫。', '好，這回合換你。你畫個道具，小晴來猜是什麼。']
+    ]
+  },
+  sharedShift: {
+    opening: () => S.flags.nurseCake
+      ? '小周拿著生日卡，我拿著名冊，兩個人都忘了輪到自己休息。你剛才說還需要什麼？'
+      : '小周已經叫下一班過來了。這杯水從剛才就沒喝，我看是該把值班簿交出去了。',
+    turns: [
+      ['我可以照分工，幫你們把核實過的服務消息轉給這一區。', '好，這排交給你。名冊我給下一班，我們也去辦聯絡手續。'],
+      ['我想把自己的需求說清楚，讓接班的人來接手。', '你說，我請接班同事聽你講。這樣我們也能放心坐一下。', 'nurse'],
+      ['我來跟兩位說聲謝謝。我也去休息區坐一下。', '去吧。要是哪裡不舒服，跟接班的醫護人員說就好。', 'nurse']
+    ]
+  },
+  sharedStock: {
+    opening: () => S.flags.supplyNotebook
+      ? '美霞阿姨把「待補」圈起來了。要是有人問我到底還有多少水，我怎麼說才不會讓他白等？'
+      : '有人問我補給何時到，我只知道還在等。美霞阿姨叫我一起看公告，你也想確認嗎？',
+    turns: [
+      ['我的收音機可以一起核對。我們再跟現場公告對一次。', '我再請負責人確認。沒寫到的時間，我就先不跟大家保證。'],
+      ['我照公告來問配發安排，把需要多少講清楚，不用猜庫存。', '對，有需要就說。蔡志工，這一欄記需求就好了。', 'supply'],
+      ['我等下一次公告。你們先完成手邊的工作。', '好，謝謝你等我們核對。我可以把筆蓋蓋上，先問清楚了。']
+    ]
+  }
+};
+
+function questConversation(quest) {
+  const scene = QUEST_DIALOGUE[quest.id];
+  const opening = typeof scene.opening === 'function' ? scene.opening() : scene.opening;
+  return {speaker: scene.speaker || quest.npc, opening};
+}
+
+function questExchange(quest, index) {
+  const scene = QUEST_DIALOGUE[quest.id];
+  const [player, reply, speaker] = scene.turns[index];
+  return {speaker: speaker || scene.speaker || quest.npc, player, reply};
+}
+
+let ongoingTalk=null;
+const talkPlaces={hall:'五樓走廊',stairs:'樓梯間',basement:'地下避難處',relief:'體育館',final:'中庭'};
+const residentPrompts={
+  manager:'還有什麼想問我的？趁我核對名冊的時候說。',
+  uncle:'我走慢一點，你陪我聊兩句？',
+  aunt:'你也在等消息嗎？坐，我旁邊有位置。',
+  kid:'你想聽哪一個？我可以邊畫邊說。',
+  gamer:'剛好遇到你！你想先聊什麼？',
+  volunteer:'我在這裡。你想先說哪件事？',
+  nurse:'我有在聽。你想先談哪件事？',
+  reg:'我們一件一件來。你想先問什麼？',
+  supply:'來，你需要什麼，慢慢說。'
+};
+function talkLine(speaker,text){return {speaker,text}}
+function talkName(id){return id==='player'?'你':PERSON[id]?.[0]||'現場人員'}
+function talkBubble(turn){
+  const mine=turn.speaker==='player';
+  return '<div class="talk-turn '+(mine?'turn-mine':'turn-theirs')+'"><span class="turn-name">'+escapeReportText(talkName(turn.speaker))+'</span><p>'+escapeReportText(turn.text)+'</p></div>';
+}
+function speakTurn(turn){
+  if(turn && chipSpeakers[turn.speaker])gameAudio.talk(turn.speaker,turn.text);
+}
+function openTalk({type,speaker,title,turns,body='',foot='',newest,focusLatest=false}){
+  const face=CHARACTERS[speaker]?galleryPortrait(speaker,false):null;
+  const heading='<header class="talk-head">'+(face?'<img src="'+face+'" width="52" height="52" alt="">':'')+
+    '<div><small>'+escapeReportText(talkPlaces[mode]||LOC[mode])+' · H + '+S.clock+'</small><h2 id="dialogTitle">'+escapeReportText(title)+'</h2></div></header>';
+  openDialog('<article class="exchange">'+heading+'<div class="talk-sheet-body"><div class="talk-flow">'+turns.map(talkBubble).join('')+'</div>'+body+'</div>'+(foot?'<footer class="talk-foot">'+foot+'</footer>':'')+'</article>',type);
+  const dialog=$('dialog');
+  const scrollBody=dialog.querySelector('.talk-sheet-body');
+  scrollBody.scrollTop=0;
+  if(focusLatest){
+    const last=dialog.querySelector('.talk-turn:last-child');
+    if(last && last.getBoundingClientRect().bottom>scrollBody.getBoundingClientRect().bottom)
+      scrollBody.scrollTop+=last.getBoundingClientRect().bottom-scrollBody.getBoundingClientRect().bottom+12;
+  }
+  speakTurn(newest);
+}
+function firstTalk(e){
+  const scene=questConversation(e);
+  return {quest:e.id,stage:'opening',speaker:scene.speaker,turns:[talkLine(scene.speaker,scene.opening)],choices:new Map()};
+}
+function presentQuest(e,newest){
+  const talk=ongoingTalk;
+  const buttons=[];
+  talk.choices.clear();
+  for(const {o,i} of offeredQuestOptions(e)){
+    if(!optionOK(o))continue;
+    const line=questExchange(e,i);
+    talk.choices.set(i,line);
+    const risk=o.risky?'<small class="talk-risk">高風險</small>':'';
+    buttons.push('<button type="button" class="talk-answer'+(o.risky?' is-risk':'')+'" data-choice="'+i+'">'+escapeReportText(line.player)+risk+'</button>');
+  }
+  const ask=e.id==='blackout' && !talk.asked
+    ? '<button type="button" class="talk-question" data-talk-ask>我家剛才還亮著，怎麼這裡沒電？</button>':'';
+  const choices='<div class="talk-replies"><span class="reply-label">你怎麼回？</span>'+buttons.join('')+ask+'</div>';
+  openTalk({type:'quest',speaker:talk.speaker,title:e.title,turns:talk.turns,body:choices,
+    foot:'<button type="button" class="talk-leave" data-action="close">先離開</button>',newest,focusLatest:talk.asked});
+}
+function askAboutLights(){
+  const talk=ongoingTalk,e=activeQuest;
+  if(!e || !questAvailable(e) || e.id!=='blackout' || talk?.quest!==e.id || talk.asked || modalType!=='quest')return;
+  talk.asked=true;
+  const answer=talkLine('volunteer','壞的是地下室那一路的頂燈。你家和五樓走廊用別的迴路。你看，出口牌有自己的備用電，椅子旁這盞是我們帶來的營燈。');
+  talk.turns.push(talkLine('player','我家剛才還亮著，怎麼這裡沒電？'),answer);
+  presentQuest(e,answer);
+}
+function finishQuestTalk(e,exchange,chips,hours){
+  const talk=ongoingTalk;
+  const reply=talkLine(exchange.speaker,exchange.reply);
+  recordResidentMeeting(exchange.speaker);
+  talk.turns.push(talkLine('player',exchange.player),reply);
+  talk.stage='answered';
+  const record=S.decisions[S.decisions.length-1];
+  const changes='<details class="talk-detail"><summary>這個選擇的影響</summary><p>'+escapeReportText(record.result)+'</p><div class="effect">'+chips+'</div>'+
+    (hours?'<small>經過 '+hours+' 小時</small>':'')+'</details>';
+  const canChat=S.stats.health>0 && !S.flags.medicalTransfer && !S.flags.deathCause && questsFor(e.npc).length>0;
+  const foot=(canChat?'<button type="button" class="talk-leave" data-talk-more>再聊聊</button>':'')+
+    '<button type="button" class="primary" data-action="returnStory">'+(S.flags.medicalTransfer||S.stats.health<=0?'繼續':'回到現場')+'</button>';
+  openTalk({type:'result',speaker:reply.speaker,title:e.title,turns:talk.turns,body:changes,foot,newest:reply,focusLatest:true});
+}
+function showTalkTopics(id,topics){
+  const resident=!!CHARACTERS[id];
+  const labels=topics.map(e=>'<button class="talk-answer" type="button" data-quest="'+e.id+'">'+escapeReportText(e.title)+'</button>').join('');
+  if(!resident){
+    openDialog('<h2 id="dialogTitle">'+escapeReportText(talkName(id))+'</h2><div class="talk-replies">'+labels+'</div><div class="foot"><button data-action="close">離開</button></div>','npc');
+    return;
+  }
+  const greeting=talkLine(id,residentPrompts[id]);
+  openTalk({type:'npc',speaker:id,title:talkName(id),turns:[greeting],
+    body:'<div class="talk-replies"><span class="reply-label">想聊的事</span>'+labels+'</div>',
+    foot:'<button class="talk-leave" data-action="close">先離開</button>',newest:greeting});
+}
+function showIncomingTalk(actor,visit,topics){
+  const turn=talkLine(actor.id,visit.line);
+  const body='<div class="talk-replies">'+
+    (topics?'<button type="button" class="talk-answer" data-resident-followup="'+actor.id+'">嗯，我還有件事想問你。</button>':'')+
+    '<button type="button" class="talk-answer" data-action="close">我聽到了，待會見。</button></div>';
+  openTalk({type:'npc',speaker:actor.id,title:actor.n,turns:[turn],body,newest:turn});
+}
+$('dialog').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.hasAttribute('data-talk-ask')){askAboutLights();return}
+  if(button.hasAttribute('data-talk-more')&&modalType==='result'&&ongoingTalk?.stage==='answered'){
+    const previous=byID(ongoingTalk.quest);
+    const topics=questsFor(previous.npc);
+    if(topics.length===1)showQuest(topics[0]);
+    else if(topics.length)showTalkTopics(previous.npc,topics);
+  }
+});
+
+// A resident who has no more quests can still answer without advancing the simulation.
+const shortTalks={
+  manager:['你還在數人頭嗎？','這個習慣改不了。聽到你應一聲，我就安心一點。','路上小心。有消息，照公告走。'],
+  uncle:['陳伯，要坐一會兒嗎？','好啊。等我把相片收進口袋，你幫我看一下位子。','慢慢走喔，我以前載客也都這樣說。'],
+  aunt:['阿姨，你有吃東西嗎？','換你來問我啦？我平常問我兒子，他也是笑著看我。','你也保重。忙完了要記得吃飯。'],
+  kid:['可以看看你畫了什麼嗎？','這顆星星是集合的地方。畫大一點，媽媽一眼就找得到。','再見！我把你的位子也畫上去了。'],
+  gamer:['這次有幫隊伍取名字嗎？','我還在想。名字可以晚點決定，人先到齊比較重要。','下次見。到時候換我當輔助。'],
+  volunteer:['要不要坐一下？','讓我把這一行記完。好，你也找張椅子，我們坐一下。','好，集合點見。謝謝你過來。'],
+  nurse:['你今天有休息到嗎？','有同事跟我輪班。有你問這一句，也挺好的。','路上保重。身體不舒服，記得跟現場的人說。'],
+  reg:['這張表最怕漏掉哪裡？','聯絡方式。每次寫完，我都想再請對方讀一遍。','好，謝謝你讓我慢慢把話說完。'],
+  supply:['你這本簿子寫了多久？','在市場就開始記啦。這一頁先留空，數量確認了才寫。','慢走。下次來，記得說你需要什麼。']
+};
+let quietTalk=null;
+function visitResident(o,prose,farewell=false){
+  // Signs and the family message service have no resident standing there to answer.
+  if(!shortTalks[o.id]){
+    openDialog('<h2 id="dialogTitle">'+escapeReportText(o.n)+'</h2><p>'+escapeReportText(prose)+'</p><div class="foot"><button data-action="close">返回</button></div>','npc');
+    return;
+  }
+  const [question,response,goodbye]=shortTalks[o.id];
+  const quote=Array.from(prose.matchAll(/「([^」]+)」/g)).find(m=>/[。？！…]$/.test(m[1]));
+  const hasNarration=quote ? prose.trim()!==quote[0] : Boolean(prose);
+  const fallback=farewell?'你也準備去集合了？':CHARACTERS[o.id].idle[0].replace(/[「」]/g,'');
+  const opening=talkLine(o.id,quote?.[1]||fallback);
+  quietTalk={speaker:o.id,title:o.n,turns:[opening],player:farewell?'我先去集合了。保重！':question,reply:farewell?goodbye:response};
+  const body='<div class="talk-replies"><button class="talk-answer" type="button" data-talk-quiet>'+escapeReportText(quietTalk.player)+'</button></div>'+
+    (farewell && hasNarration?'<details class="talk-detail"><summary>近況</summary><p>'+escapeReportText(prose)+'</p></details>':hasNarration && !quote?'<p class="talk-setting">'+escapeReportText(prose)+'</p>':'');
+  openTalk({type:'npc',speaker:o.id,title:o.n,turns:[opening],body,foot:'<button type="button" class="talk-leave" data-action="close">先離開</button>',newest:opening});
+}
+$('dialog').addEventListener('click',event=>{
+  if(!event.target.closest('[data-talk-quiet]') || !quietTalk || modalType!=='npc')return;
+  const talk=quietTalk,response=talkLine(talk.speaker,talk.reply);
+  quietTalk=null;
+  openTalk({type:'npc',speaker:talk.speaker,title:talk.title,turns:[...talk.turns,talkLine('player',talk.player),response],
+    foot:'<button type="button" class="primary" data-action="close">回到現場</button>',newest:response,focusLatest:true});
+});
+
 function showQuest(e){if(!questAvailable(e))return;recordResidentMeeting(e.npc);
- if(e.id==='blackout'&&!S.flags.heardBasementOutage){
-   S.flags.heardBasementOutage=true;
-   if(S.incidents?.active?.id!=='blackout')playCue('powerCut');
- }activeQuest=e;currentEvent=Math.max(1,coreIDs.indexOf(e.id)+1);let options=e.options.map((o,i)=>`<button class="choice ${o.risky?'danger-choice':''}" data-choice="${i}" ${optionOK(o)?'':'disabled'}><strong>${o.t}</strong>${o.risky?'<span>高風險行動</span>':''}${condition(o)?`<span>${condition(o)}</span>`:''}</button>`).join('');openDialog(`<div class="eyebrow">H + ${String(S.clock).padStart(2,'0')} · ${PERSON[e.npc]?.[0]||'居民'}</div><img class="event-art" src="${eventArt({...e,loc:mode==='stairs'||mode==='hall'?'basement':mode},currentEvent)}" alt="像素劇情插畫"><div class="portrait-row"><img src="${portrait(e.npc)}" alt=""><div><div class="small muted">${PERSON[e.npc]?.[0]||'居民'}</div>${characterProfile(e.npc)}<h2 id="dialogTitle">${e.title}</h2></div></div><p>${typeof e.text==='function'?e.text():e.text}</p><div class="choices">${options}</div><div class="foot"><button data-action="close">暫時離開</button></div>`,'quest',e.npc,e.id)}
-function choose(i){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o))return;playCue('decision');changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;if(e.id==='medical'||e.id==='nurseShift')S.flags.stairInjury=false;S.done.push(e.id);recordResidentMemory(e,i);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}let delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;if(delta){let cost=e.loc==='basement'?3:6;cost+=(capacity()>=10?2:0);if(S.scenario==='rain'&&e.loc==='relief')cost+=1;changeStats({energy:-cost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});if(S.stats.energy<18)changeStats({health:-5});}S.clock=Math.max(S.clock,Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));S.decisions.push({id:e.id,title:e.title,choice:o.t,result:o.r,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects:o.d,rel:o.rel});log(`${e.title}｜${o.t}`);S.lastResult=o.r;const chips=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k)?.n||k} ${v>0?'+':''}${v}</span>`).join('')+Object.entries(o.rel||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${PERSON[k]?.[0]} ${v>0?'+':''}${v} 關係</span>`).join('')+(keysUsed.length?`<span class="chip">使用：${[...new Set(keysUsed)].map(k=>ITEMS[k].n).join('、')}</span>`:'');activeQuest=null;openDialog(`<div class="eyebrow">${e.title} · ${PERSON[e.npc]?.[0]||''}</div><h2 id="dialogTitle">接下來發生的事</h2><p>${o.r}</p><div class="effect">${chips}</div>${delta?'<p class="caption">時間經過，體力與電力略為消耗。</p>':''}<div class="foot"><button class="primary" data-action="returnStory">回到場景</button></div>`,'result',e.npc,e.id);renderUI()}
-function showBag(i){if(!phoneLayout.matches && S.bag[i])playCue('bag');if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&!(k==='power'&&(!has('cable')||S.flags.used_charge));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 負重單位 · 已使用 ${S.used[k]?.length||0} 次</p></div></div>${k==='power'&&S.phase==='story'&&!has('cable')?'<p class="caption">缺少充電線，無法為手機充電。</p>':''}<div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${use?`<button class="primary" data-use="${i}">${k==='power'?'充電':'使用'}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
-function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!has('cable')||S.flags.used_charge)return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true);changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
-function epilogue(o){let line=characterAftermath(o.id);openDialog(`<div class="eyebrow">72 小時後 · ${o.n}</div><div class="portrait-row"><img src="${portrait(o.id)}" alt=""><div><h2 id="dialogTitle">${o.n}</h2>${characterProfile(o.id)}</div></div><p>${line}</p><div class="foot"><button data-action="close">道別</button></div>`,'npc',o.id);if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
+ activeQuest=e;currentEvent=Math.max(1,coreIDs.indexOf(e.id)+1);
+ ongoingTalk=firstTalk(e);
+ recordResidentMeeting(ongoingTalk.speaker);
+ presentQuest(e,ongoingTalk.turns[0]);
+}
+function choose(i){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o)||modalType!=='quest'||ongoingTalk?.quest!==e.id)return;const exchange=ongoingTalk.choices.get(i),startHour=S.clock;if(!exchange)return;playCue('decision');changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;if(e.id==='medical'||e.id==='nurseShift')S.flags.stairInjury=false;S.done.push(e.id);recordResidentMemory(e,i);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}let delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;if(delta){let cost=e.loc==='basement'?3:6;cost+=(capacity()>=10?2:0);if(S.scenario==='rain'&&e.loc==='relief')cost+=1;changeStats({energy:-cost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});if(S.stats.energy<18)changeStats({health:-5});}S.clock=Math.max(S.clock,Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));S.decisions.push({id:e.id,title:e.title,choice:o.t,result:o.r,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects:o.d,rel:o.rel});log(`${e.title}｜${o.t}`);S.lastResult=o.r;const chips=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k)?.n||k} ${v>0?'+':''}${v}</span>`).join('')+Object.entries(o.rel||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${PERSON[k]?.[0]} ${v>0?'+':''}${v} 關係</span>`).join('')+(keysUsed.length?`<span class="chip">使用：${[...new Set(keysUsed)].map(k=>ITEMS[k].n).join('、')}</span>`:'');activeQuest=null;finishQuestTalk(e,exchange,chips,S.clock-startHour);renderUI()}
+
+function showBag(i){if(!phoneLayout.matches && S.bag[i])playCue('bag');if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&(k!=='power'||hasChoiceGear({need:['power','cable'],once:'charge'}));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 負重單位 · 已使用 ${S.used[k]?.length||0} 次</p></div></div><div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${use?`<button class="primary" data-use="${i}">${k==='power'?'充電':'使用'}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
+function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!hasChoiceGear({need:['power','cable'],once:'charge'}))return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true);changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
+function epilogue(o){let line=characterAftermath(o.id);visitResident(o,line,true);if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
 const BADGES = [
   {id:'packed', name:'門邊的第一件', icon:'power', task:'整備時收進第一件物資。', when:()=>S.phase==='prep' && S.bag.length>0},
   {id:'pantry', name:'路上的一餐', icon:'food', task:'帶著水和即食食物離開住宅。', when:()=>S.packed.includes('water') && S.packed.some(k=>['food','snack'].includes(k))},
@@ -1948,10 +2610,7 @@ function acceptResidentVisit() {
   finishResidentVisit('accepted',performance.now());
   if (typeof recordResidentMeeting === 'function') recordResidentMeeting(actor.id);
   const topics = questsFor(actor.id).length;
-  openDialog('<div class="portrait-row"><img src="'+portrait(actor.id)+'" alt=""><div><h2 id="dialogTitle">'+actor.n+
-    '</h2>'+characterProfile(actor.id)+'</div></div><p>「'+visit.line+'」</p><div class="foot">'+
-    (topics?'<button type="button" data-resident-followup="'+actor.id+'">再聊兩句</button>':'')+
-    '<button type="button" data-action="close" class="primary">繼續前進</button></div>', 'npc', actor.id);
+  showIncomingTalk(actor,visit,topics);
   renderUI();
 }
 $('residentAnswer').addEventListener('click',acceptResidentVisit);
@@ -2024,10 +2683,13 @@ function playEvacuationAlert() {
 function playStairBlackout() {
   if (S.flags.stairBlackout) return;
   S.flags.stairBlackout = true;
+  lightCache = null;
   playCue('powerCut');
+  log('H + 01｜B1 公共照明迴路跳脫。下段樓梯和等候區頂燈熄滅，電池供電的出口燈仍亮著。');
+  toast('喀。下段樓梯暗了，綠色出口燈還亮著。');
 }
 
-function worldStage(){if(mode==='basement')return S.clock>=10?'解除警報 · 集合點開放':S.clock>=6?'地下室 · 等候消息':'地下室 · 照明不穩';if(mode==='relief')return S.clock>=70?'準備移往中庭':S.clock>=36?'居民輪流值班':S.clock>=24?'居民輪流休息':'救濟站已開放';if(mode==='final')return '中庭集合';return '撤離中 · 沿安全通道行動'}
+function worldStage(){if(mode==='hall')return '對講機：五樓正常，B1 公共照明不穩。';if(mode==='stairs')return S.flags.stairBlackout?'下段頂燈熄滅 · 沿綠色出口標示前進':'上段仍亮 · 下方就是 B1';if(mode==='basement')return S.clock>=10?'解除警報 · 營燈旁集合':'B1 頂燈熄滅 · 營燈照亮等候區';if(mode==='relief')return S.clock>=70?'準備移往中庭':S.clock>=36?'居民輪流值班':S.clock>=24?'居民輪流休息':'救濟站已開放';if(mode==='final')return '中庭集合';return '撤離中 · 沿安全通道行動'}
 function worldInit(now){if(!S.worldNotes)S.worldNotes=[];showResidentOffer(false);S.world={objects,last:now,clockMs:0,visitAfter:now+900,nextWalk:now+700,nextTalk:now+2600,meeting:null,bubble:null,played:new Set(),turn:0};for(const o of objects){if(o.npc&&!o.kind){o._anchor={x:o.x,y:o.y};o._walk=null;o._dir='down'}}}
 function worldTile(x,y,o){if(!pass(x,y))return false;if(x===S.px&&y===S.py)return false;if(objects.some(a=>a!==o&&a.npc&&a.x===x&&a.y===y))return false;if(S.incidents?.active?.puddles.some(p=>p.x===x&&p.y===y))return false;if(mode==='final'&&TREE_TILES.some(([tx,ty])=>tx===x&&ty===y))return false;return true}
 function worldRoute(o,other,max=28,stopDistance=1){const q=[{x:o.x,y:o.y,path:[]}],seen=new Set([o.x+','+o.y]);for(let i=0;i<q.length;i++){let a=q[i];if(worldDistance(a,other)===stopDistance)return a.path;if(a.path.length>=max)continue;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let x=a.x+dx,y=a.y+dy,k=x+','+y;if(!seen.has(k)&&worldTile(x,y,o)){seen.add(k);q.push({x,y,path:[...a.path,{x,y}]})}}}return null}
@@ -2049,7 +2711,7 @@ function worldTick(now){if(!S||S.phase!=='story'){showResidentOffer(false);if($(
  if(!w.bubble){if(w.meeting)worldMeeting(w,now);else if(now>=w.nextWalk&&['basement','relief','final'].includes(mode))worldWander(w,now)}
  worldSync()
 }
-function worldAtmosphere(now){if(S.phase!=='story')return;if(mode==='relief'){const hour=(19+S.clock)%24;if(hour>=17&&hour<19)r(0,0,W*T,H*T,'#f1cb8320');else if(hour>=19||hour<6)r(0,0,W*T,H*T,'#122a4a32');else if(S.scenario==='rain')r(0,0,W*T,H*T,'#304d6330');if(S.scenario==='blackout'&&S.clock<24)r(0,0,W*T,H*T,'#15283d36')}if(mode==='final')r(0,0,W*T,H*T,'#f5dc8c15')}
+function worldAtmosphere(now){if(S.phase!=='story')return;if(mode==='relief'){const hour=(19+S.clock)%24;if(hour>=17&&hour<19)r(0,0,W*T,H*T,'#f1cb8320');else if(hour>=19||hour<6)r(0,0,W*T,H*T,'#122a4a32');else if(S.scenario==='rain')r(0,0,W*T,H*T,'#304d6330');}if(mode==='final')r(0,0,W*T,H*T,'#f5dc8c15')}
 function worldBubble(now){let b=S.world?.bubble;if(!b||S.phase!=='story'||now>=b.end||!$('overlay').hidden)return;let i=now-b.start<3900?0:1,o=worldActor(i?b.t.b:b.t.a);if(!o||!S.flags['heard_'+b.t.id])return;let p=worldPos(o,now),line=worldChatterLines(b.t)[i];playNearbyDialogue(b,i,o,line,p);ctx.save();ctx.font='bold 13px system-ui, sans-serif';let width=Math.min(W*T-8,Math.max(92,ctx.measureText(line).width+22)),x=Math.max(4,Math.min(W*T-width-4,(p.x+.5)*T-width/2)),y=Math.max(5,p.y*T-31);r(x,y,width,27,'#e9e2c8');r(x+2,y+2,width-4,23,'#fff4da');label(line,x+width/2,y+18,'#263e41',13);r(Math.max(x+6,Math.min(x+width-10,(p.x+.5)*T-3)),y+27,6,4,'#e9e2c8');ctx.restore()}
 function worldHistory(){let notes=S.worldNotes||[];return notes.length?'<h2 class="endHeading">你聽見的街坊故事</h2><div class="timeline">'+notes.map(n=>'<div><b>H + '+n.hour+'</b><small>'+n.note+'</small></div>').join('')+'</div>':''}
 function worldAftermath(id){let F=S.flags,lines={manager:F.sharedNeighbors?'他和陳伯互相提醒，住戶聯絡簿由接班人員接手。':'',uncle:F.sharedNeighbors?'老周把椅子拉過來，兩人約好之後一起喝茶。':'',aunt:F.sharedLetters?'她把小晴畫的星星留在聯絡紙上。':'',kid:F.sharedLetters?'她還記得那位一起寫信的阿姨。':F.sharedGame?'她把不用電的遊戲地圖收進書包。':'',gamer:F.sharedGame?'他把不用電的遊戲地圖摺好，說下次要畫兩個玩家。':'',volunteer:F.sharedShift?'她和小周都已把工作交給接班同事。':'',nurse:F.sharedShift?'她看到許志工也開始休息，終於笑了。':'',reg:F.sharedStock?'他把確認過的公告交給負責人，沒有猜測補給數量。':'',supply:F.sharedStock?'她拍拍蔡志工肩膀，讓他和前輩一起核對庫存。':''};return lines[id]||''}
@@ -2057,7 +2719,7 @@ function worldAftermath(id){let F=S.flags,lines={manager:F.sharedNeighbors?'他�
 
 // v0.8 — optional, spatially resolved incidents; no compulsory conversations.
 const INCIDENTS={
- blackout:{title:'燈突然熄了',color:'#f0ca78',steps:['照明服務點','安全等候區'],hint:['沿緊急標示到照明服務點','帶著照明到亮起的安全等候區'],reward:{trust:5,energy:3},rel:{volunteer:2},fact:'停電時優先留在安全位置，使用手電筒或請現場人員安排照明。'},
+ blackout:{title:'等候區需要一盞燈',color:'#f0ca78',steps:['照明服務點','安全等候區'],hint:['到服務點借燈，或打開自備手電筒','把燈帶到標記的等候區'],reward:{trust:5,energy:3},rel:{volunteer:2},fact:'停電時優先留在安全位置，使用手電筒或請現場人員安排照明。'},
  lost:{title:'小晴的畫不見了',color:'#e0b8d3',steps:['尋找掉落的畫紙','交給照護志工'],hint:['在附近安全區域尋找地上的畫紙','把找到的畫交給照護志工所在服務點'],reward:{trust:7,energy:3},rel:{kid:3,volunteer:1},fact:'拾獲兒童的物品交給負責照護的工作人員。'},
  queue:{title:'到底還要等多久？',color:'#a2c8d5',steps:['核對配發公告','依序等候配發'],hint:['先走到公告欄確認正式資訊','到標示的配發等候點，按 E 開始等候'],reward:{trust:5,energy:8},rel:{reg:2,supply:2},fact:'依現場公告及實際需求領取物資，不因持有證件而獲優先。'},
  wet:{title:'地上的一灘水',color:'#93c8d5',steps:['濕滑區外側','通知值班人員'],hint:['沿乾燥通道接近濕滑區外側','到服務點通知工作人員處理，不自行搬動設施'],reward:{trust:6},rel:{volunteer:2},fact:'避開濕滑處，向工作人員反映；穿著合適鞋具。'},
@@ -2104,7 +2766,7 @@ function incidentStart(item){
  let st=incidentState(),a={id:item.id,loc:item.loc,stage:0,remaining:85000,marker:null,light:false,queueWait:0,waiting:false,items:[],puddles:[],slipped:false};
  if(!incidentMarker(a,0)){st.done[item.id]='skipped';return false}
  if(a.id==='wet'){let m=objects.find(o=>o.id===a.marker);for(let [dx,dy] of [[1,0],[1,1],[0,1],[-1,1]]){let x=m.x+dx,y=m.y+dy;if(incidentFree(x,y))a.puddles.push({x,y});if(a.puddles.length===2)break}}
- st.active=a;playCue(a.id==='blackout'?'powerCut':'attention');toast(INCIDENTS[a.id].title+'｜可選事件');return true;
+ st.active=a;playCue('attention');toast(INCIDENTS[a.id].title+'｜可選事件');return true;
 }
 function incidentRecord(a,k,label,consume=false){if(!has(k)||a.items.includes(k))return;recordItem(k,label,consume);a.items.push(k)}
 function incidentFinish(status,reason){
@@ -2147,9 +2809,13 @@ function incidentStep(){
 function incidentFlash(){let a=S.incidents?.active;if(S.phase!=='story'||!$('overlay').hidden||a?.id!=='blackout'||a.stage!==0||!has('flash'))return;a.ownLight=true;a.light=true;incidentRecord(a,'flash','地圖事件：安全照明');incidentRemove(a);if(!incidentMarker(a,1)){incidentFinish('skipped','由工作人員接手照明。');return}toast('已開啟手電筒，前往安全等候區');renderUI();incidentHUD()}
 function incidentHUD(){
  let el=$('incidentHUD');if(!el)return;let a=S?.incidents?.active;el.hidden=S?.phase!=='story'||!a;
+ const showFlash=!el.hidden && a.id==='blackout' && a.stage===0 && has('flash');
+ if(showFlash!==incidentLightControl.isConnected){
+   if(showFlash)el.append(incidentLightControl);
+   else incidentLightControl.remove();
+ }
  if(el.hidden)return;
- $('incidentFlash').hidden=!(a.id==='blackout'&&a.stage===0&&has('flash'));
- let d=INCIDENTS[a.id],line=d.hint[a.stage],sec=Math.max(0,Math.ceil(a.remaining/1000)),wait=a.waiting?' · 排隊 '+Math.min(3,Math.floor(a.queueWait/1000))+'/3 秒':'';
+ let d=INCIDENTS[a.id],line=a.id==='blackout'&&a.stage===0&&!has('flash')?'到照明服務點向志工借燈':d.hint[a.stage],sec=Math.max(0,Math.ceil(a.remaining/1000)),wait=a.waiting?' · 排隊 '+Math.min(3,Math.floor(a.queueWait/1000))+'/3 秒':'';
  let msg=d.title+' ｜ '+sec+' 秒'+wait+' — '+line;
  let text=$('incidentText');if(text.textContent!==msg)text.textContent=msg;
 }
@@ -2204,25 +2870,24 @@ function flashlightRay(x,y,angle,range,blocked){
 }
 let flashlightMask=null;
 function incidentDark(now){
- const a=S.incidents?.active;if(S.phase!=='story'||a?.id!=='blackout')return;
+ const a=S.incidents?.active;if(S.phase!=='story'||a?.id!=='blackout'||!a.light)return;
  const p=positionAt(now),x=(p.x+.5)*T,y=(p.y+.5)*T;
  if(!flashlightMask){flashlightMask=document.createElement('canvas');flashlightMask.width=W*T;flashlightMask.height=H*T}
  const c=flashlightMask.getContext('2d');
  c.globalCompositeOperation='source-over';c.clearRect(0,0,W*T,H*T);
- c.fillStyle='rgba(9,19,35,0.86)';c.fillRect(0,0,W*T,H*T);
  const blocked=(i,j)=>i<0||j<0||i>=W||j>=H||map[j][i]==='wall';
  const facing={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[S.dir]??Math.PI/2;
  function light(angle,half,range,strength,count){
   c.save();c.beginPath();c.moveTo(x,y);
   for(let i=0;i<=count;i++){const t=angle-half+2*half*i/count,d=flashlightRay(x,y,t,range,blocked);c.lineTo(x+Math.cos(t)*d,y+Math.sin(t)*d)}
-  c.closePath();c.clip();c.globalCompositeOperation='destination-out';
+  c.closePath();c.clip();c.globalCompositeOperation='source-over';
   const g=c.createRadialGradient(x,y,0,x,y,range);
-  g.addColorStop(0,'rgba(0,0,0,'+strength+')');g.addColorStop(.28,'rgba(0,0,0,'+strength*.92+')');g.addColorStop(.7,'rgba(0,0,0,'+strength*.38+')');g.addColorStop(1,'rgba(0,0,0,0)');
+  g.addColorStop(0,'rgba(255,232,172,'+strength+')');g.addColorStop(.5,'rgba(255,230,170,'+strength*.45+')');g.addColorStop(1,'rgba(255,226,162,0)');
   c.fillStyle=g;c.fillRect(0,0,W*T,H*T);c.restore();
  }
- light(0,Math.PI,(a.light&&!a.ownLight?4.3:2.8)*T,a.light&&!a.ownLight?.85:.48,180);
- if(a.ownLight)light(facing,35*Math.PI/180,5.8*T,.98,140);
- ctx.save();ctx.drawImage(flashlightMask,0,0);ctx.restore();
+ light(0,Math.PI,(a.ownLight?1.6:3.5)*T,a.ownLight?.12:.32,48);
+ if(a.ownLight)light(facing,35*Math.PI/180,5.8*T,.50,56);
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(flashlightMask,0,0);ctx.restore();
 }
 function incidentAftermath(id){let F=S.flags;return id==='kid'&&F.incident_lost?' 她把找回的畫紙放進書包。':id==='nurse'&&F.incident_unwell?' 她記得你及時通知醫護人員。':id==='supply'&&F.incident_queue?' 她記得你耐心核對配發資訊。':id==='volunteer'&&(F.incident_blackout||F.incident_wet)?' 她記得你留意過場地安全。':''}
 function incidentHistory(){let h=S.incidents?.history||[];return h.length?'<h2 class="endHeading">途中發生的事情</h2><div class="timeline">'+h.map(e=>'<div><b>'+e.title+' · '+(e.status==='completed'?'完成':e.status==='expired'?'工作人員接手':'略過')+'</b><small>'+e.result+'</small></div>').join('')+'</div>':''}
@@ -2630,11 +3295,16 @@ function renderTouchCopy() {
   } else if (phase === 'story') syncStoryTouch(nearest());
 }
 
-$('incidentFlash').onclick=incidentFlash;
+const incidentLightControl=document.createElement('button');
+incidentLightControl.id='incidentFlash';
+incidentLightControl.type='button';
+incidentLightControl.className='ghost';
+incidentLightControl.textContent='打開手電筒';
+incidentLightControl.onclick=incidentFlash;
 $('peopleJournal').onclick=personJournal;
 $('map').addEventListener('pointerdown',e=>{if(phoneLayout.matches||!$('overlay').hidden||S.phase==='end')return;let b=$('map').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);let o=objects.find(a=>a.x===x&&a.y===y&&(a.npc||a.items?.length)&&incidentVisible(a));if(S.phase==='tutorial'){if(tutorialStep===0){if(x===currentHome.first.x&&y===currentHome.first.y){path=bfs(x,y)||[];target=null}return}if(tutorialStep===1){if(o?.id===TRAIN_ITEM){goObject(o);return}path=bfs(x,y)||[];target=null;return}if(tutorialStep===2){if(o?.id===TRAIN_ITEM)pickup(o);return}if(tutorialStep===5){path=bfs(x,homeDoorTap(x,y)?currentHome.door.y:y)||[];target=null}return}if(mode==='home'&&homeDoorTap(x,y)&&S.phase!=='tutorial'){goObject(objects.find(a=>a.id==='exit'));return}if(o&&(S.phase!=='evacuate'||o.kind)){goObject(o);return}path=bfs(x,y)||[];target=null;});
 $('map').addEventListener('pointermove',e=>{if(phoneLayout.matches||S.phase!=='prep')return;let b=$('map').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);hoverId=objects.find(o=>o.x===x&&o.y===y&&o.items?.length)?.id||null;$('map').style.cursor=hoverId?'pointer':'default'});$('map').addEventListener('pointerleave',()=>{hoverId=null;$('map').style.cursor='default'});
-const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(keyMap[k]&&$('overlay').hidden){e.preventDefault();keys[keyMap[k]]=true;path=[];target=null}if(k==='e'&&$('overlay').hidden&&!e.repeat){e.preventDefault();interact()}if(k==='escape'&&['bag','help','confirm','quest','npc','audio','achievements'].includes(modalType)){closeDialog();activeQuest=null;renderUI()}});window.addEventListener('keyup',e=>{let k=keyMap[e.key.toLowerCase()];if(k)keys[k]=false});window.addEventListener('blur',()=>{keys={}});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('overlay').hidden)return;b.setPointerCapture(e.pointerId);keys[b.dataset.dir]=true;path=[];target=null;move(...dirs[b.dataset.dir])});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>keys[b.dataset.dir]=false))});
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(keyMap[k]&&$('overlay').hidden){e.preventDefault();keys[keyMap[k]]=true;path=[];target=null}if(k==='e'&&$('overlay').hidden&&!e.repeat){e.preventDefault();interact()}if(k==='escape'&&modalType==='result'&&$('dialog').querySelector('.exchange')){e.preventDefault();$('dialog').querySelector('[data-action=returnStory]')?.click();return}if(k==='escape'&&['bag','help','confirm','quest','npc','audio','achievements'].includes(modalType)){closeDialog();activeQuest=null;renderUI()}});window.addEventListener('keyup',e=>{let k=keyMap[e.key.toLowerCase()];if(k)keys[k]=false});window.addEventListener('blur',()=>{keys={}});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('overlay').hidden)return;b.setPointerCapture(e.pointerId);keys[b.dataset.dir]=true;path=[];target=null;move(...dirs[b.dataset.dir])});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>keys[b.dataset.dir]=false))});
 $('wait').onclick=waitScene;$('interact').onclick=interact;$('startprep').onclick=startPrep;$('finishprep').onclick=()=>phoneLayout.matches?walkToDoor():finishPrep();$('help').onclick=help;$('sound').onclick=openAudioSettings;$('reset').onclick=()=>openDialog(`<h2 id="dialogTitle">重新開始？</h2><p>這一局將重新開始。圖鑑、成就和結局收藏會保留。</p><div class="foot"><button data-action="close">取消</button><button class="primary" data-action="restart">重新開始</button></div>`,'confirm');$('inventory').addEventListener('click',e=>{let b=e.target.closest('[data-bag]');if(b)showBag(Number(b.dataset.bag))});$('dialog').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.action;if(a==='tutorial'||a==='skipTutorial')gameAudio.start();if(a==='tutorial'||a==='close'||a==='returnStory'){closeDialog();activeQuest=null;if(a==='returnStory'&&(S.flags.medicalTransfer||S.stats.health<=0)){end(true)}else renderUI()}else if(a==='skipTutorial'){tutorialStep=6;startPrep()}else if(a==='waitBasement'||a==='waitRelief')waitScene();else if(a==='relief')moveScene('relief',12);else if(a==='final')moveScene('final',72);else if(a==='restart'){gameAudio.enterTitle();closeDialog();resetState();intro()}else if(b.dataset.cross!==undefined)crossStairs(b.dataset.cross);else if(b.dataset.wait!==undefined)resolveWait(b.dataset.wait);else if(b.dataset.quest!==undefined){let q=byID(b.dataset.quest);if(q)showQuest(q)}else if(b.dataset.use!==undefined)useItem(Number(b.dataset.use));else if(b.dataset.drop!==undefined){let i=Number(b.dataset.drop);if(['prep','tutorial'].includes(S.phase)&&S.bag[i]){playCue('drop');let k=S.bag.splice(i,1)[0];log(`丟棄 ${ITEMS[k].n}`);closeDialog();if(S.phase==='tutorial'){const practice=objects.find(o=>o.id===TRAIN_ITEM);if(practice)practice.items=[k];advance(5)}else{let spots=[[S.px,S.py],[S.px+1,S.py],[S.px-1,S.py],[S.px,S.py+1],[S.px,S.py-1]];let loc=spots.find(([x,y])=>pass(x,y)&&!objects.some(o=>o.x===x&&o.y===y&&(o.items?.length||o.kind)));if(loc)objects.push({id:'drop'+frame+'-'+objects.length,x:loc[0],y:loc[1],n:'地上物品',items:[k]});renderUI()}}}else if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice))});
 setInterval(()=>{const now=performance.now();if(S.phase==='prep'){let prev=S.seconds;S.seconds=Math.max(0,Math.ceil((S.deadline-now)/1000));if(prev!==S.seconds){renderUI();if(S.seconds===45){toast('電視插播整備消息');playCue('notify')}if(S.seconds===30){toast('家人：留出走到出口的時間。');playCue('notify')}if(S.seconds===15){playCue('attention');toast('剩 15 秒，留時間走到大門。')}if(S.seconds<=5&&S.seconds>0)playCue('count')}if(S.seconds===0){timeUp();return}}if(!$('overlay').hidden||S.phase==='end')return;if(now-S.lastStep>=stepDelay()){let dir=Object.keys(keys).find(k=>keys[k]);if(dir){move(...dirs[dir])}else if(path.length){let p=path[0],oldPath=path;let ok=move(p.x-S.px,p.y-S.py);if(ok&&path===oldPath){path.shift();if(!path.length&&target){let o=objects.find(a=>a.id===target);target=null;if(o&&near(o))interactObject(o)}}else if(!ok){path=[];target=null}}}},35);
 resetState();intro();reflectAudioControls();requestAnimationFrame(draw);
