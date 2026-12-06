@@ -987,6 +987,63 @@ body > #badgeToast {
   .touch-wide .mapwrap > #mapNoticeAnchor {top:8px;}
 }
 </style>
+
+<style id="v16-achievement-readability">
+/* The map has line-height:0 for canvas rendering; the badge must override it. */
+#badgeToast {
+  line-height:1.4;
+  text-align:left;
+  align-items:center;
+  gap:10px;
+  min-height:66px;
+  overflow:visible;
+}
+#badgeToast > img.merit-mark {
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  height:auto;
+  max-width:42px;
+  object-fit:contain;
+}
+#badgeToast > .badge-copy {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  max-width:100%;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#badgeToast > .badge-copy > small {
+  display:block;
+  font-size:12px;
+  line-height:1.35;
+  font-weight:500;
+  color:#efd29b;
+  margin:0;
+}
+#badgeToast > .badge-copy > strong {
+  display:block;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:750;
+  color:#f8f1dc;
+  margin:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:350px) {
+  #badgeToast {gap:8px; padding:8px 10px;}
+  #badgeToast > img.merit-mark {flex-basis:36px;width:36px;max-width:36px;}
+  #badgeToast > .badge-copy > strong {font-size:15px;}
+}
+</style>
 </head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="intakeHint" role="status" aria-live="polite" hidden></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
 <p id="tutorialScale">每項滿分 100。</p>
 <dl id="tutorialMeanings" aria-label="健康與體力說明">
@@ -4810,7 +4867,7 @@ function displayBadge(){
   if(!badge){box.hidden=true;badgeTimer=0;return}
   attachBadgeToast();
   box.hidden=false;
-  box.innerHTML=meritMark(badge)+'<div><small>成就解鎖</small><strong>'+badge.name+'</strong></div>';
+  box.innerHTML=meritMark(badge)+'<div class="badge-copy"><small>成就解鎖</small><strong>'+escapeReportText(badge.name)+'</strong></div>';
   placeMapNotices();placeBadgeToast();badgeTimer=setTimeout(displayBadge,2650);
 }
 function checkMilestones(){
