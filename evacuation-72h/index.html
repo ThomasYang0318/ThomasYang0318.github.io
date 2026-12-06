@@ -758,21 +758,43 @@ body > #mapNotices {position:fixed;z-index:1301;}
 #conversationReceipt small {font-size:.78rem;color:#d3e2d7;}
 </style>
 <style id="scene-vitals-and-responsive-text">
-/* HUD lives inside the game scene: health first, stamina second. */
+/* Compact, transparent scene HUD: health label + red bar above stamina label + green bar. */
 .mapwrap > #playerStatus {
-  position:absolute; inset:auto auto 12px 12px; z-index:10;
-  display:grid; grid-template-columns:minmax(0,1fr); gap:7px;
-  width:180px; max-width:calc(100% - 24px);
-  margin:0; padding:9px 10px; box-sizing:border-box;
-  background:rgba(18,33,38,.90); border:1px solid #718d82;
-  border-radius:9px; box-shadow:0 3px 14px #020b0ccc;
-  pointer-events:none; backdrop-filter:blur(2px);
+  position:absolute; left:11px; bottom:11px; z-index:11;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:4px;
+  width:154px; max-width:calc(100% - 22px);
+  margin:0; padding:0; box-sizing:border-box;
+  background:transparent; border:none; border-radius:0; box-shadow:none;
+  pointer-events:none; backdrop-filter:none;
 }
 .mapwrap > #playerStatus[hidden] { display:none!important; }
-.mapwrap > #playerStatus .vital { min-width:0; grid-template-columns:minmax(0,1fr); gap:4px; }
-.mapwrap > #playerStatus .vital-heading { font-size:11px; line-height:1.2; }
-.mapwrap > #playerStatus .vital-reading { height:19px; }
-.mapwrap > #playerStatus .vital-value { font-variant-numeric:tabular-nums; }
+.mapwrap > #playerStatus .vital {
+  display:grid; grid-template-columns:38px minmax(0,1fr); gap:5px;
+  align-items:center; align-content:center; min-width:0; position:relative;
+}
+.mapwrap > #playerStatus .vital-heading {
+  display:grid; grid-template-columns:8px minmax(0,1fr); gap:1px 3px;
+  align-items:center; min-width:0;
+  font-size:10px; line-height:1.1; white-space:nowrap;
+  color:#fff2dc; text-shadow:0 1px 4px #071517,0 0 3px #071517;
+}
+.mapwrap > #playerStatus .vital-icon {
+  width:8px; height:8px; grid-column:1; grid-row:1;
+}
+.mapwrap > #playerStatus .vital-label { grid-column:2; grid-row:1; font-weight:700; }
+.mapwrap > #playerStatus .vital-condition {
+  grid-column:1/-1; grid-row:2; margin:0; font-size:9px;
+  line-height:1.15; white-space:nowrap; text-shadow:0 1px 3px #071517;
+}
+.mapwrap > #playerStatus .vital-reading {
+  height:14px; min-width:0; border-radius:2px;
+  border:1px solid #698780a8; background:rgba(9,22,25,.65);
+}
+.mapwrap > #playerStatus .vital-fill { transition:width .12s linear; }
+.mapwrap > #playerStatus .vital-value {
+  color:#fff9ed; font-size:10px; line-height:1;
+  font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #05100f;
+}
 /* The old scene-status footer must not cover the new meters. */
 .mapwrap .scene-status { left:auto; right:10px; bottom:10px; max-width:min(42%,16rem); }
 /* Make the floating subtitle, feedback and all dialogue reflow inside the viewport. */
@@ -797,17 +819,17 @@ body > #mapNotices {position:fixed;z-index:1301;}
 #dialog .talk-answer, #dialog .talk-question { height:auto; flex-wrap:wrap; }
 @media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
   .mapwrap > #playerStatus {
-    left:max(10px,env(safe-area-inset-left,0px));
-    bottom:max(10px,env(safe-area-inset-bottom,0px));
-    width:168px; max-width:calc(100% - 20px);
-    gap:5px; padding:8px 9px;
+    left:max(9px,env(safe-area-inset-left,0px));
+    bottom:max(9px,env(safe-area-inset-bottom,0px));
+    width:154px; max-width:calc(100% - 18px);
+    gap:4px; padding:0;
   }
-  .mapwrap .scene-status { right:8px; left:auto; bottom:8px; max-width:calc(100% - 194px); }
+  .mapwrap .scene-status { right:8px; left:auto; bottom:8px; max-width:calc(100% - 170px); }
   #dialog :is(.talk-answer,.talk-question,.choice) { height:auto; min-height:44px; }
 }
 @media (max-width:350px) {
-  .mapwrap > #playerStatus { width:152px; padding:7px 8px; }
-  .mapwrap .scene-status { max-width:calc(100% - 172px); }
+  .mapwrap > #playerStatus { width:142px; padding:0; }
+  .mapwrap .scene-status { max-width:calc(100% - 160px); }
 }
 @media (max-height:540px) and (orientation:landscape) {
   .game-stage.touch-wide { grid-template-rows:minmax(0,1fr); }
