@@ -379,8 +379,9 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 #dialog .paper-tile.star{color:#6b4516;background:#f5d58e;font-size:1.35rem}
 #dialog .paper-tile.wall{background:repeating-linear-gradient(135deg,#777d69 0 3px,#8d927a 3px 7px);border-color:#6d7563}
 #dialog .paper-tile.pawn{background:#366351;color:#fff4cf;border:2px solid #224736}
-.paper-deck{grid-template-columns:repeat(3,1fr);width:min(100%,285px);gap:5px}
-#dialog .paper-card{width:100%;min-height:61px;aspect-ratio:1.25;margin:0;display:grid;place-content:center;justify-items:center;gap:1px;background:repeating-linear-gradient(45deg,#557c72 0 5px,#608379 5px 7px);color:#fff8e5;border:2px solid #d5ccad;border-radius:6px;padding:3px;line-height:1.1;box-shadow:none;opacity:1}
+.paper-deck{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,332px);gap:4px}
+.paper-prizes:not(:empty){display:flex;flex-wrap:wrap;gap:6px}.paper-prizes:empty{display:none}
+#dialog .paper-card{width:100%;min-width:44px;min-height:48px;aspect-ratio:1.35;margin:0;display:grid;place-content:center;justify-items:center;gap:1px;background:repeating-linear-gradient(45deg,#557c72 0 5px,#608379 5px 7px);color:#fff8e5;border:2px solid #d5ccad;border-radius:6px;padding:3px;line-height:1.1;box-shadow:none;opacity:1}
 #dialog .paper-card b{background:#354e48;border-radius:50%;height:27px;width:27px;line-height:27px;font-size:1rem}
 #dialog .paper-card.face{background:#fff4d9;border-color:#938b70;color:#273b31}#dialog .paper-card.matched{border-color:#53846c;background:#dce8c8}
 .paper-card img{width:32px;height:32px;image-rendering:pixelated;object-fit:contain}.paper-card span{font-size:.75rem;font-weight:700}
@@ -578,6 +579,24 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 }
 :is(.gym-kit,.run-tips) a[href]:any-link{color:#fff4d6}
 :is(.gym-kit,.run-tips) a[href]:is(:hover,:active,:focus-visible){color:#fff;border-color:currentColor}
+</style>
+<style>
+.fixture-plan,.fixture-lamp{width:min(100%,20rem);box-sizing:border-box;margin:.6rem auto;text-align:center}
+.fixture-plan{padding:.55rem;border:3px solid #9a8469;border-radius:.5rem;background:#30403e}
+.fixture-plan canvas{display:block;width:min(100%,29vh,16rem);height:auto;aspect-ratio:1;touch-action:auto;box-shadow:none;margin:auto}
+.fixture-plan figcaption{color:#f5ecd4;font-size:.86rem}.fixture-plan figcaption span{color:#f7b48a}
+.fixture-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}.fixture-controls button,.fixture-foot button{min-height:44px}
+.fixture-lamp{padding:.6rem;display:grid;justify-items:center;gap:.55rem;border:3px solid #657672;border-radius:1rem;background:#30403f}
+.fixture-bulb{position:relative;width:3.3rem;height:2.6rem;box-sizing:border-box;border:.3rem solid #263437;border-radius:.7rem;background:#827e65}
+.fixture-lamp[data-lit] .fixture-bulb{background:#ffe5a4;box-shadow:0 0 1.4rem #efcc8270}
+.fixture-lamp button{position:relative;width:7.7rem;height:7.7rem;min-height:44px;border-radius:50%;border:3px solid #98a59b;background:#263638;touch-action:none;user-select:none;-webkit-user-select:none}
+.fixture-crank-arm{position:absolute;left:calc(50% - .34rem);bottom:50%;width:.68rem;height:35%;border-radius:.4rem;background:#d9c197;transform-origin:50% 100%;transform:rotate(var(--crank-turn,0deg))}
+.fixture-crank-arm:before,.fixture-crank-arm:after{content:"";position:absolute;left:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.fixture-crank-arm:before{top:0;width:1.45rem;height:1.45rem;background:#efc77f;border:.15rem solid #645541}.fixture-crank-arm:after{top:100%;width:.95rem;height:.95rem;background:#bdad8d;border:.15rem solid #796b52}
+.fixture-lamp progress{width:min(100%,10rem);height:12px;accent-color:#f3d189}
+.fixture-feedback{min-height:1.5em;text-align:center}.fixture-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.fixture-controls[hidden],.fixture-foot [hidden]{display:none}
+
 </style>
 </head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">數值僅供遊戲模擬。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
@@ -1284,7 +1303,6 @@ function scoreBeat(name, step, voice) {
 
 // One-shot cues: [wave, MIDI note, duration in seconds, level, optional delay, optional ending pitch].
 const CHIP_CUES = {
-  stationStatic:[['noise',67,.038,.25],['noise',62,.024,.14,.041]],
   stationSignal:[['triangle',77,.07,.36],['soft',84,.074,.30,.048]],
   pickup:   [['soft',78,.055,.53], ['pulse',85,.115,.40,.072]],
   drop:     [['soft',70,.10,.41,0,63], ['noise',64,.027,.23,.098], ['triangle',55,.10,.48,.10]],
@@ -1320,6 +1338,7 @@ const gameAudio = (() => {
   } catch {} // Private browsing can disable persistent storage.
 
   let context, master, duck, noise;
+  let receiverDistance=null, receiverNoise=null;
   const buses = {}, waves = {};
   const notes = {music:new Set(), effects:new Set(), voice:new Set()};
   let playing = false, track = '', timer = 0, step = 0, nextTime = 0;
@@ -1514,6 +1533,47 @@ const gameAudio = (() => {
     if (duck) gainTo(duck, 1, .06);
   }
 
+  function stopReceiverNoise() {
+    if (!receiverNoise) return;
+    const {source,gain}=receiverNoise;
+    receiverNoise=null;
+    gainTo(gain,0,.006);
+    source.stop(context.currentTime+.04);
+  }
+
+  function syncReceiver() {
+    if (receiverDistance===null || receiverDistance===0 || !audible('effects') || context.state!=='running') {
+      stopReceiverNoise();
+      return;
+    }
+    if (receiverNoise?.distance===receiverDistance) return;
+    if (!receiverNoise) {
+      const source=context.createBufferSource();
+      const filter=context.createBiquadFilter();
+      const gain=context.createGain();
+      source.buffer=noise;
+      source.loop=true;
+      filter.type='bandpass';
+      filter.Q.value=.68;
+      gain.gain.value=0;
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(buses.effects);
+      source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect()};
+      source.start();
+      receiverNoise={source,filter,gain,distance:null};
+    }
+    const detuning=Math.min(receiverDistance/9,1);
+    receiverNoise.filter.frequency.setTargetAtTime(1050+1300*detuning,context.currentTime,.03);
+    gainTo(receiverNoise.gain,.27+.48*detuning,.025);
+    receiverNoise.distance=receiverDistance;
+  }
+
+  function tuneReceiver(distance) {
+    receiverDistance=distance;
+    syncReceiver();
+  }
+
   function stopScore() {
     clearInterval(timer);
     timer = 0;
@@ -1522,6 +1582,7 @@ const gameAudio = (() => {
   }
 
   function silence() {
+    stopReceiverNoise();
     cancelNoticeCue();
     stopScore();
     stopTalk();
@@ -1541,6 +1602,7 @@ const gameAudio = (() => {
   }
 
   function enterTitle() {
+    receiverDistance=null;
     playing = false;
     silence();
   }
@@ -1569,6 +1631,7 @@ const gameAudio = (() => {
   }
 
   function sync() {
+    syncReceiver();
     if (!S || !playing || !context || context.state !== 'running' || document.hidden || prefs.muted || !prefs.music) {
       if (track) stopScore();
       return;
@@ -1664,7 +1727,7 @@ const gameAudio = (() => {
   }
   document.addEventListener('pointerup',recover,{capture:true,passive:true});
   document.addEventListener('keydown',recover,true);
-  return {prefs,start,enterTitle,sync,talk,stopTalk,cue,setLevel,setMuted,noticeCue,cancelNoticeCue,setVibration};
+  return {prefs,start,enterTitle,sync,talk,stopTalk,cue,setLevel,setMuted,noticeCue,cancelNoticeCue,setVibration,tuneReceiver};
 })();
 
 const mixLabels = {music:'背景音樂', effects:'遊戲音效', voice:'角色電子音'};
@@ -1869,8 +1932,8 @@ function playNearbyDialogue(bubble, part, actor, line, pos) {
   gameAudio.talk(actor.id, line, {ambient:true});
 }
 
-function openDialog(html,type='general',speaker=null,questId=null){clearResultCardUrl();stopBroadcast();gameAudio.stopTalk();modalType=type;$('dialog').classList.remove('death');$('overlay').classList.toggle('phone-alert-open',type==='prepNotice');$('overlay').classList.toggle('phone-alert-vibrates',type==='prepNotice'&&gameAudio.prefs.vibration);$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').focus();if(speaker)playQuotedDialogue(speaker,questId,$('dialog').querySelector(':scope > p')?.textContent||'')}
-function closeDialog(){clearResultCardUrl();if(!$('overlay').hidden)stopBroadcast();gameAudio.stopTalk();modalType='';$('overlay').hidden=true;$('dialog').innerHTML='';$('overlay').classList.remove('phone-alert-open','phone-alert-vibrates')}
+function openDialog(html,type='general',speaker=null,questId=null){gameAudio.tuneReceiver(null);clearResultCardUrl();stopBroadcast();gameAudio.stopTalk();modalType=type;$('dialog').classList.remove('death');$('overlay').classList.toggle('phone-alert-open',type==='prepNotice');$('overlay').classList.toggle('phone-alert-vibrates',type==='prepNotice'&&gameAudio.prefs.vibration);$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').focus();if(speaker)playQuotedDialogue(speaker,questId,$('dialog').querySelector(':scope > p')?.textContent||'')}
+function closeDialog(){gameAudio.tuneReceiver(null);clearResultCardUrl();if(!$('overlay').hidden)stopBroadcast();gameAudio.stopTalk();modalType='';$('overlay').hidden=true;$('dialog').innerHTML='';$('overlay').classList.remove('phone-alert-open','phone-alert-vibrates')}
 function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，城市和平常一樣。手機放在書桌上，窗外的機車聲不斷。</p><p>今晚，一則突如其來的整備通知，將打亂你的日常。</p><div class="notice">本作是虛構的全民防衛動員情境。倒數是遊戲機制；現實應平時備妥避難包，正式警報響起後立即避難。</div><p class="caption">先在房子裡練習移動與搜集物品，不會開始倒數。</p><div class="foot"><button class="primary" data-action="tutorial">開始教學</button></div>`,'intro')}
 function help(){openDialog(`<div class="eyebrow">操作指南</div><h2 id="dialogTitle">如何遊玩</h2><p>① 使用 WASD、方向鍵、下方方向控制或點擊地圖移動。</p><p>② 靠近地上的可視化物品，按 E 或點擊物品即可拾取；黃色驚嘆號用於劇情 NPC。</p><p>③ 物資占用不同背包格數；整備時可點選背包物品丟棄。</p><p>④ 警報後，依官方指引避難，前往地圖標記的 NPC 觸發故事。</p><p>⑤ 物品會解鎖特定行動，缺少道具仍可求助。</p><div class="notice">倒數期間開啟說明或背包不會暫停時間。</div><div class="foot"><button data-action="close">返回遊戲</button></div>`,'help')}
 function startPrep(){if(S.phase!=='tutorial'||tutorialStep!==6)return;closeDialog();S.bag=[];S.stats={health:100,energy:85,comm:35,trust:0};S.log=[];S.flags={};S.decisions=[];setMap('home');S.phase='prep';S.seconds=60;S.deadline=performance.now()+60000;renderUI();log('19:42｜虛構緊急整備通知，開始60秒挑戰。');toast('緊急整備通知｜做好準備，留意後續官方消息');playCue('notify')}
@@ -1976,8 +2039,8 @@ let activeQuest=null;
 function initialRunState(){return {phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null}}
 function resetState(){stopBroadcast();resetBadgeToast();S=initialRunState();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';clearTimeout(sceneTimer);$('sceneCurtain').classList.remove('on');setMap('home');renderUI()}
 function addNPCs(arr){for(const n of arr)if(!objects.some(o=>o.id===n.id))objects.push(n)}
-function setMap(m){gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=2;S.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=3;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);}resetMotion();bgCache=null;lightCache=null;return}
- mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));furniture=[];objects=[];if(m==='hall'){for(let y=1;y<9;y++){map[y][9]='wall';map[y][17]='wall'}for(let x=1;x<25;x++)if(![5,13,21].includes(x))map[9][x]='wall';furniture=[{x:2,y:1,w:5,h:2,t:'bench',col:'#8a9684'},{x:11,y:2,w:5,h:2,t:'table',col:'#8c8575'},{x:22,y:1,w:2,h:2,t:'cabinet',col:'#899b97'},{x:2,y:13,w:4,h:2,t:'bench',col:'#9e947f'},{x:20,y:13,w:4,h:2,t:'bench',col:'#9e947f'}];objects=[person('manager',13,6),portal('elevator',5,7,'電梯','lift'),portal('stairsDoor',21,7,'樓梯入口','stairs')];S.px=13;S.py=16;for(let y=4;y<=6;y++){for(const x of [4,5,20,21])map[y][x]='wall'}}
+function setMap(m){gameAudio.tuneReceiver(null);gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=2;S.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=3;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);mountStation('crankLamp',5,11);}resetMotion();bgCache=null;lightCache=null;return}
+ mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));furniture=[];objects=[];if(m==='hall'){for(let y=1;y<9;y++){map[y][9]='wall';map[y][17]='wall'}for(let x=1;x<25;x++)if(![5,13,21].includes(x))map[9][x]='wall';furniture=[{x:2,y:1,w:5,h:2,t:'bench',col:'#8a9684'},{x:11,y:2,w:5,h:2,t:'table',col:'#8c8575'},{x:22,y:1,w:2,h:2,t:'cabinet',col:'#899b97'},{x:2,y:13,w:4,h:2,t:'bench',col:'#9e947f'},{x:20,y:13,w:4,h:2,t:'bench',col:'#9e947f'}];objects=[person('manager',13,6),portal('elevator',5,7,'電梯','lift'),portal('stairsDoor',21,7,'樓梯入口','stairs')];S.px=13;S.py=16;for(let y=4;y<=6;y++){for(const x of [4,5,20,21])map[y][x]='wall'}mountStation('hallPlan',16,12);}
  else if(m==='stairs'){
   // Two real flights joined by an upper landing, central stairwell is impassable.
   map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>((y>=2&&y<=4&&x>=4&&x<=21)||(y>=5&&y<=14&&((x>=5&&x<=10)||(x>=15&&x<=20)))||(y>=15&&y<=17&&((x>=4&&x<=10)||(x>=15&&x<=21))))?'floor':'wall'));
@@ -2125,7 +2188,7 @@ function waitGoal(){return mode==='basement'?10:S.clock<36?36:70}
 function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=waitGear();let situation=isBas?'許志工把營燈放在長椅旁。地下室有些悶，大家坐著等廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'工作人員正在測試備用照明，安排大家輪流休息。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室等候區':'體育館休息區'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p><div class="story-note">可以選擇休息，也可以繼續探索。</div><div class="choices">${w||f?`<button class="choice" data-wait="self"><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')}</span></button>`:''}<button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>等候配發會消耗體力</span></button>${gear&&!S.flags.stairInjury?`<button class="choice" data-wait="gear"><strong>使用${ITEMS[gear].n}休息</strong><span>保留飲食，消耗少量體力</span></button>`:''}<button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
 function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=waitGear();if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){recordItem('water','長時間等候',true);items.push('water')}if(f){recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='你在現場安排下休息，有需要時得到安全飲水與照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}S.clock=goal;S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
 
-function interactObject(o){if(!o)return;if(o.kind==='communitySupply'){collectCommunitySupply(o);return}if(S.phase==='story'&&near(o)&&Object.hasOwn(CHARACTERS,o.id))recordResidentMeeting(o.id);if(o.kind==='station'){if(near(o))openFieldGame(o.id);return}if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}if(RESIDENT_VISITS[mode]?.id===o.id){
+function interactObject(o){if(!o)return;if(o.kind==='communitySupply'){collectCommunitySupply(o);return}if(S.phase==='story'&&near(o)&&Object.hasOwn(CHARACTERS,o.id))recordResidentMeeting(o.id);if(o.kind==='station'){if(!near(o))return;if(o.id==='hallPlan')openHallPlan();else if(o.id==='crankLamp')openCrankLamp();else openFieldGame(o.id);return}if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}if(RESIDENT_VISITS[mode]?.id===o.id){
       if(S.world?.visit?.offered){acceptResidentVisit();return}
       if(S.world?.visit)finishResidentVisit('met',performance.now());
       if(!S.invitations)S.invitations={};
@@ -2716,15 +2779,38 @@ const paperLayouts = [
 ];
 const paperSymbols = [
   {id:'flash', name:'手電筒'}, {id:'water', name:'水瓶'}, {id:'plush', name:'小熊'},
-  {id:'radio', name:'收音機'}, {id:'shoes', name:'鞋子'}, {id:'whistle', name:'哨子'}
+  {id:'radio', name:'收音機'}, {id:'shoes', name:'鞋子'}, {id:'whistle', name:'哨子'},
+  {id:'aid', name:'急救包'}, {id:'battery', name:'電池'}, {id:'blanket', name:'保暖毯'}, {id:'power', name:'行動電源'}
 ];
+const paperChallenges={
+  regular:{pairs:6,turns:11,prize:'snack',gift:'小晴遞來一包點心，包裝上畫著一顆星星。'},
+  expert:{pairs:8,turns:14,prize:'contact',gift:'小晴把照著公告抄好的避難資訊，折成一張口袋小卡。'}
+};
+function takePaperPrize(level){
+  const prize=paperChallenges[level].prize;
+  const name=ITEMS[prize].n;
+  if(capacity()+ITEMS[prize].w>CAP)return '背包已滿，'+name+'先留在小晴這裡。';
+  S.bag.push(prize);
+  S.paperPrizes[level]='claimed';
+  S.decisions.push({title:'小晴的配對卡',choice:'領取'+name,result:'小晴把獎品交給你。',items:[prize]});
+  log('配對卡獎品｜'+name);
+  return '已放入背包：'+name+'。';
+}
+function paperPrizeButtons(){
+  return Object.keys(paperChallenges).filter(level=>S.paperPrizes?.[level]==='pending').map(level=>
+    '<button type="button" class="talk-question" data-paper-prize="'+level+'">領取'+ITEMS[paperChallenges[level].prize].n+'</button>').join('');
+}
+function refreshPaperPrizes(){
+  const slot=$('dialog').querySelector('.paper-prizes');
+  if(slot)slot.innerHTML=paperPrizeButtons();
+}
 let paperGame=null;
 function paperHost(id){return S.phase==='story' && mode==='relief' && (id==='gamer'||id==='kid')}
 function paperInvite(id){
   if(!paperHost(id))return '';
   const route=id==='gamer';
   return '<button type="button" class="talk-question" data-paper-invite="'+(route?'route':'pairs')+'">'+
-    (route?'阿哲，我想玩你畫的紙上集合點。':'小晴，我可以玩妳畫的配對卡嗎？')+'</button>';
+    (route?'阿哲，我想玩你畫的紙上集合點。':'小晴，我可以玩妳畫的配對卡嗎？')+'</button>'+(route?'':'<span class="paper-prizes">'+paperPrizeButtons()+'</span>');
 }
 function paperShuffle(list){
   for(let i=list.length-1;i>0;i--){
@@ -2733,15 +2819,16 @@ function paperShuffle(list){
   }
   return list;
 }
-function newPaperRound(kind){
+function newPaperRound(kind,level=S.flags.paperPairsWin?'expert':'regular'){
   if(kind==='route'){
     const variant=Math.floor(Math.random()*paperLayouts.length);
     const flip=Math.random()<.5;
     const board=paperLayouts[variant].map(row=>flip?Array.from(row).reverse().join(''):row).join('');
     return {board,pos:board.indexOf('S'),paired:false,steps:variant===0?8:9,status:'playing',message:'你站在起點。'};
   }
-  const images=paperShuffle(paperSymbols.slice()).slice(0,3);
-  return {cards:paperShuffle([...images,...images]),matched:new Set(),shown:[],turns:6,status:'playing',message:'選一張牌翻開。'};
+  const {pairs,turns}=paperChallenges[level];
+  const images=paperShuffle(paperSymbols.slice()).slice(0,pairs);
+  return {level,cards:paperShuffle([...images,...images]),matched:new Set(),shown:[],turns,status:'playing',message:'選一張牌翻開。'};
 }
 function startPaperGame(kind,quest=null,choice=null){
   if(S.phase!=='story'||mode!=='relief'||!['route','pairs'].includes(kind))return;
@@ -2754,10 +2841,13 @@ function startPaperGame(kind,quest=null,choice=null){
 function openPaperTable(){
   const route=paperGame.kind==='route';
   const host=route?'gamer':'kid';
-  const intro=route?'我在紙上畫了條路。先接到「伴」，再一起走到星星！':'我畫了三對道具卡。把一樣的兩張翻出來，六回合內全找齊就贏了！';
-  const hint=route?'點相鄰格子或按方向鍵移動。斜紋不能走，每走一格用一筆。':'每回合翻兩張。用手指點，或按 1 到 6 翻牌。';
+  const {level}=paperGame.round;
+  const challenge=paperChallenges[level];
+  const intro=route?'我在紙上畫了條路。先接到「伴」，再一起走到星星！':(level==='expert'?'我又畫了兩對，湊成四排了！':'我畫了六對道具卡，這次混得更開了！')+
+    (!S.paperPrizes?.[level]?' 這關第一次贏，可以拿到'+ITEMS[challenge.prize].n+'。':'');
+  const hint=route?'點相鄰格子或按方向鍵移動。斜紋不能走，每走一格用一筆。':'每回合翻兩張，相同就留在桌面。可點牌，或用 Tab 和 Enter 翻牌。';
   openDialog('<article class="paper-table"><header class="paper-head"><img src="'+galleryPortrait(host,false)+'" alt=""><div><small>'+talkName(host)+'的紙上遊戲</small><h2 id="dialogTitle">'+(route?'紙上集合點':'小晴的配對卡')+'</h2></div></header>'+
-    '<div class="paper-body"><p class="paper-intro">'+intro+'</p><p class="paper-hint">'+hint+'</p><div class="paper-score"></div><div class="paper-board" role="group" aria-label="'+(route?'集合點方格紙':'六張圖卡')+'"></div><p class="paper-status" role="status" aria-live="polite" aria-atomic="true"></p></div><footer class="paper-foot"></footer></article>','paperGame');
+    '<div class="paper-body"><p class="paper-intro">'+intro+'</p><p class="paper-hint">'+hint+'</p><div class="paper-score"></div><div class="paper-board" role="group" aria-label="'+(route?'集合點方格紙':(challenge.pairs*2)+' 張圖卡')+'"></div><p class="paper-status" role="status" aria-live="polite" aria-atomic="true"></p></div><footer class="paper-foot"></footer></article>','paperGame');
   displayPaperRound();
   speakTurn(talkLine(host,intro));
 }
@@ -2795,14 +2885,15 @@ function displayPaperRound(){
   let focusSelector='';
   if(active?.dataset.paperTile!==undefined)focusSelector='[data-paper-tile="'+active.dataset.paperTile+'"]';
   if(active?.dataset.paperCard!==undefined)focusSelector='[data-paper-card="'+active.dataset.paperCard+'"]';
-  table.querySelector('.paper-score').textContent=route?'剩 '+r.steps+' 筆　·　'+(r.paired?'接到隊友了':'先找隊友'):'剩 '+r.turns+' 回合　·　已配對 '+r.matched.size/2+'／3';
+  table.querySelector('.paper-score').textContent=route?'剩 '+r.steps+' 筆　·　'+(r.paired?'接到隊友了':'先找隊友'):'剩 '+r.turns+' 回合　·　已配對 '+r.matched.size/2+'／'+r.cards.length/2;
   board.className='paper-board '+(route?'paper-map':'paper-deck');
   board.innerHTML=route?paperMapTiles(r):paperCards(r);
   table.querySelector('.paper-status').textContent=r.message;
   const finish=paperGame.quest?'收好遊戲，繼續對話':'回到對話';
   footer.innerHTML=playing?
     (route||r.shown.length!==2?'':paperButton('蓋回這兩張','hide',true))+paperButton('先收起來','cancel'):
-    paperButton('再玩一局','retry')+paperButton(finish,'finish',true);
+    paperButton('再玩一局','retry')+(!route&&S.flags.paperPairsWin?paperButton(r.level==='regular'?'挑戰 8 對':'回到 6 對','switch'): '')+paperButton(finish,'finish',true);
+  if(!route)footer.insertAdjacentHTML('beforeend','<span class="paper-prizes">'+paperPrizeButtons()+'</span>');
   if(hadFocus){
     const next=(!playing?footer.querySelector('[data-paper-action="finish"]'):null)||
       footer.querySelector('[data-paper-action="hide"]')||
@@ -2817,6 +2908,14 @@ function finishPaperRound(won,message){
   g.round.message=message;
   if(won){
     S.flags[g.kind==='route'?'paperRouteWin':'paperPairsWin']=true;
+    if(g.kind==='pairs'){
+      const level=g.round.level;
+      S.paperPrizes??={};
+      if(!S.paperPrizes[level]){
+        S.paperPrizes[level]='pending';
+        g.round.message+=' '+paperChallenges[level].gift+' '+takePaperPrize(level);
+      }
+    }
     checkMilestones();
     playCue('pickup');
   }
@@ -2848,10 +2947,10 @@ function flipPaperCard(i){
     if(r.cards[first].id===r.cards[second].id){
       r.matched.add(first);r.matched.add(second);r.shown=[];
       r.message=r.cards[first].name+'配對成功！';
-      if(r.matched.size<6)playCue('pickup');
+      if(r.matched.size<r.cards.length)playCue('pickup');
     }else r.message=r.cards[first].name+'和'+r.cards[second].name+'。記住位置，再蓋回去。';
-    if(r.matched.size===6)finishPaperRound(true,'三對都找到了！小晴把最後一對排得整整齊齊。');
-    else if(!r.turns)finishPaperRound(false,'六回合結束，還差 '+(3-r.matched.size/2)+' 對。小晴把牌收好，等你再挑戰。');
+    if(r.matched.size===r.cards.length)finishPaperRound(true,'找到全部 '+r.cards.length/2+' 對了！');
+    else if(!r.turns)finishPaperRound(false,'回合用完了，還差 '+(r.cards.length-r.matched.size)/2+' 對。');
   }
   displayPaperRound();
 }
@@ -2865,6 +2964,7 @@ function leavePaperTable(commit){
     else $('dialog').querySelector('[data-choice="'+g.choice+'"]')?.focus({preventScroll:true});
   }else if(g.previous){
     openDialog(g.previous.html,g.previous.type);
+    refreshPaperPrizes();
     const sheet=$('dialog').querySelector('.talk-sheet-body');
     if(sheet)sheet.scrollTop=g.previous.scroll;
     $('dialog').querySelector('[data-paper-invite]')?.focus({preventScroll:true});
@@ -2874,12 +2974,23 @@ $('dialog').addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button||button.disabled)return;
   const {paperInvite:invite,paperTile:tile,paperCard:card,paperAction:action}=button.dataset;
+  const prize=button.dataset.paperPrize;
+  if(prize&&S.phase==='story'&&mode==='relief'&&S.paperPrizes?.[prize]==='pending'){
+    const note=takePaperPrize(prize);
+    if(modalType==='paperGame'){
+      paperGame.round.message=note;
+      displayPaperRound();
+    }else{refreshPaperPrizes();toast(note)}
+    return;
+  }
   if(invite){startPaperGame(invite);return}
   if(!paperGame||modalType!=='paperGame')return;
   if(tile!==undefined&&paperGame.kind==='route'){movePaperToken(Number(tile));return}
   if(card!==undefined&&paperGame.kind==='pairs'){flipPaperCard(Number(card));return}
   if(action==='retry'&&paperGame.round.status!=='playing'){
-    paperGame.round=newPaperRound(paperGame.kind);openPaperTable();
+    paperGame.round=newPaperRound(paperGame.kind,paperGame.round.level);openPaperTable();
+  }else if(action==='switch'&&paperGame.kind==='pairs'&&S.flags.paperPairsWin&&paperGame.round.status!=='playing'){
+    paperGame.round=newPaperRound('pairs',paperGame.round.level==='regular'?'expert':'regular');openPaperTable();
   }else if(action==='cancel'||action==='finish')leavePaperTable(action==='finish');
   else if(action==='hide'&&paperGame.kind==='pairs'&&paperGame.round.status==='playing'&&paperGame.round.shown.length===2){
     paperGame.round.shown=[];paperGame.round.message='換下一回合。';displayPaperRound();
@@ -2894,14 +3005,14 @@ window.addEventListener('keydown',event=>{
     leavePaperTable(paperGame.round.status!=='playing');return;
   }
   if(paperGame.round.status!=='playing'||event.repeat)return;
-  if(paperGame.kind==='pairs' && /^[1-6]$/.test(key)){event.preventDefault();flipPaperCard(Number(key)-1);return}
+  if(paperGame.kind==='pairs' && /^[1-9]$/.test(key)){event.preventDefault();flipPaperCard(Number(key)-1);return}
   const deltas={arrowleft:-1,a:-1,arrowright:1,d:1,arrowup:-4,w:-4,arrowdown:4,s:4};
   if(paperGame.kind==='route'&&Object.hasOwn(deltas,key)){
     event.preventDefault();movePaperToken(paperGame.round.pos+deltas[key]);
   }
 },true);
 
-const stationNames={tuningBench:'收音機調頻台',packingBench:'物資裝箱桌'};
+const stationNames={tuningBench:'收音機調頻台',packingBench:'物資裝箱桌',hallPlan:'樓層導覽板',crankLamp:'手搖營燈'};
 const boxPieces=[
   {id:'water',name:'飲水箱',icon:'water',w:2,h:2,shade:'#a9cdd1'},
   {id:'mat',name:'睡墊卷',icon:'blanket',w:3,h:1,shade:'#d5c49d'},
@@ -2914,7 +3025,120 @@ function mountStation(id,x,y){
   objects.push(portal(id,x,y,stationNames[id],'station'));
   furniture.push({x,y,w:1,h:1,t:'table',col:'#9d866b'});
 }
+function paintSceneFixture(o){
+  const x=o.x*T,y=o.y*T;
+  if(o.id==='hallPlan'){
+    r(x+9,y+19,3,8,'#594e40');r(x+21,y+19,3,8,'#594e40');
+    r(x+2,y+3,28,18,'#705b48');r(x+4,y+5,24,14,'#e7ddbd');
+    r(x+7,y+8,17,2,'#76918a');r(x+10,y+8,2,7,'#76918a');r(x+17,y+10,6,4,'#658978');r(x+12,y+14,3,3,'#ac6851');
+  }else{
+    if(S.flags.gymLampLit){
+      const glow=ctx.createRadialGradient(x+16,y+16,3,x+16,y+16,36);
+      glow.addColorStop(0,'#ffda8580');glow.addColorStop(1,'#ffda8500');r(x-20,y-20,72,72,glow);
+    }
+    r(x+12,y+3,9,2,'#a5aba0');r(x+11,y+5,2,4,'#a5aba0');r(x+20,y+5,2,4,'#a5aba0');
+    r(x+9,y+8,15,17,'#334642');r(x+11,y+11,11,9,S.flags.gymLampLit?'#ffe6a9':'#8c998f');
+    r(x+13,y+10,1,11,'#65756c');r(x+19,y+10,1,11,'#65756c');r(x+8,y+23,17,3,'#4c5e53');
+  }
+}
+function closeSceneFixture(){
+  closeDialog();renderUI();$('interact').focus({preventScroll:true});
+}
+function drawHallPlan(canvas,turn,route,exit){
+  const g=canvas.getContext('2d');
+  const scale=8,ox=-W*scale/2,oy=-H*scale/2;
+  g.save();g.fillStyle='#30403e';g.fillRect(0,0,canvas.width,canvas.height);
+  g.translate(128,128);g.rotate(turn*Math.PI/2);
+  g.fillStyle='#dacaab';g.fillRect(ox-3,oy-3,W*scale+6,H*scale+6);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    g.fillStyle=pass(x,y)?'#e5dfc6':'#77857b';g.fillRect(ox+x*scale,oy+y*scale,scale,scale);
+  }
+  const dot=(x,y,size,fill)=>{g.fillStyle=fill;g.fillRect(ox+(x+.5)*scale-size/2,oy+(y+.5)*scale-size/2,size,size);};
+  for(const p of route)dot(p.x,p.y,4,'#3f796b');
+  dot(exit.x,exit.y,10,'#244e40');dot(exit.x,exit.y,4,'#b0dbad');
+  dot(S.px,S.py,10,'#713c31');dot(S.px,S.py,5,'#faba91');
+  g.fillStyle='#f8daa6';g.textAlign='center';g.font='bold 17px system-ui,sans-serif';g.fillText('▲ N',0,oy-12);g.restore();
+}
+function openHallPlan(){
+  const exit=objects.find(o=>o.id==='stairsDoor');
+  let turn=S.flags.hallPlanAligned?0:1+Math.floor(Math.random()*3);
+  openDialog('<article class="field-game"><h2 id="dialogTitle">樓層導覽板</h2><p>轉動圖盤，讓北方（N）朝上。</p>'+
+    '<figure class="fixture-plan"><canvas width="256" height="256" aria-label="五樓平面圖"></canvas><figcaption><span>■ 你的位置</span>　▣ 樓梯入口</figcaption></figure>'+
+    '<div class="fixture-controls"><button type="button" data-plan-turn="-1">↶ 向左轉</button><button type="button" data-plan-turn="1">向右轉 ↷</button></div>'+
+    '<p class="fixture-feedback" role="status"></p><div class="fixture-foot"><button type="button" data-fixture-leave>回到大廳</button><button type="button" class="primary" data-plan-follow hidden>走到樓梯口</button></div></article>','sceneFixture');
+  const panel=$('dialog'),canvas=panel.querySelector('canvas');
+  // Follow the actual walkable tiles to a landing beside the portal; entering is a separate action.
+  const approach=[[0,1],[0,-1],[-1,0],[1,0]].map(([dx,dy])=>bfs(exit.x+dx,exit.y+dy)).filter(Boolean).sort((a,b)=>a.length-b.length)[0];
+  function redraw(){
+    const solved=turn===0;
+    drawHallPlan(canvas,turn,solved&&approach?approach:[],exit);
+    panel.querySelector('.fixture-feedback').textContent=solved?'圖盤對正了。綠線通往樓梯口。':'北方目前朝'+['上','右','下','左'][turn]+'。';
+    panel.querySelector('.fixture-controls').hidden=solved;
+    panel.querySelector('[data-plan-follow]').hidden=!solved||!approach;
+    if(solved&&!S.flags.hallPlanAligned){S.flags.hallPlanAligned=true;log('五樓｜在導覽板上找到了通往樓梯的走廊。');playCue('pickup');panel.querySelector('[data-plan-follow]').focus({preventScroll:true});}
+  }
+  panel.querySelectorAll('[data-plan-turn]').forEach(b=>b.onclick=()=>{turn=(turn+Number(b.dataset.planTurn)+4)%4;playCue('step');redraw()});
+  panel.querySelector('[data-plan-follow]').onclick=()=>{
+    closeSceneFixture();
+    const end=approach&&approach[approach.length-1];
+    if(end)walkToTile(end.x,end.y);
+  };
+  panel.querySelector('[data-fixture-leave]').onclick=closeSceneFixture;
+  redraw();
+}
+function openCrankLamp(){
+  openDialog('<article class="field-game"><h2 id="dialogTitle">手搖營燈</h2><p>順時針拖曳搖柄一圈，或點四下。</p>'+
+    '<div class="fixture-lamp"><div class="fixture-bulb" aria-hidden="true"></div><button type="button" data-lamp-crank aria-label="搖柄，點一下轉四分之一圈"><span class="fixture-crank-arm" aria-hidden="true"></span></button>'+
+    '<progress max="360" value="0" aria-label="營燈電量"></progress></div><p class="fixture-feedback" role="status"></p>'+
+    '<div class="fixture-foot"><button type="button" data-fixture-leave>回到體育館</button></div></article>','sceneFixture');
+  const panel=$('dialog'),lamp=panel.querySelector('.fixture-lamp'),crank=panel.querySelector('[data-lamp-crank]'),leave=panel.querySelector('[data-fixture-leave]');
+  const progress=lamp.querySelector('progress'),feedback=panel.querySelector('.fixture-feedback');
+  let angle=S.flags.gymLampLit?360:S.lampTurn||0,drag=null,dragged=false;
+  function charge(value){
+    const prev=Math.floor(angle/90);
+    angle=S.flags.gymLampLit||value>=359.5?360:Math.max(0,value);S.lampTurn=angle;
+    crank.style.setProperty('--crank-turn',angle+'deg');progress.value=angle;
+    const step=Math.floor(angle/90);
+    if(step>prev&&step<4)playCue('step');
+    const msg=angle===360?'燈亮了，休息區多了一盞燈。':['燈還暗著。','已轉四分之一圈。','已轉半圈。','已轉四分之三圈。'][step];
+    if(feedback.textContent!==msg)feedback.textContent=msg;
+    if(angle<360)return;
+    lamp.setAttribute('data-lit','');crank.disabled=true;
+    if(!S.flags.gymLampLit){
+      S.flags.gymLampLit=true;log('體育館｜你為休息區的營燈蓄了電。');playCue('pickup');leave.focus({preventScroll:true});
+    }
+  }
+  function pointerAngle(e){
+    const rect=crank.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+    return Math.hypot(x,y)<12?null:Math.atan2(y,x)*180/Math.PI;
+  }
+  crank.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    dragged=false;drag={id:e.pointerId,last:pointerAngle(e),start:angle,delta:0};
+    crank.setPointerCapture(e.pointerId);
+  };
+  function track(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    const a=pointerAngle(e);
+    if(a!==null&&drag.last!==null){
+      drag.delta+=((a-drag.last+540)%360)-180;
+      if(Math.abs(drag.delta)>8)dragged=true;
+      if(dragged)charge(Math.max(drag.start,drag.start+drag.delta));
+    }
+    drag.last=a;
+  }
+  crank.onpointermove=track;
+  crank.onpointerup=e=>{track(e);drag=null;};
+  crank.onpointercancel=crank.onlostpointercapture=()=>{drag=null;};
+  crank.onclick=e=>{if(e.detail===0||!dragged)charge(angle+90);dragged=false;};
+  leave.onclick=closeSceneFixture;charge(angle);
+}
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modalType==='sceneFixture'){e.preventDefault();closeSceneFixture();}
+});
+
 function paintStation(o){
+  if(o.id==='hallPlan'||o.id==='crankLamp'){paintSceneFixture(o);return}
   const x=o.x*T,y=o.y*T;
   if(o.id==='tuningBench'){
     r(x+17,y+3,2,10,'#d4dec8');r(x+19,y+2,5,2,'#d4dec8');
@@ -2931,7 +3155,7 @@ function openFieldGame(id){
   const tuning=id==='tuningBench';
   if(tuning){
     const target=2+Math.floor(Math.random()*17);
-    fieldGame={id,target,dial:target<10?20:0,won:false,lastTuneSound:0};
+    fieldGame={id,target,dial:target<10?20:0,won:false};
   }else{
     fieldGame={id,buckle:[0,3,8,11][Math.floor(Math.random()*4)],placed:[],piece:0,turned:false,won:false};
   }
@@ -2973,12 +3197,10 @@ function renderDial(){
 function setStationDial(value){
   const game=fieldGame,previous=game.dial;
   game.dial=Math.max(0,Math.min(20,value));
-  const strength=Math.max(0,100-10*Math.abs(game.target-game.dial));
-  const now=performance.now();
-  if(previous!==game.dial && now-game.lastTuneSound>=140){
-    playCue(strength>=70?'stationSignal':'stationStatic');
-    game.lastTuneSound=now;
-  }
+  const distance=Math.abs(game.target-game.dial);
+  const strength=Math.max(0,100-10*distance);
+  gameAudio.tuneReceiver(distance);
+  if(previous!==game.dial && distance===0)playCue('stationSignal');
   const freq=(94+game.dial/10).toFixed(1)+' MHz';
   const slider=$('dialog').querySelector('[data-station-dial]');
   slider.value=game.dial;slider.setAttribute('aria-valuetext',freq+'，訊號 '+strength+'%');
@@ -3066,7 +3288,7 @@ const BADGES = [
   {id:'stationTune',name:'雜訊裡的頻道',icon:'radio',task:'在地下室鎖定調頻台的試播訊號。',when:()=>S.flags.stationTune},
   {id:'stationPack',name:'一箱剛剛好',icon:'aid',task:'在中庭把四件物資裝進箱子。',when:()=>S.flags.stationPack},
   {id:'paperRoute', name:'隊友到齊！', icon:'contact', task:'在紙上集合點接到隊友，一起走到星星。', when:()=>S.flags.paperRouteWin},
-  {id:'paperPairs', name:'小晴的好記性搭檔', icon:'plush', task:'在六回合內找齊小晴的三對圖卡。', when:()=>S.flags.paperPairsWin},
+  {id:'paperPairs', name:'小晴的好記性搭檔', icon:'plush', task:'在 11 回合內找齊小晴的六對圖卡。', when:()=>S.flags.paperPairsWin},
   {id:'packed', name:'門邊的第一件', icon:'power', task:'整備時收進第一件物資。', when:()=>S.phase==='prep' && S.bag.length>0},
   {id:'pantry', name:'路上的一餐', icon:'food', task:'帶著水和即食食物離開住宅。', when:()=>S.packed.includes('water') && S.packed.some(k=>['food','snack'].includes(k))},
   {id:'early', name:'留一步給自己', icon:'shoes', task:'在整備時間內抵達大門並撤離。', when:()=>S.route.includes('住宅') && !S.late},
