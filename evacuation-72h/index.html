@@ -501,13 +501,13 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 .run-profile .result-share-actions [data-share-result]{
   color:#fff8e8;background:#304e40;border:1px solid #263f34;
 }
-.run-profile .result-share-actions [data-result-card-download]:not([hidden]){
+.run-profile .result-share-actions [data-card-open],.run-profile .card-options [data-card-file]:not([hidden]){
   display:inline-flex;align-items:center;justify-content:center;
   border:1px solid #849581;border-radius:6px;padding:7px 12px;
   color:#324a3a;background:#eef0de;font:inherit;font-weight:700;
   text-decoration:none;box-sizing:border-box;
 }
-.run-profile .result-share-actions [data-result-card-download]:focus-visible{
+.run-profile [data-card-open]:focus-visible,.run-profile [data-card-file]:focus-visible{
   outline:3px solid #75532b;outline-offset:2px;
 }
 </style>
@@ -538,6 +538,35 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 .field-crate button[data-station-blocked]{color:#f8e4c2;background:#6d675b;box-shadow:inset 0 0 0 3px #a7987b}
 @media (max-width:360px){.field-crate{margin:7px auto}.field-game .field-instruction{margin-bottom:.55rem}}
 @media (max-height:520px) and (min-width:560px){.field-game:has(.field-crate) .field-work{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;align-items:center}.field-game .field-pieces{width:100%}.field-game .field-crate{grid-column:2;grid-row:1/3;width:100%;margin:0}}
+</style>
+<style>
+.card-preview{margin-top:1rem;padding-top:.75rem;border-top:1px solid #92a18a;scroll-margin-top:.5rem}
+.card-preview h3{margin:0;color:#233731;font-size:1.1rem}
+.card-preview [data-card-image]{display:block;width:100%;height:auto;margin:.6rem auto .5rem;border-radius:4px;touch-action:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.card-preview [hidden],.card-preview[hidden]{display:none!important}
+#dialog .card-preview p{margin:.35rem 0;font-size:.9rem}.card-preview p:empty,.card-options:empty{display:none}
+.card-options{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.card-options button,.card-options a,.card-preview [data-card-close]{font:inherit;font-weight:650;min-height:44px}
+@media (hover:hover) and (pointer:fine){.card-touch-hint{display:none}}
+</style>
+<style>
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]{
+  color:#ffda91;
+  text-decoration:underline;
+  text-decoration-thickness:.09em;
+  text-underline-offset:.2em;
+}
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]:visited{color:#c6e6df}
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]:is(:hover,:active,:focus-visible){color:#fff4d8}
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+:is(.gym-kit,.run-tips) a[href]{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-size:.94rem;
+}
 </style>
 </head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">數值僅供遊戲模擬。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
@@ -1829,8 +1858,8 @@ function playNearbyDialogue(bubble, part, actor, line, pos) {
   gameAudio.talk(actor.id, line, {ambient:true});
 }
 
-function openDialog(html,type='general',speaker=null,questId=null){stopBroadcast();gameAudio.stopTalk();modalType=type;$('dialog').classList.remove('death');$('overlay').classList.toggle('phone-alert-open',type==='prepNotice');$('overlay').classList.toggle('phone-alert-vibrates',type==='prepNotice'&&gameAudio.prefs.vibration);$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').focus();if(speaker)playQuotedDialogue(speaker,questId,$('dialog').querySelector(':scope > p')?.textContent||'')}
-function closeDialog(){if(!$('overlay').hidden)stopBroadcast();gameAudio.stopTalk();modalType='';$('overlay').hidden=true;$('dialog').innerHTML='';$('overlay').classList.remove('phone-alert-open','phone-alert-vibrates')}
+function openDialog(html,type='general',speaker=null,questId=null){clearResultCardUrl();stopBroadcast();gameAudio.stopTalk();modalType=type;$('dialog').classList.remove('death');$('overlay').classList.toggle('phone-alert-open',type==='prepNotice');$('overlay').classList.toggle('phone-alert-vibrates',type==='prepNotice'&&gameAudio.prefs.vibration);$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;$('overlay').hidden=false;$('dialog').focus();if(speaker)playQuotedDialogue(speaker,questId,$('dialog').querySelector(':scope > p')?.textContent||'')}
+function closeDialog(){clearResultCardUrl();if(!$('overlay').hidden)stopBroadcast();gameAudio.stopTalk();modalType='';$('overlay').hidden=true;$('dialog').innerHTML='';$('overlay').classList.remove('phone-alert-open','phone-alert-vibrates')}
 function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>你剛吃完晚餐，城市和平常一樣。手機放在書桌上，窗外的機車聲不斷。</p><p>今晚，一則突如其來的整備通知，將打亂你的日常。</p><div class="notice">本作是虛構的全民防衛動員情境。倒數是遊戲機制；現實應平時備妥避難包，正式警報響起後立即避難。</div><p class="caption">先在房子裡練習移動與搜集物品，不會開始倒數。</p><div class="foot"><button class="primary" data-action="tutorial">開始教學</button></div>`,'intro')}
 function help(){openDialog(`<div class="eyebrow">操作指南</div><h2 id="dialogTitle">如何遊玩</h2><p>① 使用 WASD、方向鍵、下方方向控制或點擊地圖移動。</p><p>② 靠近地上的可視化物品，按 E 或點擊物品即可拾取；黃色驚嘆號用於劇情 NPC。</p><p>③ 物資占用不同背包格數；整備時可點選背包物品丟棄。</p><p>④ 警報後，依官方指引避難，前往地圖標記的 NPC 觸發故事。</p><p>⑤ 物品會解鎖特定行動，缺少道具仍可求助。</p><div class="notice">倒數期間開啟說明或背包不會暫停時間。</div><div class="foot"><button data-action="close">返回遊戲</button></div>`,'help')}
 function startPrep(){if(S.phase!=='tutorial'||tutorialStep!==6)return;closeDialog();S.bag=[];S.stats={health:100,energy:85,comm:35,trust:0};S.log=[];S.flags={};S.decisions=[];setMap('home');S.phase='prep';S.seconds=60;S.deadline=performance.now()+60000;renderUI();log('19:42｜虛構緊急整備通知，開始60秒挑戰。');toast('緊急整備通知｜做好準備，留意後續官方消息');playCue('notify')}
@@ -3123,24 +3152,28 @@ function profileFromScores(scores){
   return {type:style.name,icon:style.icon,copy:style.copy,scores};
 }
 
-function profileRadar(scores){
+function radarGeometry(scores){
   const center={x:132,y:94},radius=61;
   function point(axis,score){
     const angle=2*Math.PI*axis/5-Math.PI/2, distance=radius*score/4;
     return {x:(center.x+distance*Math.cos(angle)).toFixed(2),y:(center.y+distance*Math.sin(angle)).toFixed(2)};
   }
   const vertices=scores.map((value,i)=>point(i,value));
+  const rings=[4,3,2,1].map(level=>profileStyles.map((_,i)=>point(i,level)));
+  const labels=[[132,12],[229,66],[188,160],[76,160],[35,66]];
+  return {center,vertices,rings,labels};
+}
+function profileRadar(scores){
+  const {center,vertices,rings:levels,labels:positions}=radarGeometry(scores);
   const coords=points=>points.map(p=>p.x+','+p.y).join(' ');
-  const rings=[4,3,2,1].map(level=>{
-    const points=profileStyles.map((_,i)=>point(i,level));
+  const rings=levels.map((points,i)=>{
+    const level=4-i;
     return '<polygon points="'+coords(points)+'" fill="'+(level===4?'#d8dfc9':'none')+'" stroke="'+(level===4?'#879b83':'#a8b79f')+'" stroke-width=".85"/>';
   }).join('');
-  const spokes=profileStyles.map((_,i)=>{
-    const p=point(i,4);
+  const spokes=levels[0].map(p=>{
     return '<line x1="'+center.x+'" y1="'+center.y+'" x2="'+p.x+'" y2="'+p.y+'" stroke="#9eae98" stroke-width=".8"/>';
   }).join('');
   const markers=vertices.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="2.7" fill="#fbefd3" stroke="#365d4b" stroke-width="1.4"/>').join('');
-  const positions=[[132,12],[229,66],[188,160],[76,160],[35,66]];
   const labels=profileStyles.map((style,i)=>{
     const [x,y]=positions[i];
     return '<g text-anchor="middle"><text class="radar-label" x="'+x+'" y="'+y+'" font-size="14.5" font-weight="650" fill="#283d32">'+style.axis+'</text>'+
@@ -3155,7 +3188,7 @@ function profileRadar(scores){
 
 function runProfileCard(profile,shared=false){
   return `<section class="run-profile" aria-labelledby="profileName"><div class="profile-head"><img src="${ICONS[profile.icon]}" alt=""><div><small>${shared?'好友的行動側寫':'本局行動側寫'}</small><h2 id="profileName">${profile.type}</h2></div></div>
-    <p>${profile.copy}</p>${profileRadar(profile.scores)}${shared?'':resultShareActions()}</section>`;
+    <p>${profile.copy}</p>${profileRadar(profile.scores)}${resultShareActions(shared)}</section>`;
 }
 
 function knowledgeForRun(){
@@ -3169,18 +3202,43 @@ function knowledgeForRun(){
   return tips.slice(0,2);
 }
 const closingScenes={"未能抵達明天": "時鐘停了。窗外，城市的聲音還在繼續。", "下一站：醫療照護": "護理師把椅子拉近，陪你等候下一站的照護。", "熊熊的任務完成了": "小晴把熊的手舉高，替牠向你揮了揮。", "守護家園": "換班前，許志工在住戶名冊的空白處替你留了一句謝謝。", "最昂貴的磚頭": "阿哲看了一眼那台主機。你們對到眼，又一起笑了出來。", "晚了幾秒": "門外的人替你留了位置。這一次，大家一起等到下一站。", "陌生人的善意": "有人替你挪出一張椅子，輕聲問：「要不要一起坐？」", "真相守門人": "公告欄換上了新的一頁。這一次，大家圍過來讀完了它。", "我回來了": "那頭終於傳來熟悉的聲音：「我知道了。你平安就好。」", "泡麵富翁": "熱水終於來了。有人探頭問：「你那包是什麼口味？」", "永遠的離線": "螢幕暗著，你把工作人員剛說的集合時間寫在紙上。", "極簡生存者": "你把背包往肩上一勾，跟上往下一站的人群。", "平安度過": "第七十二小時，點名桌前的人一個接一個應了聲「在」。"};
-// Export the same five-axis chart used in the report, including its labels.
-async function prepareResultCard(name, profile, hour, art) {
-  const link = document.querySelector('[data-result-card-download]');
-  const chart = document.querySelector('.run-radar svg');
-  if (!link || !chart) return;
-  const view = chart.viewBox.baseVal;
-  const graphWidth = 664;
-  const graphHeight = Math.round(graphWidth * view.height / view.width);
-  const figure = chart.cloneNode(true);
-  figure.setAttribute('width', graphWidth);
-  figure.setAttribute('height', graphHeight);
-  const markup = new XMLSerializer().serializeToString(figure);
+// Export the screen chart at full image resolution without loading an SVG image.
+function paintResultRadar(g, scores, left, top, width){
+  const {rings,vertices,labels,center}=radarGeometry(scores);
+  g.save();
+  g.translate(left,top);
+  const scale=width/264;
+  g.scale(scale,scale);
+  g.translate(0,4); // The screen chart's viewBox starts at y = -4.
+  function polygon(points, fill, stroke, lineWidth){
+    g.beginPath();
+    points.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));
+    g.closePath();
+    if(fill){g.fillStyle=fill;g.fill();}
+    g.strokeStyle=stroke;g.lineWidth=lineWidth;g.stroke();
+  }
+  rings.forEach((points,i)=>polygon(points,i===0?'#d8dfc9':null,i===0?'#879b83':'#a8b79f',.85));
+  g.beginPath();
+  rings[0].forEach(p=>{g.moveTo(center.x,center.y);g.lineTo(p.x,p.y);});
+  g.strokeStyle='#9eae98';g.lineWidth=.8;g.stroke();
+  g.lineJoin='round';
+  polygon(vertices,'rgba(64,129,101,.54)','#335d49',2.4);
+  vertices.forEach(p=>{
+    g.beginPath();g.arc(p.x,p.y,2.7,0,Math.PI*2);
+    g.fillStyle='#fbefd3';g.fill();g.strokeStyle='#365d4b';g.lineWidth=1.4;g.stroke();
+  });
+  g.textAlign='center';
+  labels.forEach(([x,y],i)=>{
+    g.fillStyle='#283d32';g.font='650 14.5px system-ui, sans-serif';
+    g.fillText(profileStyles[i].axis,x,y);
+    g.fillStyle='#344f40';g.font='650 12.5px system-ui, sans-serif';
+    g.fillText(scores[i]+' / 4',x,y+14);
+  });
+  g.restore();
+}
+
+async function renderResultCard(name, profile, hour, art) {
+  const graphWidth=664, graphHeight=Math.round(graphWidth*186/264);
   function loadImage(src) {
     return new Promise((resolve, reject) => {
       const image = new Image();
@@ -3189,11 +3247,7 @@ async function prepareResultCard(name, profile, hour, art) {
       image.src = src;
     });
   }
-  const [scene, icon, radar] = await Promise.all([
-    loadImage(art), loadImage(ICONS[profile.icon]),
-    loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup))
-  ]);
-  if (!link.isConnected) return;
+  const [scene,icon]=await Promise.all([loadImage(art),loadImage(ICONS[profile.icon])]);
   const canvas = document.createElement('canvas');
   canvas.width = 840;
   canvas.height = 584 + graphHeight;
@@ -3227,10 +3281,87 @@ async function prepareResultCard(name, profile, hour, art) {
   box(72,530,696,2,'#b8c0a7');
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'high';
-  g.drawImage(radar,(canvas.width-graphWidth)/2,548,graphWidth,graphHeight);
-  link.download = '撤離倒數72小時－' + name + '－' + profile.type + '.png';
-  link.href = canvas.toDataURL('image/png');
-  link.hidden = false;
+  paintResultRadar(g,profile.scores,(canvas.width-graphWidth)/2,548,graphWidth);
+  return canvas;
+}
+let releaseResultCardUrl=null;
+function clearResultCardUrl(){
+  if(releaseResultCardUrl){URL.revokeObjectURL(releaseResultCardUrl);releaseResultCardUrl=null;}
+}
+function attachResultCard(name,profile,hour,art){
+  const opener=$('dialog').querySelector('[data-card-open]');
+  const panel=$('dialog').querySelector('[data-card-preview]');
+  const image=panel.querySelector('[data-card-image]');
+  const fileLink=panel.querySelector('[data-card-file]');
+  const share=panel.querySelector('[data-card-share-file]');
+  const status=panel.querySelector('[data-card-status]');
+  const retry=panel.querySelector('[data-card-retry]');
+  const hint=panel.querySelector('[data-card-hint]');
+  const heading=panel.querySelector('h3');
+  const filename='撤離倒數72小時－'+name+'－'+profile.type+'.png';
+  let preparing=false;
+  let file;
+  function collapse(){
+    panel.hidden=true;
+    opener.setAttribute('aria-expanded','false');
+    opener.focus();
+  }
+  async function build(){
+    if(preparing || image.hasAttribute('src'))return;
+    preparing=true;
+    retry.hidden=true;
+    status.textContent='正在製作圖卡…';
+    try{
+      const canvas=await renderResultCard(name,profile,hour,art);
+      if(!panel.isConnected)return;
+      const data=canvas.toDataURL('image/png');
+      if(!data.startsWith('data:image/png;base64,'))throw new Error('PNG unavailable');
+      image.alt=name+'・'+profile.type+'，第 '+hour+' 小時。'+profileStyles.map((s,i)=>s.axis+' '+profile.scores[i]+'／4').join('，');
+      image.src=data;image.hidden=false;hint.hidden=false;
+      status.textContent='';
+      // Some embedded browsers have no usable download manager but still support
+      // the image's native long-press menu. Keep this PNG in the document.
+      fileLink.download=filename;
+      fileLink.href=data;
+      fileLink.hidden=false;
+      const bytes=Uint8Array.from(atob(data.substring(data.indexOf(',')+1)),c=>c.charCodeAt(0));
+      const blob=new Blob([bytes],{type:'image/png'});
+      if(typeof URL.createObjectURL==='function'){
+        releaseResultCardUrl=URL.createObjectURL(blob);
+        fileLink.href=releaseResultCardUrl;
+      }
+      if(typeof File==='function' && typeof navigator.share==='function' && typeof navigator.canShare==='function'){
+        file=new File([blob],filename,{type:'image/png'});
+        share.hidden=!navigator.canShare({files:[file]});
+      }
+    }catch{
+      if(!image.hasAttribute('src')){
+        status.textContent='圖卡產生失敗，請再試一次。';
+        retry.hidden=false;
+      }
+    }finally{preparing=false;}
+  }
+  opener.onclick=()=>{
+    if(!panel.hidden){collapse();return;}
+    panel.hidden=false;
+    opener.setAttribute('aria-expanded','true');
+    heading.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+    build();
+  };
+  panel.querySelector('[data-card-close]').onclick=collapse;
+  retry.onclick=build;
+  share.onclick=async()=>{
+    if(!file||share.disabled)return;
+    share.disabled=true;
+    status.textContent='';
+    try{
+      // This fresh tap supplies user activation, including in mobile Safari.
+      await navigator.share({files:[file]});
+    }catch(error){
+      if(error?.name!=='AbortError')status.textContent='可改用「下載 PNG」，或長按圖卡儲存。';
+    }finally{share.disabled=false;}
+  };
 }
 
 function showEndReport(name,unlocked){
@@ -3251,7 +3382,7 @@ function showEndReport(name,unlocked){
     ${originalFacts.length?'<details class="review"><summary>途中學到的防災知識</summary>'+originalFacts.map(d=>'<p><b>'+d.title+'</b><br>'+d.fact+(d.history?'<br><small>'+d.history+'</small>':'')+(d.source?' <a href="'+d.source+'" target="_blank" rel="noopener">資料來源 ↗</a>':'')+'</p>').join('')+'</details>':''}
     <details class="review"><summary>成就與結局收藏</summary><p>本局新成就　${inRun.join('、')||'無'}</p><p>已解鎖成就　${earnedBadges.size}／${BADGES.length}</p><p>已收集的結局　${unlocked.map(escapeReportText).join('、')}</p></details>`,'end');
   $('dialog').classList.toggle('death',dead);
-  prepareResultCard(name,profile,S.clock,art).catch(()=>{});
+  attachResultCard(name,profile,S.clock,art);
 }
 function escapeReportText(value){
   return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -4496,12 +4627,24 @@ function ownResultShareData() {
   return {title:'撤離倒數：72 小時',text:'我的結局是「'+S.outcome+'」，行動側寫是「'+profile.type+'」。換你了！',url:url.href};
 }
 
-function resultShareActions() {
+function resultShareActions(shared=false) {
   return `<div class="result-share" data-share-panel>
     <div class="result-share-actions">
-      <button type="button" class="primary" data-share-result>分享給好友</button>
-      <a data-result-card-download hidden download>下載圖卡</a>
+      ${shared?'':'<button type="button" class="primary" data-share-result>分享給好友</button>'}
+      <button type="button" data-card-open aria-controls="resultCardPreview" aria-expanded="false">儲存圖卡</button>
     </div>
+    <section class="card-preview" data-card-preview id="resultCardPreview" aria-labelledby="resultCardHeading" hidden>
+      <h3 id="resultCardHeading" tabindex="-1">圖卡預覽</h3>
+      <p class="card-touch-hint" data-card-hint hidden>手機可長按圖卡儲存圖片。</p>
+      <p data-card-status role="status" aria-live="polite"></p>
+      <div class="card-options">
+        <button type="button" data-card-share-file hidden>分享或儲存圖片</button>
+        <a data-card-file target="_blank" rel="noopener" download hidden>下載 PNG</a>
+        <button type="button" data-card-retry hidden>重新製作</button>
+      </div>
+      <img data-card-image alt="" hidden>
+      <button type="button" data-card-close>收起圖卡</button>
+    </section>
     <div class="result-share-fallback" data-result-fallback hidden>
       <label>本局結果連結<input type="url" readonly aria-label="本局結果連結" data-result-url></label>
       <button type="button" data-result-copy>複製連結</button>
@@ -4555,6 +4698,7 @@ function showSharedResult(result) {
     ${runProfileCard(profile,true)}
     <div class="shared-play"><button type="button" class="primary" data-result-play>換我挑戰</button></div>`,'sharedResult');
   $('dialog').scrollTop = 0;
+  attachResultCard(name,profile,hour,name==='未能抵達明天'?deathArt():eventArt({loc:'relief'},11));
 }
 
 function clearResultFragment() {
