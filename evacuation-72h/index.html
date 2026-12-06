@@ -581,22 +581,62 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 :is(.gym-kit,.run-tips) a[href]:is(:hover,:active,:focus-visible){color:#fff;border-color:currentColor}
 </style>
 <style>
-.fixture-plan,.fixture-lamp{width:min(100%,20rem);box-sizing:border-box;margin:.6rem auto;text-align:center}
+.fixture-plan{width:min(100%,20rem);box-sizing:border-box;margin:.6rem auto;text-align:center}
 .fixture-plan{padding:.55rem;border:3px solid #9a8469;border-radius:.5rem;background:#30403e}
 .fixture-plan canvas{display:block;width:min(100%,29vh,16rem);height:auto;aspect-ratio:1;touch-action:auto;box-shadow:none;margin:auto}
 .fixture-plan figcaption{color:#f5ecd4;font-size:.86rem}.fixture-plan figcaption span{color:#f7b48a}
 .fixture-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}.fixture-controls button,.fixture-foot button{min-height:44px}
-.fixture-lamp{padding:.6rem;display:grid;justify-items:center;gap:.55rem;border:3px solid #657672;border-radius:1rem;background:#30403f}
-.fixture-bulb{position:relative;width:3.3rem;height:2.6rem;box-sizing:border-box;border:.3rem solid #263437;border-radius:.7rem;background:#827e65}
-.fixture-lamp[data-lit] .fixture-bulb{background:#ffe5a4;box-shadow:0 0 1.4rem #efcc8270}
-.fixture-lamp button{position:relative;width:7.7rem;height:7.7rem;min-height:44px;border-radius:50%;border:3px solid #98a59b;background:#263638;touch-action:none;user-select:none;-webkit-user-select:none}
-.fixture-crank-arm{position:absolute;left:calc(50% - .34rem);bottom:50%;width:.68rem;height:35%;border-radius:.4rem;background:#d9c197;transform-origin:50% 100%;transform:rotate(var(--crank-turn,0deg))}
-.fixture-crank-arm:before,.fixture-crank-arm:after{content:"";position:absolute;left:50%;border-radius:50%;transform:translate(-50%,-50%)}
-.fixture-crank-arm:before{top:0;width:1.45rem;height:1.45rem;background:#efc77f;border:.15rem solid #645541}.fixture-crank-arm:after{top:100%;width:.95rem;height:.95rem;background:#bdad8d;border:.15rem solid #796b52}
-.fixture-lamp progress{width:min(100%,10rem);height:12px;accent-color:#f3d189}
+.lamp-shift header small{color:#f5d397;font-weight:700;letter-spacing:.08em}
+.lamp-shift canvas{display:block;width:100%;height:auto;aspect-ratio:208/65;box-sizing:border-box;border:2px solid #758780;border-radius:5px;image-rendering:pixelated;touch-action:auto;box-shadow:none;margin:.5rem 0}
+.lamp-meter{position:relative;margin:.85rem .4rem .5rem;height:1.15rem;border:1px solid #92a49a;background:repeating-linear-gradient(90deg,#172d32 0 calc(10% - 1px),#526362 calc(10% - 1px) 10%);border-radius:3px}
+.lamp-meter span{position:absolute;top:-1px;bottom:-1px;background:repeating-linear-gradient(120deg,#be9b59 0 3px,#dfc284 3px 7px);border:1px solid #f5d793}
+.lamp-meter i{position:absolute;top:-.25rem;bottom:-.25rem;width:4px;transform:translateX(-50%);background:white;border:1px solid #364644;box-shadow:0 0 0 1px white}
+.lamp-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.lamp-buttons button{min-height:44px}.lamp-buttons button[aria-pressed=true]{border-color:#ffdf94;color:#ffe8aa}
+.lamp-shift .lamp-position{text-align:center;font-weight:600}.lamp-shift[data-aligned=yes] .lamp-position{color:#ffe2a5}
+.lamp-shift [hidden]{display:none!important}.lamp-shift .fixture-feedback:empty{min-height:0;margin:0}
 .fixture-feedback{min-height:1.5em;text-align:center}.fixture-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
 .fixture-controls[hidden],.fixture-foot [hidden]{display:none}
 
+</style>
+
+<style>
+#badgeToast .merit-mark{width:42px;height:auto;flex:none}
+#dialog .stamp-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:8px}
+#dialog .stamp{display:block;align-self:start;padding:0;overflow:clip}
+.stamp details{width:100%}
+.stamp summary{display:grid;justify-items:center;gap:4px;list-style:none;cursor:pointer;text-align:center;padding:10px 6px;line-height:1.35}
+.stamp summary::-webkit-details-marker{display:none}
+.stamp summary:focus-visible{outline:2px solid #ffe5af;outline-offset:-3px}
+.stamp summary strong{font-size:.94rem}.stamp summary small{font-size:.75rem}
+#dialog .stamp .merit-mark{display:block;width:56px;height:auto;max-width:100%;image-rendering:pixelated}
+.stamp:not(.earned) .merit-mark{filter:grayscale(1);opacity:.56}
+.stamp.earned{background:#30433c}
+#dialog .stamp p{font-size:.83rem;line-height:1.45;margin:0;padding:8px 10px;border-top:1px solid #61736a}
+.merit-mark,.knowledge-mark{image-rendering:pixelated}
+#dialog .merit-shelf{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.6rem 0}
+#dialog .merit-shelf li{display:grid;justify-items:center;align-content:start;gap:3px;width:7rem;text-align:center;border:1px solid #627469;border-radius:.45rem;padding:7px 3px;font-size:.82rem;line-height:1.35}
+.merit-shelf .merit-mark{width:40px;height:auto}.merit-shelf small{color:#ffe3a3;font-size:.72rem}
+#dialog .tip-heading{display:flex;align-items:center;gap:.5rem}
+.knowledge-mark{display:inline-block;flex:none;width:29px;height:auto;vertical-align:middle}
+#dialog .gym-kit .knowledge-mark{width:32px;height:31px}
+#dialog .field-note{display:flex;align-items:flex-start;gap:.5rem}
+#dialog .field-note .knowledge-mark{margin-top:.15rem}
+@media(max-width:360px){#dialog .stamp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.origin-tag{font-size:.72rem;font-weight:600;color:#f6deb6}
+.resident-origin{margin:1rem 0;border-inline-start:3px solid #cab488;padding:.3rem .8rem;background:#23383a}
+.resident-origin h3{margin:.25rem 0;color:#ffebc9}
+.resident-origin small{color:#d4dccc}
+.resident-origin a:any-link{display:inline-block;box-sizing:border-box;min-height:44px;padding:.6rem 0;color:#fff4d6;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.resident-origin a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style><style>
+.scene-curtain{z-index:8;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1px;letter-spacing:normal;background:#152528ed;overflow:hidden}
+.scene-curtain canvas{display:block;width:min(80%,340px,58vh);height:auto;aspect-ratio:176/58;object-fit:contain;box-shadow:none;image-rendering:pixelated;border:1px solid #758681}
+.scene-curtain small{font-variant-numeric:tabular-nums;color:#c1d1c6;margin-top:5px}
+.scene-curtain strong{margin:0 10px;line-height:1.25}
+@media(prefers-reduced-motion:reduce){.scene-curtain{transition:none}}
 </style>
 </head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div class="toast" id="toast" aria-live="polite"></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">使用方向鍵或點擊地圖移動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">E｜互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section"><h2>生存狀態</h2><div id="stats"></div><p class="small muted" style="margin:8px 0 0">數值僅供遊戲模擬。</p></section><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
@@ -856,8 +896,98 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let anim={x:5,y:4,fromX:5,fromY:4,start:0,end:0}, collectFx=[], recentPickup=null, sceneTimer, lastPhaseMarker='', tutorialRouteKey='',tutorialRoute=[];
 function resetMotion(){anim={x:S.px,y:S.py,fromX:S.px,fromY:S.py,start:0,end:0};resetMapCamera();collectFx=[];recentPickup=null;tutorialRouteKey='';}
 function positionAt(now){let u=anim.end>anim.start?Math.min(1,Math.max(0,(now-anim.start)/(anim.end-anim.start))):1;return {x:anim.fromX+(anim.x-anim.fromX)*u,y:anim.fromY+(anim.y-anim.fromY)*u,moving:u<1};}
-function sceneTransition(title,sub){if(reduced)return;clearTimeout(sceneTimer);const el=$('sceneCurtain');el.innerHTML=`<small>${sub}</small><strong>${title}</strong>`;el.classList.add('on');sceneTimer=setTimeout(()=>el.classList.remove('on'),550);}
-function resetState(){S={phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down'};currentEvent=0;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';clearTimeout(sceneTimer);$('sceneCurtain').classList.remove('on');setMap('home');renderUI();}
+// Pixel vignettes follow the same folded register from the apartment to the courtyard.
+let sceneFrame=0;
+function drawPassageCard(canvas,place,time){
+  const c=canvas.getContext('2d');
+  const ink='#203338',shadow='#354c50',wall='#526768',sage='#8ea69a';
+  const gold='#dbb977',paper='#e5dac0',pencil='#b26e55';
+  const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h);};
+  const shift=Math.round(time*16);
+  function windowPane(x,y,w,h){
+    box(x,y,w,h,ink);box(x+2,y+2,w-4,h-4,'#8daba9');
+    box(x+Math.floor(w/2),y+2,2,h-4,shadow);box(x+2,y+Math.floor(h/2),w-4,2,shadow);
+  }
+  function register(x,y,w,h){
+    box(x-2,y+2,w+4,h+2,'#584e3d');box(x,y,w,h,paper);
+    box(x+w-5,y,5,5,'#a4997e');box(x+w-3,y,3,2,ink);
+    box(x+4,y+3,Math.max(5,w/2-5),2,pencil);
+    for(let row=7;row<h-2;row+=4){box(x+4,y+row,w-9,1,'#9d9b81');box(x+6,y+row-1,2,1,'#677b72');}
+  }
+  function lamp(x,y){
+    box(x+3,y-2,7,2,ink);box(x+2,y,2,4,ink);box(x+9,y,2,4,ink);
+    box(x,y+4,13,3,ink);box(x+2,y+7,9,10,gold);box(x+5,y+7,3,10,'#fce8b4');
+    box(x+1,y+17,11,3,ink);
+  }
+  box(0,0,176,58,ink);
+  if(place==='hall'){
+    box(0,3,176,41,wall);box(0,38,176,6,'#73847b');box(0,44,176,14,shadow);
+    box(21,5,28,39,ink);box(24,8,22,35,'#ecd098');box(24,9,21-shift,34,'#796f57');
+    box(55,16,12,8,sage);box(58,19,6,2,ink);
+    box(82,9,63,29,'#394f50');box(86,12,55,23,'#aa9470');
+    register(94,15,29,15);box(75,41,73,4,gold);box(79,45,5,13,ink);box(139,45,5,13,ink);
+    box(107,37,18,2,pencil);
+  }else if(place==='stairs'){
+    box(0,4,176,43,shadow);box(0,37,176,21,ink);
+    for(let i=0;i<8;i++){box(24+i*16,12+i*5,18,46,'#526461');box(24+i*16,12+i*5,17,2,'#b4ad8d');}
+    for(let i=0;i<5;i++)box(49+i*19,8+i*6,2,14,'#7d8680');
+    for(let i=0;i<98;i++)box(40+i,5+Math.floor(i*.31),1,2,sage);
+    const walker=Math.min(5,Math.floor(time*6)),x=29+walker*16,y=11+walker*5;
+    box(x+1,y-6,4,4,'#d5ad82');box(x,y-2,5,3,pencil);box(x-2,y+1,5,2,ink);
+    lamp(146,14);
+  }else if(place==='basement'){
+    box(0,3,176,34,shadow);
+    for(let x=10;x<176;x+=34)box(x,3,2,34,'#435958');
+    box(0,37,176,21,'#586965');box(12,42,152,5,'#9a8261');box(12,47,152,4,'#635c4c');
+    box(18,51,5,7,ink);box(153,51,5,7,ink);lamp(27,21);
+    register(71,23,42,19);const x=102+Math.round(12*(1-time));
+    box(x,27,22,3,pencil);box(x-3,28,3,2,'#c7ab85');box(x-4,29,2,1,ink);
+  }else if(place==='relief'){
+    box(0,3,176,42,'#637775');windowPane(12,8,32,20);windowPane(132,8,32,20);
+    box(0,36,176,22,'#7d7e68');box(0,41,176,2,'#aea58b');box(0,49,176,9,shadow);
+    const x=52+Math.round(20*time);
+    box(17,33,x-16,7,'#475f68');box(x-1,33,12,6,'#ba967a');
+    box(110,34,12,6,'#c5a486');box(121,34,36,8,'#688976');register(x+6,24,34,17);
+  }else{
+    box(0,2,176,31,'#9bb7ad');box(111,8-shift/3,12,10,'#ecd398');
+    for(let i=0;i<8;i++)box(2+i*24,20-i%3*3,21,17,wall);
+    box(0,34,176,24,'#a39d7c');box(4,52,168,2,'#ccc0a0');
+    box(89,25,49,5,'#816b4d');box(88,33,51,4,'#5d5949');box(94,37,3,10,shadow);box(132,37,3,10,shadow);
+    const x=37+shift;box(x+2,21,7,7,'#b69276');box(x+1,19,8,3,ink);box(x,28,11,11,'#546e6a');
+    box(x+1,39,3,8,shadow);box(x+7,39,3,8,shadow);register(x+8,29,14,10);
+  }
+}
+function dismissPassageCard(){
+  clearTimeout(sceneTimer);cancelAnimationFrame(sceneFrame);
+  $('sceneCurtain').classList.remove('on');
+}
+function sceneTransition(title,sub){
+  dismissPassageCard();
+  const el=$('sceneCurtain'),place=mode;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas=document.createElement('canvas');canvas.width=176;canvas.height=58;
+  canvas.setAttribute('aria-hidden','true');
+  const small=document.createElement('small'),heading=document.createElement('strong');
+  small.textContent=sub;heading.textContent=title;
+  el.replaceChildren(canvas,small,heading);el.classList.add('on');
+  drawPassageCard(canvas,place,still?1:0);
+  if(!still){
+    const start=performance.now();
+    const paint=now=>{
+      if(!el.classList.contains('on')||mode!==place)return;
+      const t=Math.max(0,Math.min(1,(now-start)/1170));
+      drawPassageCard(canvas,place,t);
+      if(t<1)sceneFrame=requestAnimationFrame(paint);
+    };
+    sceneFrame=requestAnimationFrame(paint);
+  }
+  sceneTimer=setTimeout(dismissPassageCard,still?820:1570);
+}
+function skipPassageOnInput(){if($('sceneCurtain').classList.contains('on'))dismissPassageCard();}
+document.addEventListener('pointerdown',skipPassageOnInput,true);
+document.addEventListener('keydown',skipPassageOnInput,true);
+
+function resetState(){S={phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down'};currentEvent=0;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';dismissPassageCard();setMap('home');renderUI();}
 function log(t){S.log.unshift(t);S.log=S.log.slice(0,15);renderUI()}
 function base_setMap(m){mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));if(m==='home'){loadHome();}else if(m==='basement'){furniture=[{x:2,y:2,w:4,h:2,t:'bench',col:'#789384'},{x:20,y:2,w:4,h:2,t:'bench',col:'#789384'},{x:2,y:14,w:4,h:2,t:'bench',col:'#789384'},{x:20,y:14,w:4,h:2,t:'bench',col:'#789384'},{x:11,y:2,w:4,h:2,t:'table',col:'#99836a'},{x:8,y:7,w:1,h:2,t:'pillar',col:'#829086'},{x:17,y:7,w:1,h:2,t:'pillar',col:'#829086'}];objects=[{id:'volunteer',x:12,y:5,n:'民防志工',npc:true,col:'#d3a95b'},{id:'aunt',x:5,y:11,n:'林阿姨',npc:true,col:'#bc8d92'},{id:'notice',x:21,y:8,n:'廣播與公告',npc:true,col:'#87aab4'}];S.px=13;S.py=15;}else{furniture=[{x:2,y:2,w:5,h:2,t:'table',col:'#b29b78'},{x:19,y:2,w:5,h:2,t:'books',col:'#a6a47a'},{x:2,y:8,w:5,h:2,t:'bed',col:'#869d93'},{x:2,y:12,w:5,h:2,t:'bed',col:'#a394ad'},{x:19,y:9,w:5,h:2,t:'table',col:'#9eb7a5'},{x:10,y:2,w:4,h:2,t:'bench',col:'#8ca08a'},{x:10,y:13,w:5,h:2,t:'bench',col:'#8ca08a'}];objects=[{id:'registration',x:5,y:5,n:'登記志工',npc:true,col:'#d7af62'},{id:'supplies',x:21,y:5,n:'補給站',npc:true,col:'#93b598'},{id:'aunt',x:8,y:10,n:'林阿姨',npc:true,col:'#bf8b91'},{id:'medical',x:21,y:12,n:'急救站',npc:true,col:'#d9dace'},{id:'rest',x:5,y:15,n:'休息區',npc:true,col:'#a8a0bc'},{id:'notice',x:13,y:5,n:'公告欄',npc:true,col:'#86aab9'}];S.px=13;S.py=16;}path=[];target=null;resetMotion();bgCache=null;}
 function pass(x,y){return x>=0&&x<W&&y>=0&&y<H&&map[y][x]!=='wall'&&!furniture.some(f=>x>=f.x&&x<f.x+f.w&&y>=f.y&&y<f.y+f.h)}
@@ -1968,9 +2098,9 @@ const QUESTS=[
  ev('manager','hall','manager','五樓的住戶名單','周管理員拿著一串鑰匙，手上夾著住戶名單。樓道裡有人還沒搞清楚狀況。你聽見他問：「有人知道陳伯在哪裡嗎？」',[
  opt('告訴他陳伯住哪一側，請管理員協助','管理員點頭，聯繫了其他住戶。', {trust:5},{rel:{manager:2},flag:'managerHelp'}),opt('先走到樓梯入口，不耽誤避難','他揮手示意你注意腳下。',{}, {rel:{manager:1}})],'警報響起後以立即避難為優先，在安全情況下協助他人。'),
  ev('stairsUncle','stairs','uncle','樓梯上的陳伯','陳伯走得慢，緊張地扶著扶手。他身後的住戶放慢了腳步。',[
- opt('用手電筒照明，請管理員安排協助','陳伯看清台階，記住了你。', {trust:12,energy:-3},{need:['flash'],rel:{uncle:3},flag:'stairsHelp'}),opt('保持安全距離，通知管理員協助','管理員來到樓梯間，陳伯安下心。',{trust:7},{rel:{uncle:2},flag:'stairsHelp'}),opt('專心走樓梯，將通道留給其他人','你跟著居民向下，陳伯也有人照應。',{})],'避免搭電梯；遵循現場指引，不因協助他人而危及自己。'),
+ opt('用手電筒照明，請管理員安排協助','陳伯看清台階，記住了你。', {trust:12,energy:-3},{need:['flash'],rel:{uncle:3},flag:'stairsHelp'}),opt('陪陳伯等管理員，聽他怎麼想','陳伯想坐穩後親口報平安，託你向地下室的許志工借對講機。',{trust:7},{rel:{uncle:2},flag:'stairsHelp',extraFlag:'uncleWantsRadio'}),opt('專心走樓梯，將通道留給其他人','你跟著居民向下，陳伯也有人照應。',{})],'避免搭電梯；遵循現場指引，不因協助他人而危及自己。'),
  ev('blackout','basement','volunteer','黑暗中的腳步聲','許志工把營燈放到通道邊。長椅另一頭還暗著，一位居民伸手摸索座位。',[
- opt('拿出手電筒，協助安全照明','志工騰出了雙手整理通道。陳伯遠遠向你點頭。',{trust:12,energy:-2},{need:['flash'],rel:{volunteer:2,uncle:1},flag:'light'}),opt('把備用電池交給志工','志工的手電筒重新亮了起來。',{trust:10},{need:['battery'],use:['battery'],rel:{volunteer:2},flag:'light'}),opt('留在安全位置，請志工協助','你在原地等。許志工把營燈移近，帶你和那位居民坐下。',{trust:3,energy:-3}),opt('用手機當手電筒，留在原地照亮附近','有了一點光，但電力變得更緊張。',{comm:-14,trust:5},{min:{comm:15},rel:{volunteer:1}})],'停電時使用手電筒等安全照明，無照明時避免冒險移動。',{source:sourceDanas,history:'史實啟發：2025 丹娜絲颱風造成大範圍停電。'}),
+ opt('拿出手電筒，協助安全照明','志工騰出了雙手整理通道。陳伯遠遠向你點頭。',{trust:12,energy:-2},{need:['flash'],rel:{volunteer:2,uncle:1},flag:'light'}),opt('把備用電池交給志工','志工的手電筒重新亮了起來。',{trust:10},{need:['battery'],use:['battery'],rel:{volunteer:2},flag:'light'}),opt('留在安全位置，請志工協助','你在原地等。許志工把營燈移近，帶你和那位居民坐下。',{trust:3,energy:-3}),opt('用手機當手電筒，留在原地照亮附近','有了一點光，但電力變得更緊張。',{comm:-14,trust:5},{min:{comm:15},rel:{volunteer:1}}),opt('請許志工把對講機借給陳伯','陳伯親口報了平安。周管理員在折角那頁寫下回報時間。',{trust:5},{requires:'uncleWantsRadio',rel:{uncle:2,manager:1},flag:'uncleRadioReply'})],'停電時使用手電筒等安全照明，無照明時避免冒險移動。',{source:sourceDanas,history:'史實啟發：2025 丹娜絲颱風造成大範圍停電。'}),
  ev('phone','basement','aunt','最後的 3%','林阿姨的手機沒訊號。你的家人傳來「還好嗎？」她也在等兒子的回覆。兩個人盯著同一格訊號，像在等考試成績。',[
  opt('接上自己的行動電源與線，聯絡家人','你的訊息傳出去了。林阿姨也鬆了一口氣。',{comm:35,trust:3},{need:['power','cable'],once:'charge',flag:'family',rel:{aunt:1}}),opt('簡短傳出平安訊息，關閉非必要功能','訊息有機會送出；你省下剩餘的電。',{comm:-7},{min:{comm:8},flag:'family',rel:{aunt:1}}),opt('一起寫下紙本聯絡資料，請現場人員協助','你們留下可靠聯絡方式，林阿姨記得你的名字。',{trust:8},{need:['contact'],flag:'contactPlan',rel:{aunt:3}}),opt('先等通訊恢復，和林阿姨聊天','她告訴你小晴住在附近，請你有機會關心她。',{energy:-3,trust:4},{rel:{aunt:2},flag:'knowKid'})],'保留通訊設備電力，使用簡短訊息報平安，備妥紙本聯絡資料。',{source:sourceDanas,history:'史實啟發：颱風造成基地臺及通訊服務受損。'}),
  ev('rumor','basement','notice','三十七個未讀訊息','群組瘋傳一張「解除警報」截圖。阿哲說：「這個轉傳次數超多欸。」廣播還沒說可以離開。',[
@@ -2037,9 +2167,9 @@ function sampleIDs(loc,n,always=[]){let ids=QUESTS.filter(e=>e.loc===loc&&e.opti
 const oldSetMap=base_setMap, oldRender=base_renderUI, oldDrawBase=base_drawBase, oldMove=base_move, oldAdvance=base_advance, oldBag=base_showBag;
 let activeQuest=null;
 function initialRunState(){return {phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null}}
-function resetState(){stopBroadcast();resetBadgeToast();S=initialRunState();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';clearTimeout(sceneTimer);$('sceneCurtain').classList.remove('on');setMap('home');renderUI()}
+function resetState(){stopBroadcast();resetBadgeToast();S=initialRunState();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';dismissPassageCard();setMap('home');renderUI()}
 function addNPCs(arr){for(const n of arr)if(!objects.some(o=>o.id===n.id))objects.push(n)}
-function setMap(m){gameAudio.tuneReceiver(null);gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=2;S.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=3;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);mountStation('crankLamp',5,11);}resetMotion();bgCache=null;lightCache=null;return}
+function setMap(m){gameAudio.tuneReceiver(null);gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=2;S.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=3;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);for(const [id,lamp] of Object.entries(gymLanterns))mountStation(id,lamp.x,lamp.y);}resetMotion();bgCache=null;lightCache=null;return}
  mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));furniture=[];objects=[];if(m==='hall'){for(let y=1;y<9;y++){map[y][9]='wall';map[y][17]='wall'}for(let x=1;x<25;x++)if(![5,13,21].includes(x))map[9][x]='wall';furniture=[{x:2,y:1,w:5,h:2,t:'bench',col:'#8a9684'},{x:11,y:2,w:5,h:2,t:'table',col:'#8c8575'},{x:22,y:1,w:2,h:2,t:'cabinet',col:'#899b97'},{x:2,y:13,w:4,h:2,t:'bench',col:'#9e947f'},{x:20,y:13,w:4,h:2,t:'bench',col:'#9e947f'}];objects=[person('manager',13,6),portal('elevator',5,7,'電梯','lift'),portal('stairsDoor',21,7,'樓梯入口','stairs')];S.px=13;S.py=16;for(let y=4;y<=6;y++){for(const x of [4,5,20,21])map[y][x]='wall'}mountStation('hallPlan',16,12);}
  else if(m==='stairs'){
   // Two real flights joined by an upper landing, central stairwell is impassable.
@@ -2164,17 +2294,17 @@ function openPortal(o){
  if(o.kind==='lift'){if(!S.flags.liftTried){S.flags.liftTried=true;changeStats({energy:-4});}openDialog(`<div class="eyebrow">五樓 · 電梯</div><h2 id="dialogTitle">電梯已停用</h2><p>按鍵沒有回應。管理處貼了張紙：「警報期間暫停使用，請走樓梯。」樓梯入口的綠燈亮著。</p><div class="foot"><button class="primary" data-action="close">轉身前往樓梯</button></div>`,'npc');renderUI();return}
  if(o.kind==='stairs'){S.flags.stairs=true;moveScene('stairs',1);return}
  if(o.kind==='down'){
-  if(!S.flags.stairCrossed){playStairBlackout();let load=capacity(),risk=load>=10&&!has('shoes');openDialog(`<div class="eyebrow">B1 · 樓梯最後一段</div><h2 id="dialogTitle">綠燈下的最後幾階</h2><p>對講機傳來回報：「B1 公共照明迴路跳了，這段樓梯和等候區的頂燈都熄了。」五樓住家用的是另一條迴路。出口燈靠自己的電池亮著，你看得清箭頭，卻看不清腳下的台階。${risk?'你的背包沉得讓肩膀發麻，腳上的鞋也不太穩。':''}底下有人提著營燈過來。</p><div class="choices">${has('flash')?'<button class="choice" data-cross="flash"><strong>使用手電筒，確認台階後慢慢下樓</strong></button>':''}<button class="choice" data-cross="wait"><strong>握住扶手，等待工作人員協助通行</strong><span>耗時、消耗體力，但能安全通行</span></button><button class="choice danger-choice" data-cross="rush"><strong>不想等了，直接摸黑往下衝</strong><span>高風險 · 負重及鞋具會影響後果</span></button></div><div class="foot"><button data-action="close">再等等</button></div>`,'npc');return}
+  if(!S.flags.stairCrossed){playStairBlackout();let load=capacity(),risk=load>=10&&!has('shoes');openDialog(`<div class="eyebrow">B1 · 樓梯最後一段</div><h2 id="dialogTitle">綠燈下的最後幾階</h2><p>對講機傳來老周的聲音：「五樓住家走另一條迴路，有電。B1 公共照明跳掉了。」下段階梯的頂燈熄了，靠電池亮著的出口箭頭照不到腳下。${S.flags.uncleWantsRadio?'陳伯握著扶手，耐心聽著那頭的聲音。':''}${risk?'你的背包沉得讓肩膀發麻，腳上的鞋也不太穩。':''}底下有人提著營燈過來。</p><div class="choices">${has('flash')?'<button class="choice" data-cross="flash"><strong>使用手電筒，確認台階後慢慢下樓</strong></button>':''}<button class="choice" data-cross="wait"><strong>握住扶手，等待工作人員協助通行</strong><span>耗時、消耗體力，但能安全通行</span></button><button class="choice danger-choice" data-cross="rush"><strong>不想等了，直接摸黑往下衝</strong><span>高風險 · 負重及鞋具會影響後果</span></button></div><div class="foot"><button data-action="close">再等等</button></div>`,'npc');return}
   moveScene('basement',2);return
  }
  if(o.kind==='transfer'&&mode==='basement'){
   if(S.clock<10){openDialog(`<div class="eyebrow">仍在防空避難</div><h2 id="dialogTitle">等候正式通知</h2><p>出口尚未開放。你可以與居民交談，也可以直接休息至收到通知。不需要完成任何人物任務。</p><div class="foot"><button data-action="close">留在場景</button><button class="primary" data-action="waitBasement">在安全處等候</button></div>`,'npc');return}
-  openDialog(`<div class="eyebrow">官方模擬通知 · 解除警報</div><h2 id="dialogTitle">下一站，國小體育館</h2><p>廣播宣布解除警報。B1 的頂燈仍暗著，工作人員提著營燈在集合點點名。你的住宅待檢，先跟隊伍到國小體育館安置。</p><div class="foot"><button data-action="close">再待一下</button><button class="primary" data-action="relief">前往救濟站</button></div>`,'npc');return
+  openDialog(`<div class="eyebrow">官方模擬通知 · 解除警報</div><h2 id="dialogTitle">下一站，國小體育館</h2><p>廣播宣布解除警報。住宅還在等檢查，下一站是國小體育館。${S.flags.uncleRadioReply?'許志工收好對講機，跟陳伯說：「剛才那聲『坐穩啦』，樓上的人等好久了。」':S.flags.uncleWantsRadio?'陳伯向許志工指了指對講機，兩人約好集合後再聯絡。':'許志工提燈照著折角的名冊，一戶一戶等到有人應聲才翻頁。'}</p><div class="foot"><button data-action="close">再待一下</button><button class="primary" data-action="relief">前往救濟站</button></div>`,'npc');return
  }
  if(o.kind==='transfer'&&mode==='relief'){
   if(S.clock>=70 && noticeGymEvent(performance.now(),true))return;
   if(S.clock<70){openDialog(`<div class="eyebrow">臨時安置中</div><h2 id="dialogTitle">安置通知尚未公布</h2><p>你可以找居民聊聊，或到休息區等候。</p><div class="foot"><button data-action="close">繼續探索</button><button class="primary" data-action="waitRelief">休息至下一階段</button></div>`,'npc');return}
-  openDialog(`<div class="eyebrow">下一階段安置通知</div><h2 id="dialogTitle">中庭開放集合</h2><p>工作人員開始在中庭點名。你也可以先向身邊的人道別。</p><div class="foot"><button data-action="close">繼續探索</button><button class="primary" data-action="final">前往中庭</button></div>`,'npc');return
+  openDialog(`<div class="eyebrow">下一階段安置通知</div><h2 id="dialogTitle">中庭開放集合</h2><p>中庭開始點名。${S.flags.managerHandoff?'這次念名的是接班的人。老周坐在人群裡，聽到自己的名字，也跟著答了一聲。':'老周把簿子翻到新的一頁。前面幾戶還在等回音，接班的人替他們記下要再聯絡的時間。'}你可以先向身邊的人道別。</p><div class="foot"><button data-action="close">繼續探索</button><button class="primary" data-action="final">前往中庭</button></div>`,'npc');return
  }
  if(o.kind==='ending'){end(false);return}
 }
@@ -2188,7 +2318,7 @@ function waitGoal(){return mode==='basement'?10:S.clock<36?36:70}
 function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=waitGear();let situation=isBas?'許志工把營燈放在長椅旁。地下室有些悶，大家坐著等廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'工作人員正在測試備用照明，安排大家輪流休息。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室等候區':'體育館休息區'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p><div class="story-note">可以選擇休息，也可以繼續探索。</div><div class="choices">${w||f?`<button class="choice" data-wait="self"><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')}</span></button>`:''}<button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>等候配發會消耗體力</span></button>${gear&&!S.flags.stairInjury?`<button class="choice" data-wait="gear"><strong>使用${ITEMS[gear].n}休息</strong><span>保留飲食，消耗少量體力</span></button>`:''}<button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
 function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=waitGear();if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){recordItem('water','長時間等候',true);items.push('water')}if(f){recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='你在現場安排下休息，有需要時得到安全飲水與照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}S.clock=goal;S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
 
-function interactObject(o){if(!o)return;if(o.kind==='communitySupply'){collectCommunitySupply(o);return}if(S.phase==='story'&&near(o)&&Object.hasOwn(CHARACTERS,o.id))recordResidentMeeting(o.id);if(o.kind==='station'){if(!near(o))return;if(o.id==='hallPlan')openHallPlan();else if(o.id==='crankLamp')openCrankLamp();else openFieldGame(o.id);return}if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}if(RESIDENT_VISITS[mode]?.id===o.id){
+function interactObject(o){if(!o)return;if(o.kind==='communitySupply'){collectCommunitySupply(o);return}if(S.phase==='story'&&near(o)&&Object.hasOwn(CHARACTERS,o.id))recordResidentMeeting(o.id);if(o.kind==='station'){if(!near(o))return;if(o.id==='hallPlan')openHallPlan();else if(Object.hasOwn(gymLanterns,o.id))openGymLantern(o.id);else openFieldGame(o.id);return}if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}if(RESIDENT_VISITS[mode]?.id===o.id){
       if(S.world?.visit?.offered){acceptResidentVisit();return}
       if(S.world?.visit)finishResidentVisit('met',performance.now());
       if(!S.invitations)S.invitations={};
@@ -2201,10 +2331,10 @@ function goObject(o){if(!o||!incidentVisible(o))return;if(o.kind==='door'){if(at
 // specify another resident who is present and answers the player's line.
 const QUEST_DIALOGUE = {
   manager: {
-    opening: '我把五樓的住戶簿翻了兩遍，還是沒看見陳伯。你最後在哪邊看到他？',
+    opening: '又見面啦。四號這格我先空著。我知道陳伯住哪，卻不知道他下樓了沒有。你見過他嗎？',
     turns: [
-      ['我記得陳伯住哪一側。我指給你，你幫忙聯絡好嗎？', '對，四號！我用對講機請同事確認。你先下樓。'],
-      ['我得先去樓梯口了。周伯伯，你也小心。', '去吧，入口在這一側。這串鑰匙我收好就跟上。']
+      ['我只知道他住哪一側。要不要請同事確認？', '好，我來問。以前送掛號，非得親耳聽見人應門，我才肯動筆。'],
+      ['我現在就下樓。周伯伯，你也小心。', '去吧，入口在這一側。這一格先空著沒關係。']
     ]
   },
   stairsUncle: {
@@ -2216,17 +2346,18 @@ const QUEST_DIALOGUE = {
     },
     turns: [
       ['我有手電筒。我照你的腳邊，也請管理員過來。', '這樣踩得到階緣了，謝謝。老周來了，我跟著他。'],
-      ['我站這邊陪你，請管理員來接，好嗎？', '好，我扶著等。聽到老周那串鑰匙，我就知道他到了。'],
+      ['我陪你等管理員。到了下面，要幫你報平安嗎？', '欸，這句留給我說吧。等我坐穩，請許志工把對講機借我一下，好嗎？'],
       ['我先往下走，把這裡留給接應你的人。', '好，你慢走。我看見後面來幫忙的人了。']
     ]
   },
   blackout: {
-    opening: '地下室頂燈還沒修好。這盞營燈照得到走道，可是陳伯看不清椅腳，你能幫我照一下嗎？',
+    opening: () => S.flags.uncleWantsRadio ? '陳伯，手邊就是椅背，慢慢坐。這台對講機一直在叫五樓四號，是在找你嗎？' : '地下室頂燈還沒修好。我把營燈留給走道了，可陳伯看不清椅腳。你有光嗎？',
     turns: [
       ['我有手電筒。我站在這裡照椅腳，你帶他過來。', '有了，椅腳在這。陳伯慢慢坐，我現在有手可以扶穩椅子了。'],
       ['我帶了備用電池。你看看手電筒合不合用？', '剛好合用！手電筒亮了，營燈可以留在走道。'],
       ['我這裡看不清楚。我先站好，麻煩你來帶我。', '好，你留在原地。我把營燈移近一點，等一下也帶你去座位。'],
-      ['我用手機照這一小塊，站在原地等你帶他過來。', '看到了，陳伯已經坐好。你可以關燈，把手機的電留著。']
+      ['我用手機照這一小塊，站在原地等你帶他過來。', '看到了，陳伯已經坐好。你可以關燈，把手機的電留著。'],
+      ['陳伯在樓梯上說，他想親口回答。這台能借他嗎？', '老周，我是四號。坐穩啦。……聽見了？好，這回可以打勾了。','uncle']
     ]
   },
   phone: {
@@ -2308,7 +2439,7 @@ const QUEST_DIALOGUE = {
     ]
   },
   medical: {
-    opening: '先坐，我是值班的小周。剛剛撤離時有跌倒，或是哪裡不舒服嗎？',
+    opening: '這張折桌是隔壁班借我們的。有人一路扶牆進來，從門口看見這張桌子，就知道能在這裡求助。你也坐。剛才哪裡不舒服嗎？',
     turns: [
       ['我有急救包，交給你判斷哪些用得上。', '收到，我來確認用品。現在換你，跟我說說自己有沒有不舒服。'],
       ['我有些不舒服。我把剛才的狀況說給你聽。', '謝謝你告訴我。我會先評估，再安排你休息或接受進一步照護。'],
@@ -2454,12 +2585,12 @@ const QUEST_DIALOGUE = {
     ]
   },
   managerHandoff: {
-    opening: () => S.flags.managerCard
+    opening: () => S.flags.uncleRadioReply ? '你聽見了嗎？那句「坐穩啦」是老陳自己說的。我要是急著替他答，整張簿子都記不下這一句。可以陪我把班交出去嗎？' : S.flags.managerCard
       ? '咦，我給你的聯絡卡你真的帶來了。我明明把資料都交了，手還一直摸鑰匙。'
       : '我終於坐下了，鑰匙還捏在手裡。女兒看到，大概要問退休郵差怎麼又加班。',
     turns: [
       ['你看，聯絡卡還在。我陪你坐到同事來接班。', '這封信總算送到了。來，鑰匙交出去，我就乖乖坐著。'],
-      ['我看到工作人員在照應住戶。值班簿也可以交給他們了。', '嗯，下一班看這裡就懂了。我先把簿子給他。'],
+      ['我陪你交班。還在等回覆的，指給下一班看就好。', '折角這一頁，這兩戶還在等。……聽清楚了？那簿子給你。這枝短鉛筆也給你。'],
       ['我讓你把交接做完，晚點再來跟你打招呼。', '好，我把下一班的號碼補上。今天有人來接，我記得。']
     ]
   },
@@ -2683,6 +2814,7 @@ function finishQuestTalk(e,exchange,chips,hours){
   talk.stage='answered';
   const record=S.decisions[S.decisions.length-1];
   const changes='<details class="talk-detail"><summary>這個選擇的影響</summary><p>'+escapeReportText(record.result)+'</p><div class="effect">'+chips+'</div>'+
+    (record.fact?'<p class="field-note">'+knowledgeMark(recordedTopic(record))+'<span>'+escapeReportText(record.fact)+'</span></p>':'')+
     (hours?'<small>經過 '+hours+' 小時</small>':'')+'</details>';
   const canChat=S.stats.health>0 && !S.flags.medicalTransfer && !S.flags.deathCause && questsFor(e.npc).length>0;
   const foot=(canChat?'<button type="button" class="talk-leave" data-talk-more>再聊聊</button>':'')+
@@ -2725,7 +2857,12 @@ const shortTalks={
   manager:['你還在數人頭嗎？','這個習慣改不了。聽到你應一聲，我就安心一點。','路上小心。有消息，照公告走。'],
   uncle:['陳伯，要坐一會兒嗎？','好啊。等我把相片收進口袋，你幫我看一下位子。','慢慢走喔，我以前載客也都這樣說。'],
   aunt:['阿姨，你有吃東西嗎？','換你來問我啦？我平常問我兒子，他也是笑著看我。','你也保重。忙完了要記得吃飯。'],
-  kid:['可以看看你畫了什麼嗎？','這顆星星是集合的地方。畫大一點，媽媽一眼就找得到。','再見！我把你的位子也畫上去了。'],
+  get kid(){
+    const goodbye=S.flags.paperPairsWin
+      ? (lanternLit('crankLamp')?'你記得那盞燈嗎？後來有個小朋友坐過來，換我教他翻第一張牌了。':'你走了以後，我也教會一個小朋友。這回是他叫我不要偷看。')
+      : '再見！我把你的位子也畫上去了。';
+    return ['可以看看你畫了什麼嗎？','這顆星星是集合的地方。畫大一點，媽媽一眼就找得到。',goodbye];
+  },
   gamer:['這次有幫隊伍取名字嗎？','我還在想。名字可以晚點決定，人先到齊比較重要。','下次見。到時候換我當輔助。'],
   volunteer:['要不要坐一下？','讓我把這一行記完。好，你也找張椅子，我們坐一下。','好，集合點見。謝謝你過來。'],
   nurse:['你今天有休息到嗎？','有同事跟我輪班。有你問這一句，也挺好的。','路上保重。身體不舒服，記得跟現場的人說。'],
@@ -2843,7 +2980,7 @@ function openPaperTable(){
   const host=route?'gamer':'kid';
   const {level}=paperGame.round;
   const challenge=paperChallenges[level];
-  const intro=route?'我在紙上畫了條路。先接到「伴」，再一起走到星星！':(level==='expert'?'我又畫了兩對，湊成四排了！':'我畫了六對道具卡，這次混得更開了！')+
+  const intro=route?'我在紙上畫了條路。先接到「伴」，再一起走到星星！':(level==='expert'?'我又畫了兩對，湊成四排了！':(lanternLit('crankLamp')?'這盞燈下看得清楚了。我想教剛來的小朋友玩，你先跟我試一下？':'等消息的時候最怕一直看門口。我畫了六對卡，把椅子拉過來一起玩？'))+
     (!S.paperPrizes?.[level]?' 這關第一次贏，可以拿到'+ITEMS[challenge.prize].n+'。':'');
   const hint=route?'點相鄰格子或按方向鍵移動。斜紋不能走，每走一格用一筆。':'每回合翻兩張，相同就留在桌面。可點牌，或用 Tab 和 Enter 翻牌。';
   openDialog('<article class="paper-table"><header class="paper-head"><img src="'+galleryPortrait(host,false)+'" alt=""><div><small>'+talkName(host)+'的紙上遊戲</small><h2 id="dialogTitle">'+(route?'紙上集合點':'小晴的配對卡')+'</h2></div></header>'+
@@ -3012,7 +3149,7 @@ window.addEventListener('keydown',event=>{
   }
 },true);
 
-const stationNames={tuningBench:'收音機調頻台',packingBench:'物資裝箱桌',hallPlan:'樓層導覽板',crankLamp:'手搖營燈'};
+const stationNames={tuningBench:'收音機調頻台',packingBench:'物資裝箱桌',hallPlan:'樓層導覽板',crankLamp:'休息區提燈',rosterLamp:'登記桌提燈',corridorLamp:'連廊提燈'};
 const boxPieces=[
   {id:'water',name:'飲水箱',icon:'water',w:2,h:2,shade:'#a9cdd1'},
   {id:'mat',name:'睡墊卷',icon:'blanket',w:3,h:1,shade:'#d5c49d'},
@@ -3032,12 +3169,12 @@ function paintSceneFixture(o){
     r(x+2,y+3,28,18,'#705b48');r(x+4,y+5,24,14,'#e7ddbd');
     r(x+7,y+8,17,2,'#76918a');r(x+10,y+8,2,7,'#76918a');r(x+17,y+10,6,4,'#658978');r(x+12,y+14,3,3,'#ac6851');
   }else{
-    if(S.flags.gymLampLit){
+    if(lanternLit(o.id)){
       const glow=ctx.createRadialGradient(x+16,y+16,3,x+16,y+16,36);
       glow.addColorStop(0,'#ffda8580');glow.addColorStop(1,'#ffda8500');r(x-20,y-20,72,72,glow);
     }
     r(x+12,y+3,9,2,'#a5aba0');r(x+11,y+5,2,4,'#a5aba0');r(x+20,y+5,2,4,'#a5aba0');
-    r(x+9,y+8,15,17,'#334642');r(x+11,y+11,11,9,S.flags.gymLampLit?'#ffe6a9':'#8c998f');
+    r(x+9,y+8,15,17,'#334642');r(x+11,y+11,11,9,lanternLit(o.id)?'#ffe6a9':'#8c998f');
     r(x+13,y+10,1,11,'#65756c');r(x+19,y+10,1,11,'#65756c');r(x+8,y+23,17,3,'#4c5e53');
   }
 }
@@ -3086,59 +3223,133 @@ function openHallPlan(){
   panel.querySelector('[data-fixture-leave]').onclick=closeSceneFixture;
   redraw();
 }
-function openCrankLamp(){
-  openDialog('<article class="field-game"><h2 id="dialogTitle">手搖營燈</h2><p>順時針拖曳搖柄一圈，或點四下。</p>'+
-    '<div class="fixture-lamp"><div class="fixture-bulb" aria-hidden="true"></div><button type="button" data-lamp-crank aria-label="搖柄，點一下轉四分之一圈"><span class="fixture-crank-arm" aria-hidden="true"></span></button>'+
-    '<progress max="360" value="0" aria-label="營燈電量"></progress></div><p class="fixture-feedback" role="status"></p>'+
-    '<div class="fixture-foot"><button type="button" data-fixture-leave>回到體育館</button></div></article>','sceneFixture');
-  const panel=$('dialog'),lamp=panel.querySelector('.fixture-lamp'),crank=panel.querySelector('[data-lamp-crank]'),leave=panel.querySelector('[data-fixture-leave]');
-  const progress=lamp.querySelector('progress'),feedback=panel.querySelector('.fixture-feedback');
-  let angle=S.flags.gymLampLit?360:S.lampTurn||0,drag=null,dragged=false;
-  function charge(value){
-    const prev=Math.floor(angle/90);
-    angle=S.flags.gymLampLit||value>=359.5?360:Math.max(0,value);S.lampTurn=angle;
-    crank.style.setProperty('--crank-turn',angle+'deg');progress.value=angle;
-    const step=Math.floor(angle/90);
-    if(step>prev&&step<4)playCue('step');
-    const msg=angle===360?'燈亮了，休息區多了一盞燈。':['燈還暗著。','已轉四分之一圈。','已轉半圈。','已轉四分之三圈。'][step];
-    if(feedback.textContent!==msg)feedback.textContent=msg;
-    if(angle<360)return;
-    lamp.setAttribute('data-lit','');crank.disabled=true;
-    if(!S.flags.gymLampLit){
-      S.flags.gymLampLit=true;log('體育館｜你為休息區的營燈蓄了電。');playCue('pickup');leave.focus({preventScroll:true});
-    }
+const gymLanterns={
+  crankLamp:{label:'休息區',x:5,y:11,hook:36,width:38,period:6200,
+    before:'伯伯把拖鞋排到床腳。只靠走廊那點光，他半夜起來還是摸不到。',after:'伯伯把水杯放回床腳。這次，伸手就找得到。'},
+  rosterLamp:{label:'登記桌',x:7,y:5,hook:58,width:34,period:5800,
+    before:'桌上登記簿翻到第二頁。志工把本子斜著拿，才看得清鉛筆寫的小字。',after:'鉛筆字清楚了。志工把折角的那一頁攤平，接著核對名字。'},
+  corridorLamp:{label:'東側連廊',x:21,y:7,hook:72,width:31,period:5400,
+    before:'連廊正對穿堂風。從門口看進來，地上的方向箭頭沉在暗處。',after:'地上的箭頭亮起來。晚到的居民沿著箭頭找到登記桌。'}
+};
+
+function lanternLit(id){
+  return Boolean(S.gymLights?.[id] || (id==='crankLamp' && S.flags.gymLampLit));
+}
+function lanternCount(){
+  return Object.keys(gymLanterns).filter(lanternLit).length;
+}
+function paintHangingLamp(canvas,location,position,lit){
+  const g=canvas.getContext('2d'),hue='#aaad96',post='#617573',ink='#26383b';
+  const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+  rect(0,0,208,65,'#2d4247');
+  rect(0,17,208,2,'#455c5e');rect(0,49,208,1,'#60706a');rect(0,50,208,15,'#384c4b');
+  for(const x of [8,98,185]){rect(x,0,3,49,'#3b5153');}
+  if(location===gymLanterns.rosterLamp){
+    rect(13,39,53,5,'#a58a6a');rect(17,44,4,13,ink);rect(58,44,4,13,ink);
+    rect(22,35,24,4,'#d0c9ae');rect(33,35,1,3,'#968e79');rect(47,37,9,1,'#515454');
+  }else if(location===gymLanterns.corridorLamp){
+    rect(155,15,26,35,ink);rect(158,18,20,31,'#687e79');rect(168,18,1,31,'#435556');
+    rect(22,36,19,3,hue);rect(36,32,3,10,hue);rect(39,34,3,6,hue);
+  }else{
+    for(const x of [9,162]){rect(x,42,35,5,'#afb8a4');rect(x,45,36,4,'#879c94');rect(x+2,49,3,8,ink);rect(x+31,49,3,8,ink);rect(x+2,39,10,3,'#c5c3ac');}
   }
-  function pointerAngle(e){
-    const rect=crank.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
-    return Math.hypot(x,y)<12?null:Math.atan2(y,x)*180/Math.PI;
+  const toX=v=>Math.round(19+1.7*v),hook=toX(location.hook),lamp=lit?hook:toX(position);
+  rect(hook-17,3,27,4,post);rect(hook+7,6,3,8,post);rect(hook,13,10,3,'#e0bd77');rect(hook,11,3,4,'#e0bd77');
+  const top=lit?16:22,bottom=top+22;
+  if(lit){
+    const light=g.createRadialGradient(lamp,top+18,3,lamp,top+18,39);
+    light.addColorStop(0,'#ffe1a197');light.addColorStop(1,'#ffe1a100');rect(lamp-39,top-21,78,78,light);
   }
-  crank.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    dragged=false;drag={id:e.pointerId,last:pointerAngle(e),start:angle,delta:0};
-    crank.setPointerCapture(e.pointerId);
+  rect(lamp-3,top,7,2,'#d4d3b8');rect(lamp-5,top+2,2,7,hue);rect(lamp+4,top+2,2,7,hue);
+  rect(lamp-8,top+8,17,3,ink);rect(lamp-7,top+11,15,13,'#8c9d91');
+  rect(lamp-5,top+12,11,9,lit?'#ffe5a5':'#86918b');rect(lamp-2,top+12,1,10,post);
+  rect(lamp-8,bottom+1,17,4,ink);
+}
+function openGymLantern(id){
+  const spec=gymLanterns[id],liveLabel=()=>'電池提燈 · '+lanternCount()+'／3 盞已亮';
+  openDialog('<article class="field-game lamp-shift"><header><small data-lamp-count></small><h2 id="dialogTitle">'+spec.label+'的提燈</h2></header>'+
+    '<p data-lamp-story></p><canvas width="208" height="65" aria-hidden="true"></canvas>'+
+    '<div data-lamp-work><p class="lamp-help"></p>'+
+    '<div class="lamp-meter" aria-hidden="true"><span data-lamp-target></span><i data-lamp-marker></i></div>'+
+    '<p class="lamp-position" data-lamp-position></p>'+
+    '<div class="lamp-buttons"><button type="button" class="primary" data-lamp-tap>掛好點亮</button><button type="button" data-lamp-step hidden>前進一格</button>'+
+    '<button type="button" data-lamp-mode aria-pressed="false">逐格對位</button></div></div>'+
+    '<p class="fixture-feedback" role="status" data-lamp-status></p><div class="fixture-foot"><button type="button" data-fixture-leave>回到體育館</button></div></article>','sceneFixture');
+  const panel=$('dialog').querySelector('.lamp-shift');
+  const el=s=>panel.querySelector(s),canvas=el('canvas'),marker=el('[data-lamp-marker]'),zone=el('[data-lamp-target]');
+  const feedback=el('[data-lamp-status]'),align=el('[data-lamp-tap]'),manualButton=el('[data-lamp-mode]'),step=el('[data-lamp-step]');
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let manual=motion.matches,frameId=0,phase=0,started=performance.now(),position=0;
+  const within=p=>Math.abs(p-spec.hook)<=spec.width/2;
+  zone.style.left=(spec.hook-spec.width/2)+'%';zone.style.width=spec.width+'%';
+  function renderAt(p){
+    position=p;marker.style.left=p+'%';
+    const ready=within(p);
+    panel.dataset.aligned=ready?'yes':'no';
+    const words=ready?'燈耳已對準掛鉤。':p<spec.hook?'燈耳在掛鉤左側。':'燈耳在掛鉤右側。';
+    const hint=el('[data-lamp-position]');if(hint.textContent!==words)hint.textContent=words;
+    paintHangingLamp(canvas,spec,p,false);
+  }
+  function updateSwing(now){
+    const t=manual?phase:((now-started)/spec.period)%1;
+    renderAt(100*(1-Math.cos(2*Math.PI*t))/2);
+  }
+  function tick(now){
+    if(manual||lanternLit(id)||!panel.isConnected)return;
+    updateSwing(now);frameId=requestAnimationFrame(tick);
+  }
+  function changeMode(){
+    cancelAnimationFrame(frameId);step.hidden=!manual;
+    el('.lamp-help').textContent=manual?'用「前進一格」移動白線。進入金色掛鉤區時，按「掛好點亮」。':'風會吹動提燈。等白線進入金色掛鉤區，按下「掛好點亮」。';
+    manualButton.setAttribute('aria-pressed',String(manual));
+    started=performance.now();phase=0;
+    updateSwing(started);
+    if(!manual)frameId=requestAnimationFrame(tick);
+  }
+  function litView(){
+    cancelAnimationFrame(frameId);el('[data-lamp-work]').hidden=true;
+    el('[data-lamp-story]').textContent=spec.after;
+    el('[data-lamp-count]').textContent=liveLabel();panel.dataset.lampComplete='';
+    feedback.textContent=lanternCount()===3?'三盞燈都亮了。入口到登記桌，一路都看得見。':'';
+    paintHangingLamp(canvas,spec,spec.hook,true);
+  }
+  function hang(aligned){
+    if(lanternLit(id)||!panel.isConnected)return;
+    if(!aligned){feedback.textContent='燈耳錯開了。等它再擺回來。';return;}
+    (S.gymLights??={})[id]=true;
+    if(id==='crankLamp')S.flags.gymLampLit=true;
+    log('安置站照明｜'+spec.label+'的提燈亮了。');
+    if(lanternCount()===3){S.flags.lightKeeper=true;checkMilestones();}
+    playCue('pickup');litView();el('[data-fixture-leave]').focus({preventScroll:true});
+  }
+  el('[data-lamp-count]').textContent=liveLabel();el('[data-lamp-story]').textContent=spec.before;
+  manualButton.onclick=()=>{manual=!manual;changeMode();feedback.textContent='';};
+  step.onclick=()=>{if(manual){phase=(phase+1/16)%1;updateSwing(performance.now());feedback.textContent=el('[data-lamp-position]').textContent;}};
+  // A tap is aimed on contact. Commit only after an uncancelled click.
+  let press=null;
+  align.onpointerdown=e=>{
+    if(e.isPrimary&&e.button===0)press={id:e.pointerId,aligned:within(position)};
   };
-  function track(e){
-    if(!drag||drag.id!==e.pointerId)return;
-    const a=pointerAngle(e);
-    if(a!==null&&drag.last!==null){
-      drag.delta+=((a-drag.last+540)%360)-180;
-      if(Math.abs(drag.delta)>8)dragged=true;
-      if(dragged)charge(Math.max(drag.start,drag.start+drag.delta));
-    }
-    drag.last=a;
-  }
-  crank.onpointermove=track;
-  crank.onpointerup=e=>{track(e);drag=null;};
-  crank.onpointercancel=crank.onlostpointercapture=()=>{drag=null;};
-  crank.onclick=e=>{if(e.detail===0||!dragged)charge(angle+90);dragged=false;};
-  leave.onclick=closeSceneFixture;charge(angle);
+  align.onpointercancel=e=>{if(press?.id===e.pointerId)press=null;};
+  align.onpointerup=e=>{
+    if(press?.id!==e.pointerId)return;
+    const r=align.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)press=null;
+  };
+  align.onclick=e=>{
+    const sample=press;press=null;
+    if(e.detail===0)hang(within(position)); // Keyboard and assistive activation.
+    else if(sample)hang(sample.aligned);
+  };
+  el('[data-fixture-leave]').onclick=closeSceneFixture;
+  if(lanternLit(id))litView();else changeMode();
 }
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&modalType==='sceneFixture'){e.preventDefault();closeSceneFixture();}
 });
 
 function paintStation(o){
-  if(o.id==='hallPlan'||o.id==='crankLamp'){paintSceneFixture(o);return}
+  if(o.id==='hallPlan'||Object.hasOwn(gymLanterns,o.id)){paintSceneFixture(o);return}
   const x=o.x*T,y=o.y*T;
   if(o.id==='tuningBench'){
     r(x+17,y+3,2,10,'#d4dec8');r(x+19,y+2,5,2,'#d4dec8');
@@ -3284,7 +3495,39 @@ window.addEventListener('keydown',event=>{
   if(modalType==='fieldGame'&&event.key==='Escape'){event.preventDefault();leaveFieldGame()}
 });
 
+const meritArt={"stationTune": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB2UlEQVR42mNgGOmAkZACFQPj/+QYfOfCWUaKHACzOG32JLJ8Nis1jyiHMOKyHNniUjVOOFsnpo+g5fF1mUQ7hBGf5TCLdWL6GATkpYj2/YeHz7A6BJsjGPH5fGHTdJIsxuYQQo5gwqWZUssZGBgYriwpYljYNB1vombC5ntqWH6kNYLBpnoFg4C8FNwR2BI0Ey0thwF0RyCHAhO1gx0XQHYEclSw4NP08shesixTtUfoE7dxxquWhZBhtw/OJsLCVKxqYeIUOQBeGC3ZjlW8O8aToqgh2gGUWkS2A/a1Ea4LZrrrEq2W7BBI33mZoANM3TjgYqd3/aCuA8qmFWAV78qaQJ80QKlFFDuAGEBssON0QHxdJs7SEBbP1KoZMapjbPUBuSUhMhC3cUaxHNZAgTVScLYHqFUv4LMcb3sgvi4T3rKhdrAjN0qY0CWQXQlzBLpD/OP98bJherC1DYlulKI3INBbNsQ2SnEFPdHNcmo0zfH1FfA6gF1Wk+Hn4+sUJ0R8fQMmQprTZk9iYJfVJMtiYvQRLAkXNk1n+Pn4OophPx9fR/EVLLRgcqQ4mGAIwKKAmKggRS1RDoD5FOZbfAaTopboKEAOZhhbhYHhP6VqKQakdNkJqQUA6mUSJT9c+VcAAAAASUVORK5CYII=", "stationPack": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACdElEQVR42s1Yv2vbQBT+ZGkxeOumwUNpBw/GxSWtJzXgwX9C6VqoDQUPxTWlm6ZmcEOhgVLLtGta+hdkSLA8pTEJMRlMUciQwVu30EwmXfou0vnudPrRpgeG0/H0fd979+7dk4EbHkaeYHfu3b+i+enxoRa2FQekA0j2M6/J1mptXOm8b4jAwkDXgLtSL2ZeE113zJ633HXp+7wQQ0VOoJ+2P7K1Xz++RIDJplIusrX5+aVQjEiEJfOq644Z8dtXL1aAaYSJRWskUBQVqYCuO0alXGTEKrK4USkXhcJpFNJm/HD/IpeTY6UlDvwR7j56xtY7jdLfE0Ck/Qe3Efjv2Hrgj9g8rRgrjjjwR3j559nrb8DrbwAA2oPXEduwmLCgODGxEdh78x6dnRME/oiRhoXwYoj4aHMN9d40py1oVZkQ3ltezNHmWqIcSHQKhq0qE0OeDg7OMDg4+3engI8Kebz99WcqnAJueFh5AT15fOv/jMD8/FJ6D0gFbLnrrH53dk5Y9mcZsuvc4puGWhvsSqYiMty/iIgYtqpKsnpvik6jBMc2V7zn+wHpFkSi0Cixnyoq9d4Uw2/zleqnamYKotZL9QIvhIjJa9Xei9oyQ9bj0TZQb6C6L3iPw+RhZ7QF8I2mqO3Syfo4cq06UGvvgo/G86cP8eHzdwBgcxlxpjrg2CZmXpMBUmISOQAluWObcGwzeyV0bJMB8y14uOHkyQFgslgqvym0S7Fjm5gslpEtkR2zOK9T3wUELNtjUXQy3wVdd4zJYqklTtc2kQAC5IFPjw8N+sXZphZACUQkKuAktto5EPbuer765ZzUNtf/AbLa/ga8GGOfvj/uRgAAAABJRU5ErkJggg==", "paperRoute": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACAElEQVR42sVXv2vCQBT+LnHpEJA4mq0KHQUtHToUXLt3KdipDk4pQgr+ARkCAacMdmqm4t61e7EWF6c66qikZBY7XYiXX3dJqA8OjtxLvu+9++69C3BiI3learTaB/bZajEn/0Kg0WofDEePPLcG41wkiGjUhqPDNt3I+nDUy0WCy/nw+x2k/OL+GUq9FvHxN9uAhMiWEB7gl+USAGCbbiw4S0JkS6S0xebNIzc4AMyezoPtMRw9VqzcBKjYbNPlAqem1GtCJEiW2HiBP+6qwbw79eBvtlziJElHTAScJcDa29l1ojhJXvA0wLDRbCSJU8obeXfqcWcnTRdHIhRNexaJ8HqYRFhr0qmbUWkElE4f3akntDUAUBEFmlnGcfX7mkDp9COp5xWpVEbkRURaYTsarxAvDUuIaPgoRjKwWswJLRTDUQ/+Zgvv8ycy8hpbB2K3gCVBzywdZYPTYiSx1yqWYZoAi4LHijCLRJngqReSuDZavWqWCs59DA1Hh6yppYNnEpA1FYajwxqMg9MBAP2H28CHnSepvVAhkjX1iMTk9T1Yo3NKjgXPyhx3JWRJsCMucllTsV/vUi+nQr2AkkiqCyKR525GlESWT2nt2DZd7Ne7090HKDhLYrWYEzrYqEUIS1ngYZC0D4v4cmsgrF46byD+R0PEt7Dx/HLx+v4BpnJumboe+1UAAAAASUVORK5CYII=", "paperPairs": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB4klEQVR42mNgGOmAkZACFQPj/+QYfOfCWUaKHACzeH9dL1k+c2wqJsohjLgsR7ZYxpkPzg7ybCJo+aSSAqIdwojPcpjFQZ5NDPoyckT7/uKTR1gdgs0RjPh8ntczgSSLsTmEkCNYcGnO65nAcPnbY4bLtx4TtChGzRqruL6MHENezwQUR6gYGP9HdgQjNt/DfL7k1lGGrNJqvJZP627F6QBsIYEeCky4LEcGhT4KcEwOgIUELFchZ20W9GAnJs6ndbei8JfcOkowatCjAxYVLOQmsNsHZ+OVV7VPJcocohzQv+UBzYpiJmoYsq9tElY21UKAGMtJtZiqITDgUTCgDnCqysPLpzgNoOd5XI7Y1zaJZMsJOgBXEYut4CHHcowomFRSAK9KqQ3Qa0YUB9y5cJYR1nCghSPQKyOi2gP46gVcZT+2KMRlOaxGZMHXrMLlCELVL6Fgx6iOkSWQXQmLDvQoSY4IwsuG6cHWNiS6UYreIobV58QAdF9jC3qim+XUaJrj6yvgdYAulyzD5W+PKc4F+PoGBIvi/XW9DLpcsmRZTIw+gkUxrHWMbNjlb49RfAULLZgcKQ4mGAKwKCAmKkhRS5QDYD6F+RafwaSoJToKkIMZzjZg+E+pWooBKV12QmoByRQh3ivACygAAAAASUVORK5CYII=", "packed": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACNklEQVR42sVYPUhCURQ+TxSaHFwaW3IUomgpIsqgodHFpTGQCImChng4iDgERTiY4ehQi1M0BL0iwpYwDKHFFkcXB6fAoaZzve927p8/eEC4777zvvOdc+6793sCTNmccYLNLyz94vi7UTfCDuqATADRv1VIsrloGn5NnncoMB5oAHgrzaJVSELKrbLrUi4hfV4k4qiCI2jprjhw+vR8wOizOhdhc7V2lyRDkQjKskq5VRa4cuD+A0bjA1NzLAmiKlICKbcKq3MRFpgHzjY7vjmPu87EZkkyFHFtBXT2cb7MxovH70O/OYFp7wNWFeDLT2WdbXbINoyFQLbZgdfTLaXPWv7RmsTUWxAwzf56O6b1Qx/xTRmJgA3YxBfhV92MzEnxEH4AYObqZnwENk/TZo4Pe5OrAABAdJ0O0HopT7YFT/kCG98frfju7Vy8+e7zVmt3peeAdBGWcgnl/j2MyY7zgCgaVOe+rVHZi3pA2oJSLuETGWLJVXa2f+nbDVVJOTKJhSqHOoJNLB4Osexlaki7EeFasNnbM7FZMri1KuaFJiW7TPrOBzcWpZQyRp2ILdnd24BK+RkAgI1lgXUEAro+tgpJBogtweAAoAweD4cgHg6NvhHFwyEGLEpwXnCKwQEAvF5f+U0RtFnVXq8P0fQtiN8NYsl1WQ99FiCwbGVT1RlZD6TcKni9vhE5U18rAggoAn836g7+dL5DE8AFhEFUwDa+xmuAz46NiS9nW9+x/g8wqu8fhCwuk1NI4LEAAAAASUVORK5CYII=", "pantry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACDUlEQVR42uVXv0tCURQ+7+piGO0S0lDEmwoycjLFfyEhaUvySfCGQGh1FQoHJ21usn9BfDm5GDo55BThX2A0iU2nrq/749xrWweEh+/c833nO5d3vwvw38PRJeweHi1tCk9HQ4eSF9UBj9t5q84OyrCkEHFk4Dzwxv7593OpWNGCN2tZjkhXqYijAkfgUrECbjJG7n7y9ikkIiLhqDr3awG4yRhU6w0AALi7vQGv4EKrMyET0ZFgssUIjsA24SZj4NcC5aZmou55cD6q9Qa0OhPwCq4VCdGGZlRwWxVEJHgVmEx2WeB+WHccSIKZFEEVTMegCmazyFYFoy9hazCH1+cH6cLNVBmqKT3A3ukVeOm4uQKqRX8ZUR17AICen7UqnmsG2kaUBLx0HFqDOeSaAfT8LGyfXZCA358eIdcM1ldAVNgkKGNk1CLUjkxzmelMde8xh7qJWfgcx6M0rIJOCf5/EXj4ZFwhMB0NHTQOMhJ84a2dj1+/l/tjEjjiaP0A5Vww9QQ8OPoCprJVMiVswGWGlYVf8CyRRJjI9eWJ8hnXiLwh2ZSGDUTY2VBNqUx67b2ANw321ryrvSsoCWQSEejPFmtvRNXdQPshGrfzkElErIAp67RngV8LoD9brBTrzxYrXaFa+M6EsFYBHAFlFCa5JALYKXarKmySSx4BL/PPs/i2bJK7dphc2XW5X+O0LWOLqCcqAAAAAElFTkSuQmCC", "early": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACJklEQVR42tVYv2vCUBC+NFmFEkczqrMgxbFbl7i6xqkOToLUwT9AqCI4Oeik0Klrs2Tr6FDoIpTaUUdFcBY7XThf7j3zq0hvio/Lfd+7u3fviwBXNi3NYPlS+YTPP58fWmwCNFCYgOjfGbf8tX5zFOp9jQtGA8kCUuuMWzDszf3f7a4jfV8koqnAMejXy7O/Nl0uzwKjTyaX9dcOmy1LhiNhyHY17M194LtOPxAYjQJza0iQy4qUwLA3h0wu6wOrwC5ZJpdliaPdXPsYGmEd94sVu35bKSQi8D8ysF+swH16CKzbAy8xgcQZkJUmNQIygGK1lkoJQmVATH+xWoPvt1e2LH9eAgRHW71PE5UhMgEKTsnsF6tYRIy4zCk4lsIeeAESl+aEEbfDaSZkvWIPPDhsttJ7QFqCdtdRzu8odlzvlNe5IYqGfnMU0ANxj5zLDCtRD0ibsN11QLfMRLu3Bx50xi2lmDE46UWzcFspQOH+MZVycLJM2YTtrgPD3vyskxt1OxKoavdKVUyFJie7ZEa7noKHFqWcMsZyoFJq1G2YzFw/I5OZKwW+REA5CXXLPGsiPJ4IDgBKcN0yLzZyqEmoW6YfWJTgVHCK4DgHVN8UoUexbplwXO+g3xyBOCfElEc5vpHuAgws62wuO7G/DfOl8ommke4KxytHjvNNVAIEEwPToHhiZL6x9QCyRzBu53F8Q2eA7hKf8xD8co7qm+r/AEl9fwExbjY1jIw5eAAAAABJRU5ErkJggg==", "neighbor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACPElEQVR42sVXMUvDQBR+kRZ06eDgoKCLGQVBnDqIFNzEQkGyFFyKoUhxcsoYHJwkiFS7CF26BFwdqjh0s1JxTBf9AQV1cOhQh3rp5XKXe3ep+KBwuVzu+9677957BfhnM3Q+Wl3fGLFz/V5Xa6+MDnjgWbF5swYjHRIZVa8DzwLb8WPvA8/SIoFaPPp4DkNu71YhvzIfW9N5G0DdLYFZaykdiYECfmmPwR2fC86SGB9JC0ViJumluVVBgwMA5Ffmw+MJPIsrVjQBIjbb8SPg5Qt3qiQMmdhor2nw5pGTSKTzNgAACHUhOg5DdMWSwEUkigfLcHvzriROQxecJVE8WA7nRCR44jTSgBP7erqOzWFJREQ4LXA2Iqw4aa0JMyEBvz/1hOCbO7OJ5HiaQKdicrZLiwuJ4K25vHBz67sjJYGuBYd3r5HnK1gbD/bE38i816qGIjurnkeeTy6PUd9FRFh3S2EC0bHgsQHBY0NaJ2IE+r2uQRJFWhKYIsWNwDRImFuVcQFDgJM8kGHbKrMGo8CzoO6WwHZ82BfcAtZ4Zy4DF/YDJDOy4dLSBbOPsBZgGs+0xquIGawXmIYEG3Z0R1TIZcMQ0sIsV7YnKZsZi9Su1ZLRRGgSzcbDJGX/julbQ4MXctnpZEJCQtSW8zwv5LLQ/hwmNqdKqZgmwc0DCp5r1wJCQrYGa1IN2I4P7c/hn/05lRIg4CyJfq9rkB/rtQrhGRk4DZK0scpatAZo9YZjQYZUWZvaVNK0bO0PHJtxYFRKZycAAAAASUVORK5CYII=", "visitor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACFklEQVR42sVXIWjDQBT9Fwqx1YVQk4nARKF2MDlZWzGoSqAMImYHFYGqwURgBBIVmJitnBzUdlQMClvNKExvakxl6sLlcpf7d2m7D4U0+c17//93//8C/LMRkx+5g2HB39uuV+QoBNzBsAiyuHY/9UMjEh3dqIMshjxKas+DLIbUDwtdEijn4vulTPnp5R10+72az9fHJ0xmU0j9UKskBAN8+/YDAAB5lAjBeRI6JbGaHp6c+2hwAIBuv1eWJ8hioVjRGaBioy9UgZtmgsjE9v6caan57OaxRgIASl3ISHQwR8zEaMbyKClPiEicRASeRwm8PlwDAMBV9iQFufcvpBnAloSIwLv9Hizn41YlwJKolECkdFEG2Mh1SpJHSUnCHQyL7XpFlJ3QBOwgrZg32h+ojSYjod8iX5g3omNYByMqVpD0Po2Y9n7RcMJYJQOT2bRsICZKx54CVB9gT8NyPq6By2ou0gB/BNklxmK/0Id8JvYVOQ8unQWyTJhkgN2YROubJdrtZJkwNRm4chyzKxh2HPOZaQJH9YHUD7Uywe6LKnAlAdvx6CitkGCj5K9FgmvdCW3Hq5Bg2yu9ZjPEgtuOt59ZQEnI1nJR5Lbjwe9u07iSaQ0jloRK7arIjachJaHywZqFUfXvbnOwaagkQMF5Etv1itAPH7UOYUsFzoI0vVjHF60BVr302gUo2vq2NsxfLqzvH2J3YaytVxCvAAAAAElFTkSuQmCC", "tool": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACHUlEQVR42sVYPWvCQBh+Iu6ZsmZRx4DgD3B0dZKuDhkKkkncnNzESYQOGdydpNAhY6B0C1gyRhdXJ3+Bnd7jvN5XPkoPhOS8ez7euyRPAvxzc5oE6/YHDzo+nzKnsgAeyAaQxu+3CeubRiOr+Y4MjAdSAfJtv02wWM7Z+Xq1Uc4XhTg6cgL9eo9Y3+e3/wRMY3y/w/qu14tUjExEW+VqsZwz4pfZxy9gajyxrI8EyqqiFLBYzuH7HUasIwOALD/+6hsEYzZHJtxYAduW5UcUaczOe8OQkdu0dh1iALXIAaBVxz1PbhL6JwL4JnNvIm9UQJHGT4Q25JUFqMBJhGx/NCbABE79RRqjNwybFWDrjP/fdFW0y5ZcJOddiq5tLsl2HddiicuSGwXYkuvIrteL8jmg3APr1Ybdv4s0xmR3wGR3qOVU9ThviaFB99znyQfB2Egucy/mAeUSrFcbTKMResOQLQFPXqbpTLVk0Us2oSy5jXvjfWC/TeC5AcsFVchNS2oVNGWxqyy5dSiVJWPKiZSUZuErdvEbALBjk2uVAO0SeG6A/TZhgHR5EjkALbnnBvDcoP6t2HMDBixGcD5wiuQAcLvn2ncK60jmuQFu9xzTaATxvUEsucl15UxIwKqdLatO5XfDbn/w4MvIu7rdc6U42VjdEhjzAJGJpOdT5tDPNLZyICH1RKIDLjPWeg/w7thxH4+6Yxv9DlB37A+ZzltFlYO9EwAAAABJRU5ErkJggg==", "incident": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACHklEQVR42t1YMUvDQBR+KZ3yCxyauqjgEFpwcHCQ4j9wcnARKYhCKbQ4OATs4CAphA4uIjo4OHUTp1IcOjiUtkQo1C62AZ0dutbpHdfr3eVyUYo+KFxeX773vXfv8l4CsGAxfhJsJbsxxfWw2za0CdBAKoBo33SqRJerlJTuN3hgNJAIkJamU4WC65HrWrkovJ8lYsicI2j9ySG6oPE1A4w2mVSa6HrBiEuGRyIpiqrgesTxef5uDhiFdszTIUFeVoQECq4HmVSaOKaB7wetGZ0/GJP1/toWlwyPeGgGZPL2fD2nW93Oa52cpO6Rox3yCKlKYtEPImkG2P0WpRuvefa8uoi0BS8XB9rRbZ7d/vEtAADotLpc/c7pMVk3Lq/+aRGGRc7qdDKx8Az8OoFeMBL2AeEW1MrFmfZKC6Y5ahGK2nmCHRpkfV9H2OjZeSApuxHJ9N8/5/7vnzhSx+vLS0rDTJI3euUqJTKYHD129EJ//QCVsU56DHHU4g0dqoUXtqVKgyZv7IrqXHko5U3GuB2YjcO9Xbh5qAMAkHVY1CIC0ueAbVrQdKoEsFYuQi8YEecAIHVumxbYphX/UWybFgFmR3D6qLHOAQD8yVj6TqHcC2zTAn8yhlylBOx7A5vysKi1mxECiyqbl53YvaDgeuBPxkrkVG0jEUBAFnjYbRv4C7PVJoAFhE5kwFFslWuAjo6sszCNa/uj3wHi2n4DLbIc9qDy0r0AAAAASUVORK5CYII=", "faces": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAABwElEQVR42mNgGOmAkZACFQPj/+QYfOfCWUaKHACzeP6knWT5LDHPnSiHMOKyHNliG/1HcLaV3ySClnc19xDtEEZ8lsMstvKbxCAnp0y07x89uovVIdgcwYjP52W1JSRZjM0hhBzBhEszPstXTPGGY3xATk6Zoay2BG+iZsLme0p9jssR2BI0EyHLZyc8hWNCwDlTAY7xOQI5FFiIDXZkEJGzleyQgKUJFQPj/3cunGVkIdUgbPFOjoOwhgA2kLpAmmjD9k5/QF0HEBPvyPFPjoOYBroyGnoOQE9wlCTAQRECLIRyAHJChOUIbL7eO/0BSkIkNkcMrhDoau7BKA2pVQ6g14wY1TG2+iBb/yvFPpx6kRvFclgDBdZIwdkeoFaNiM9yvGmgq7kH3rKhVoMEW4OVCV0C2ZUwR6A7JCc1Ey8bpgdb25DoRil6AwK9ZUNsoxRX0BPdLKdG0xxfXwGvA0T5dRlef7xMcULE1zcgWBDNn7STQZRflyyLidFHsEFSVlvC8PrjZRTDXn+8jOIrWGjB5EhxMMEQgEUBMVFBilqiHADzKcy3+AwmRS3RUYAczHC2AcN/StVSDEjpshNSCwBx1RpsMi6vOQAAAABJRU5ErkJggg==", "homeward": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB30lEQVR42uVXPWsCQRCdOxRMY2GVSpukskggpVW4WhBstBBshFOCfyBXXv6ABBTTCCm8RvAPWKYzkMbKNLFKlUIbwcI0Wdn72Jm5uyUEstXCzcx783G7bwH++zIog4vrm2OSwO9vrwbHLkMBrweNRJld9uHIIWKowH3AV9Zpa1d7JPjIrUtEPLQiBgr+A2xXe1ApFdjZv3x8RRKJImFgmdvOTAncenQBAOD5zkGJUCRMlTMGzl2VUgFsZ4YOtRmVPQd8txzDbjmGWrvIJhE10EZccAxwPtmw2iG3wtRddm47RCsymJOc7XyyIctdaxdDdlhV0CH8rYVWgGKvw8/UGTgJYTaBfbepxYbdgqhg+24TPADIDae+QfPOKqhfbjhNNgMYOU/TEP7tvwAAoFMuk0GeVis9BEZuPXQapgmO3Yyh65hzH3z279mA54MH5T0gyzalHtB1L2Dg6BCO3PpJ2eguuyxKzOAHmaUgESTS6tyie+ETpQ3ZojQoIILKhitKVaUn3wWydEouzT3yrYASsPJZWGwPqQcRexuQJ+F60AArn00EzPEjT0LbmcFie/AFW2wPvqxEtcS3OITJCogWcFoRx5ZFQGQqssUCx7Flt0Au82mveC3HsU294jzZKdtvk+8gDPY+iTEAAAAASUVORK5CYII=", "lightKeeper": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACFElEQVR42s1XPUvDQBh+0nap6B/I0KkgnVpQ0akU8id0cFGoInYQBNesQsWhIhjBxcU/UagOomhLMhUxk0PXIopOEod68XK5S+6ulXpQOO7e3vO832+AKS9D50/FykLAnvluV+utnA6451ix83IdgQ6JnKrWnmOhYXdi955jaZGQEg5ee6HJN9e2USrkYzL9l0+07BrK9baSSwwZ4I+nKwBAw+5wwVkSI5e0pUgYsv4m4PuHx0L55sGeMgkjDZz4Ow1cl4SRFmzE5DR482Av9hB733/5BIAwLkQkMjytWXBWQ5Hm9CoV8igV8mjYHXiOhWJlIeDVj1ySvyexaBK8emHIgJ/dvSsDb63MSmVIxAVJmp+sF6WARXLEEmysZabdjJR6Qe9oCQAwt1iPnL89OuH+1h0qEZi6Bf4XgZZdCwvIpBedBTECvts1SBf7CxJsCnKDcEQCgedYaNk1bkreukPsXvoAHqRTUARO6kCOHavSSMjWAxlwYTekK+PM/Kq26ckcIQJPbccA8Hx9PhaBJHApArzWPK7ZpetA1cz+DJvtSHbsbCyHMuxeFO1jFaKqmY2QOL24D+/Ink5dGrxqZifTCwgJ0VjO07xqZnEz+EocyZSaEU2Ct1Q01/4yIiTSZCbWjBp2BzeDr+l1QwLOkvDdrkF+rNYqhDNp4DRI0sMqstIxQEfv7z4+WqvKjr14872u7Del8mkdbJwlUgAAAABJRU5ErkJggg=="};
+const notebookArt={"bag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABMUlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4AF/jz6j1OTIxlTKS6+FyvKRyT4jMWBiqC8uIkFH5n7zwGTQ1VBqItQg4eo+LTWOU7e+fhNYOFGEsOV7ngVWPbtofhz6v3DCxigjjVMDHQCTAR8s1Md12ChsDUYEuBBC3Cp4kcQFRiuHb2JVGGlU0rYGBgYGDoa1hIukVOVXnEOXlnKuU+YmBgYFC1x27Q7YOzqRN0+9omwdlbi6xQ5Lz7jqHIk53q6Ja86Z7qkIMKH+jKmoCzdMBpEYuYIMOfV+8Z0ndexms4IXmigg5f2YVNLT71LMQYQNXEAKs3qAmQzWRCbrVQ0zKYWTCzGanZpsPXxgMANM+ItEOv1OEAAAAASUVORK5CYII=", "alarm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA8UlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AKMNWdzFcX91FkmVMDDQC6JaxUNPw8uIkFH5n7zwGTQ1VBrIt0gwtwxDr7J2HErToalhwxQE2w06Vq2CImXXeIUovEy4Xo0c2NkvQxXFZgjcxIFsGM4zXJI2B1yQNp2W4LCGY6vBpJCZYibaImoCJUpcSC0hK3p/PzKKdj6gFWAiVaSQVO6sZSE/edE8MdAk6UvLRoPER/S2C1RvUBMhmMiG3WqhpGcwsmNmM1GzT4WvjAQCd3WaFYvuhVQAAAABJRU5ErkJggg==", "radio": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABCklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxMdAAXF/dhWEZVS0qL05iuL66i2HBiRsQNlIosVDLks7eeQzXV3cxaIaWYZWnSdBhA1h99OfVe7IMU7VPRRgsJkjYIgYGBobbB2cTbTC6WmQLiY6j0iXbsYp3x3hSHnSUGEiyRfvaJhHUPNNdl2i1BH2UvvMyQYtM3TjgYqd3/SDPorJpBVjFu7ImUDeOSDWQbIuIAbiCiySLYPFAMx/hSwRUswi9+KAGoFuhCrdIU0OV6oYjm8mE3GqhpmUws2BmM1KzTYevjQcAD+tnBv1r93YAAAAASUVORK5CYII=", "contact": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABAUlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxEgq2P6/ek2QJi5ggnK2poQqPMxZCGsumFTAwMDAwpGprE7RE1T6Vobw4Cc7v7J0Ht4yFgcqgs3cedp/i0nCqXAXC+H4UKqLNENW8GKvaZbWxBB3AxEAngNNHZp13GBgYGBiKGuIhcUQri8gNIqpYtK9tElZxp6o86lpEjIEkW4Qt1dEtjrAFHbG+JCnVURJ0dMtHA59hYaArawKEprVFyMX+kAg6JvRKipoA2Uwm5FYLNS1Drl2xNreo6SPkZhcAvMJdt2TMuDoAAAAASUVORK5CYII=", "meeting": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABG0lEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpaxENJ0qlyFoMFmnXewWqapocoQmJf5f/2k6Yws1PDBqXIVhrV/IAkCGXT2zmPQ1FAl7CNsvjEqPg1nn+s1hbODWQ5h9RlGHBEDkC3BxscXzCykWlI2rQAu1pU1gcGo+DSKz6jiI0oA3SwiOujO9ZoyGBWfZujKmoAhTrGP0FMRuqHofHypjoWYzIicmnD5AJ8lRMcRIUMIyQ/OVIfL1cT4hmQfoRtKrCUEE8P11V34q4PVmGKaoWWkW4RL06AuGeAWweoNagJkM5mQWy3UtAxmFsxsRmq26fC18QAG/HQ+B9nkCwAAAABJRU5ErkJggg==", "water": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA4UlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AGJDU2kiyZUykuhhmCamWsVASTEmtjQzzqutREgQy6Oydx6CpocpAskX4fNHZOw+vXiZKLSEUhGTHEbmWMVHLIEJqmKhhCd2CjhhHMRGrsVSNk6FUjZNsy6jqI7oF3eC3CLl4QY4rUvUQ5SOYxu5b3xm6b30nyxKigw7ZAFyW4bOEpEKVkEGDLzHA6g1qAmQzmZBbLdS0DGYWzGxGarbp8LXxAP1vYoBYkX3AAAAAAElFTkSuQmCC", "light": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABDElEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGgq4ApwGru3DKaYaWYVimqaHKEJiX+R8WjExEuRKPJbjk0X3GQool6C5Hlk+w0GBgKE5CkevsncegqaHKQJRF+CyBicMs6+ydh1M/EwOdAF4f/Xn1nkHVPpWgIchqWMQEyfPRlFgVolxMSN3gCDoYONdrysDAwMDAa5KGIv75zCw4+9iF94PDR6MW0TYxHLvwniFn8R0GBobTZGcBoosgYvMTyRYRKrGxgdspuMvFgY8jXKU1xakOVm9QEyCbyYTcaqGmZTCzYGYzUrNNh6+NBwBmhGY1tNR9lwAAAABJRU5ErkJggg==", "medical": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABBklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4AF/jz6j1OTIxlLKS49vbB2RhiqvapOH2mqaHKEJiX+X/9pOmMLKQGDbLB6BaXFyeh8Dt75zFoaqiS7iN8oLN3Hl55FlzxQcg3yHxs6lnEBAlbxMDAwHCyLZFs35lXzWfAmY9oDXD66PzRC1jFncuy4Oy9XdOItmjgfYTPJ+hixPiMbj4afEEHC56hnRiuP3yBKZZdh9dATXkJ0izK2HqePKdfeU68Rejl1JBKdXCLYPUGNQGymUzIrRZqWgYzC2Y2IzXbdPjaeAB5mXaf5zVXTgAAAABJRU5ErkJggg==", "warm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABQklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxkWzI6i6yLGMhxwIYWzO0DCNBIIPO3nkMmhqqDERbhGzJ2a0fGYy9+TEs7Oydh9cMFlIswMY29uZHUYfuS7wW4bIAG4DJY/MlUT4iZAE+9TBLibIIWTGxlmKzgGDynt2+C8UAfIYgyyPrIzoxIGtKrXTD8CUyH1kttgRBdD6CGZRa6YYSTLh8QLRFMAPRDcNnMExPX+ge4i36fGYWAwMDAwOvSRrcAFyWIDuKJB9phpYxnCpXwbA0tTINxWfoFuDKrEQVqsiakdmkWEJSYsBm4PXVXQQtIGiRWecdkiwl2yJSLSUE4HEEqzeoCZDNZEJutVDTMphZMLMZqdmmw9fGAwBUMZ/F2zTZhgAAAABJRU5ErkJggg==", "food": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABVklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4ARdPqLobrq7sYGBgYGE6Vq1BkGRM+DZqhZVTzGQtRmlZ3MWiGljGcKldhMOu8gzdBIIPO3nkMmhqqDERZpBlaBg8+fKCzdx5eeSaig4IIyyi2CBZXZp13SEoUZPmIUl9hxNGfV+8Zbh+cjVMDr0kaw/XVhA1WtU9lYBETxO0jZElqAhZcrmFgYGDYn+tAlqGOkw9gOBirRSxiggx/Xr1ncJx8gGF/rgODTEg0URY8WbOUwXHyAeJ9hM0AkoIJS/AzEVKMy4W4goyi5E3IMsfJB+BqcCUmJkJBQMhnyOL4UiwTKWHOr/AVA5/rNSUqW7CQEsG4Sm5i8h4TA50A3CJYvUFNgGwmE3KrhZqWwcyCmc1IzTYdvjYeAB/rfz8o3zP/AAAAAElFTkSuQmCC", "route": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABG0lEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxMdAIoFvGQkjDn1fvsYqziAliTRDIoLN3HoOmhioDURYRCzp75+GVZyHkm62lbhji3t27SHYI2XGEK0hJtgiXQWo+oWQ5DK+P0INNzSeU4daW1ViDk2pBB7MEBm4fnE1S8BFtEbIlyJb+efWeKAtJTt7IlsCC0Lt7F4Zl6PmMhdQUhewzXHGJLfnTrAjC8CGhYCIHbMXiKyZiyzFSgHf3LuLiCGaZqn0q1YISb9Ahu6qoIZ4kg/saFpKXvNE1kl0ywOoNagJkM5mQWy3UtAxmFsxsRmq26fC18QDqkX/UXX7LIwAAAABJRU5ErkJggg==", "quake": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA3klEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxMdAIoFvGQk3Dy4uTUPidvfMYNDVUGXBadH11F8WWaoaWYU91tAZ0s4gFl7dPlaswMDAwMJh13iHKIELqSU4MRQ3xcHZfw0L6BB2ypTSPI2ItY6LUUGKDj4mSuKFJHKEbToolZPmIlARAkY9glsEwTVIdqcFFVIbFlcNxWUaoBKF/oQqrN6gJkM1kQm61UNMymFkwsxmp2abD18YDAP9JYopacMC5AAAAAElFTkSuQmCC", "community": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA60lEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxkWTA6i44JtUyFgYqgvLiJBR+Z+88Bk0NVQa8Fp0qV4GzzTrv4LWgqCGe4TfDXwYGBgaGvoaFWNWQ5CPN0DKyfctCSvxQYjFOiwgFFzLAFVwELUKOH0KgqCGeKIuZGOgEBp9F6BFPagocWB+hpzgYXzO0DI5xRTyuFEg3Hw1sPprlZkKxD9J2nSFsEbqioZmPYPUGNQGymUzIrRZqWgYzC2Y2IzXbdPjaeADJGWS12ME4VQAAAABJRU5ErkJggg==", "hygiene": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA+UlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4AHzhVrsJwqlyFLMuYqOKL1V0MCRYaDNdXd+G0jIUUA8067xCVKGCgs3ceg6aGKgPJFhEDOnvnYRUnyqKk1ka88pqhZQTNYKLUEpgaQupYiLGkVI0TryHdt77D1c+rrifNR8RaQqzvcPoI2QKYiykBTISCgxqW4LQI5nVqWUK1koFsi3ClHGIBNv0shBQTk4+IcSATJZpJUcdCDUMGf2KgqUWweoOaANlMJuRWCzUtg5kFM5uRmm06fG08AF/ebTlKj3yYAAAAAElFTkSuQmCC", "general": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAAzUlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYx4gu2P6/ek2wJi5ggnK2poQqPMxZCGm8fnE20Jar2qQzlxUlwfmfvPLhlLMQa8vnMLJxyvCZpKIZjA0wMdAJE+wjZ1eSAweWj0gX7CKrpTnAaQj4i5Fq6BR0xDhkNOrItp5uPBk8cqdqn0t4i5LqFakEHqzeoCZDNZEJutVDTMuTaFWtzi5o+Qm52AQDewVKQ/6hSMQAAAABJRU5ErkJggg=="};
+
+const notebookTopics={
+  blackout:'light',stairsUncle:'light',incident_blackout:'light','樓梯斷電':'light',
+  rumor:'radio',offline:'radio',gym_signal:'radio',reconnect:'radio',
+  gym_quake:'quake',gym_delivery:'water',water:'water',food:'food',auntRecipe:'food',night:'warm',cold:'warm',rain:'warm',
+  medical:'medical',nurseShift:'medical',incident_unwell:'medical',nurseCake:'medical',
+  shoe:'route',incident_wet:'route',hygiene:'hygiene',phone:'contact',register:'contact',regNames:'contact',auntSon:'contact',
+  auntAfter:'contact',gamerPromise:'meeting',unclePromise:'contact',kidReunion:'meeting',gamerTrade:'meeting',
+  kidToy:'community',incident_lost:'community',manager:'community',volunteer:'community',gamer:'community',
+  sharedNeighbors:'community',sharedLetters:'contact',sharedGame:'community',sharedShift:'medical',sharedStock:'bag',
+  incident_queue:'bag',supplyNotebook:'bag',unclePhoto:'community',kidDrawing:'meeting',managerLedger:'community',
+  volunteerLetter:'radio',managerHandoff:'contact',kidPostcard:'contact',gamerSave:'contact',volunteerRelay:'radio'
+};
+function knowledgeMark(topic){
+  const key=Object.hasOwn(notebookArt,topic)?topic:'general';
+  return '<img class="knowledge-mark" data-note="'+key+'" src="'+notebookArt[key]+'" alt="" width="26" height="25">';
+}
+function recordedTopic(record){
+  return notebookTopics[record.id]||notebookTopics[record.title]||'general';
+}
+function meritMark(badge){
+  return '<img class="merit-mark" data-merit="'+badge.id+'" src="'+meritArt[badge.id]+'" alt="" width="32" height="34">';
+}
+function earnedMerits(newIds){
+  const collected=BADGES.filter(b=>earnedBadges.has(b.id));
+  return collected.length?'<ul class="merit-shelf">'+collected.map(b=>'<li>'+meritMark(b)+'<span>'+b.name+'</span>'+
+    (newIds.includes(b.id)?'<small>本局解鎖</small>':'')+'</li>').join('')+'</ul>':'';
+}
+
 const BADGES = [
+  {id:'lightKeeper',name:'留一盞燈',icon:'flash',task:'在體育館把三盞電池提燈掛好。',when:()=>S.flags.lightKeeper},
   {id:'stationTune',name:'雜訊裡的頻道',icon:'radio',task:'在地下室鎖定調頻台的試播訊號。',when:()=>S.flags.stationTune},
   {id:'stationPack',name:'一箱剛剛好',icon:'aid',task:'在中庭把四件物資裝進箱子。',when:()=>S.flags.stationPack},
   {id:'paperRoute', name:'隊友到齊！', icon:'contact', task:'在紙上集合點接到隊友，一起走到星星。', when:()=>S.flags.paperRouteWin},
@@ -3321,7 +3564,7 @@ function displayBadge(){
   if(!badge){box.hidden=true;badgeTimer=0;return}
   attachBadgeToast();
   box.hidden=false;
-  box.innerHTML='<img src="'+ICONS[badge.icon]+'" alt=""><div><small>成就解鎖</small><strong>'+badge.name+'</strong></div>';
+  box.innerHTML=meritMark(badge)+'<div><small>成就解鎖</small><strong>'+badge.name+'</strong></div>';
   badgeTimer=setTimeout(displayBadge,2650);
 }
 function checkMilestones(){
@@ -3344,7 +3587,7 @@ function resetBadgeToast(){
 function badgeCollection(){
   const cards=BADGES.map(b=>{
     const earned=earnedBadges.has(b.id);
-    return '<li class="stamp '+(earned?'earned':'')+'"><img src="'+ICONS[b.icon]+'" alt=""><div><small>'+(earned?'已解鎖':'待解鎖')+'</small><strong>'+b.name+'</strong><span>'+b.task+'</span></div></li>';
+    return '<li class="stamp '+(earned?'earned':'')+'"><details><summary>'+meritMark(b)+'<strong>'+b.name+'</strong><small>'+(earned?'已解鎖':'待解鎖')+'</small></summary><p>'+b.task+'</p></details></li>';
   });
   openDialog('<h2 id="dialogTitle">成就手冊</h2><p class="caption">已解鎖 '+earnedBadges.size+'／'+BADGES.length+'</p><ul class="stamp-list">'+cards.join('')+'</ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>','achievements');
 }
@@ -3427,11 +3670,11 @@ function runProfileCard(profile,shared=false){
 function knowledgeForRun(){
   const tips=[];
   const packed=S.packed;
-  if(!packed.includes('water')||!packed.some(k=>['food','snack'].includes(k)))tips.push(['整理避難包','平時先放好飲用水和不用煮的食物，選自己背得動的重量。',sourceBag,'避難包清單']);
-  else tips.push(['檢查這一包','把避難包放在出門順手拿得到的地方，每半年檢查食物效期和電池。',sourceBag,'避難包清單']);
-  if(S.flags.stairInjury || S.late || S.flags.deathCause)tips.unshift(['聽見警報','現實中聽見防空警報時，立即依指引就近避難。物資要在平時備好。',sourceMnd,'全民安全指引']);
-  else if(S.flags.truth)tips.push(['替資訊留個備援','把聯絡人和集合地點寫在紙上，手機沒電時也找得到。',sourceBag,'避難包清單']);
-  else tips.push(['先約好碰面的地方','找家人一起約定集合地點和聯絡方式，把約定寫下來。','https://www.nfa.gov.tw/cht/index.php?article_id=14929&code=list&flag=detail&ids=21','消防署防災準備']);
+  if(!packed.includes('water')||!packed.some(k=>['food','snack'].includes(k)))tips.push(['整理避難包','平時先放好飲用水和不用煮的食物，選自己背得動的重量。',sourceBag,'避難包清單','bag']);
+  else tips.push(['檢查這一包','把避難包放在出門順手拿得到的地方，每半年檢查食物效期和電池。',sourceBag,'避難包清單','bag']);
+  if(S.flags.stairInjury || S.late || S.flags.deathCause)tips.unshift(['聽見警報','現實中聽見防空警報時，立即依指引就近避難。物資要在平時備好。',sourceMnd,'全民安全指引','alarm']);
+  else if(S.flags.truth)tips.push(['替資訊留個備援','把聯絡人和集合地點寫在紙上，手機沒電時也找得到。',sourceBag,'避難包清單','contact']);
+  else tips.push(['先約好碰面的地方','找家人一起約定集合地點和聯絡方式，把約定寫下來。','https://www.nfa.gov.tw/cht/index.php?article_id=14929&code=list&flag=detail&ids=21','消防署防災準備','meeting']);
   return tips.slice(0,2);
 }
 const closingScenes={"未能抵達明天": "時鐘停了。窗外，城市的聲音還在繼續。", "下一站：醫療照護": "護理師把椅子拉近，陪你等候下一站的照護。", "熊熊的任務完成了": "小晴把熊的手舉高，替牠向你揮了揮。", "守護家園": "換班前，許志工在住戶名冊的空白處替你留了一句謝謝。", "最昂貴的磚頭": "阿哲看了一眼那台主機。你們對到眼，又一起笑了出來。", "晚了幾秒": "門外的人替你留了位置。這一次，大家一起等到下一站。", "陌生人的善意": "有人替你挪出一張椅子，輕聲問：「要不要一起坐？」", "真相守門人": "公告欄換上了新的一頁。這一次，大家圍過來讀完了它。", "我回來了": "那頭終於傳來熟悉的聲音：「我知道了。你平安就好。」", "泡麵富翁": "熱水終於來了。有人探頭問：「你那包是什麼口味？」", "永遠的離線": "螢幕暗著，你把工作人員剛說的集合時間寫在紙上。", "極簡生存者": "你把背包往肩上一勾，跟上往下一站的人群。", "平安度過": "第七十二小時，點名桌前的人一個接一個應了聲「在」。"};
@@ -3597,23 +3840,30 @@ function attachResultCard(name,profile,hour,art){
   };
 }
 
+function courtyardCoda(name){
+  if(mode!=='final'||name==='未能抵達明天'||name==='下一站：醫療照護')return '';
+  if(S.flags.managerHandoff && S.flags.uncleRadioReply)return ' 接班的人用短鉛筆寫下最後一筆。老周空著兩隻手，終於能自己端一杯水。陳伯把旁邊的椅子拉給他。';
+  if(S.flags.uncleRadioReply)return ' 陳伯經過你身邊，指了指自己的耳朵：「四號，收到。」這次換你答他。';
+  if(S.flags.managerHandoff)return ' 你認出新值班員手上那枝短鉛筆。換下來的老周在聯絡桌前坐下，這次要找的是他自己的女兒。';
+  return ' 簽完到，那枝短鉛筆又回到你手上。原本答應明天帶給老周的新鉛筆，你到現在還記得。';
+}
 function showEndReport(name,unlocked){
   const profile=analyzeRun(),dead=name==='未能抵達明天',ledger=Object.entries(S.used);
   const names=ids=>ids.map(k=>ITEMS[k]?.n).filter(Boolean).join('、')||'無';
   const art=dead?deathArt():eventArt({loc:'relief'},11);
-  const tipCards=knowledgeForRun().map(([t,body,url,source])=>'<li><strong>'+t+'</strong><p>'+body+'</p><a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a></li>').join('');
+  const tipCards=knowledgeForRun().map(([t,body,url,source,topic])=>'<li><strong class="tip-heading">'+knowledgeMark(topic)+t+'</strong><p>'+body+'</p><a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a></li>').join('');
   const timeline=S.decisions.map(d=>'<div><b>'+d.title+'</b><small>'+d.choice+' · '+d.result+'</small></div>').join('');
   const originalFacts=[...new Map(S.decisions.filter(d=>d.fact).map(d=>[d.fact,d])).values()];
-  const inRun=(S.newBadges||[]).map(id=>BADGES.find(b=>b.id===id)?.name).filter(Boolean);
+  const inRun=S.newBadges||[];
   openDialog(`<div class="eyebrow">終章 · H + ${S.clock} · 已收集結局 ${unlocked.length}/13</div>
-    <img class="event-art" src="${art}" alt=""><h1 id="dialogTitle">${name}</h1><p>${closingScenes[name]}</p>
+    <img class="event-art" src="${art}" alt=""><h1 id="dialogTitle">${name}</h1><p>${closingScenes[name]}${courtyardCoda(name)}</p>
     ${runProfileCard(profile)}
     <h2 class="endHeading">帶回生活的兩件事</h2><ul class="run-tips">${tipCards}</ul>
     <div class="foot"><button class="primary" data-action="restart">換個住家，再玩一次</button></div>
     <details class="review"><summary>沿途的人與選擇</summary><div class="timeline">${timeline||'<p>這一局沒有留下選擇紀錄。</p>'}</div>${characterEndingCards()}${worldHistory()}${incidentHistory()}</details>
     <details class="review"><summary>物資與狀態</summary><p>出門帶走　${names(S.packed)}<br>目前剩餘　${names(S.bag)}</p>${ledger.map(([k,events])=>'<p><b>'+ITEMS[k].n+'</b>　'+events.join('、')+(S.spent[k]?'（用掉 '+S.spent[k]+' 件）':'')+'</p>').join('')}<div class="effect">${stages.map(s=>'<span class="chip">'+s.n+' '+S.stats[s.k]+'</span>').join('')}</div><div class="result-grid">${groups.map(g=>{const ok=g.slice(1).some(k=>S.packed.includes(k));return '<div class="check '+(ok?'good':'miss')+'">'+(ok?'✓ ':'○ ')+g[0]+'</div>'}).join('')}</div></details>
-    ${originalFacts.length?'<details class="review"><summary>途中學到的防災知識</summary>'+originalFacts.map(d=>'<p><b>'+d.title+'</b><br>'+d.fact+(d.history?'<br><small>'+d.history+'</small>':'')+(d.source?' <a href="'+d.source+'" target="_blank" rel="noopener">資料來源 ↗</a>':'')+'</p>').join('')+'</details>':''}
-    <details class="review"><summary>成就與結局收藏</summary><p>本局新成就　${inRun.join('、')||'無'}</p><p>已解鎖成就　${earnedBadges.size}／${BADGES.length}</p><p>已收集的結局　${unlocked.map(escapeReportText).join('、')}</p></details>`,'end');
+    ${originalFacts.length?'<details class="review"><summary>途中學到的防災知識</summary>'+originalFacts.map(d=>'<p class="field-note">'+knowledgeMark(recordedTopic(d))+'<span><b>'+d.title+'</b><br>'+d.fact+(d.history?'<br><small>'+d.history+'</small>':'')+(d.source?' <a href="'+d.source+'" target="_blank" rel="noopener">資料來源 ↗</a>':'')+'</span></p>').join('')+'</details>':''}
+    <details class="review"><summary>成就與結局收藏</summary><p>已解鎖成就　${earnedBadges.size}／${BADGES.length}</p>${earnedMerits(inRun)}<p>已收集的結局　${unlocked.map(escapeReportText).join('、')}</p></details>`,'end');
   $('dialog').classList.toggle('death',dead);
   attachResultCard(name,profile,S.clock,art);
 }
@@ -3622,7 +3872,7 @@ function escapeReportText(value){
 }
 
 function end(failed){S.phase='end';let name;let rel=S.relations, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天'}else if(failed){name='下一站：醫療照護'}else if(S.stats.health<30){name='下一站：醫療照護'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭'}else if(flags.late){name='晚了幾秒'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人'}else if(flags.family){name='我回來了'}else if(flags.noodles){name='泡麵富翁'}else if(S.stats.comm<15){name='永遠的離線'}else if(S.packed.length<=3&&!S.late){name='極簡生存者'}else{name='平安度過'}S.outcome=name;playCue(failed||S.stats.health<30?'loss':'ending');let unlocked=[];try{const saved=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');unlocked=Array.isArray(saved)?saved.filter(n=>typeof n==='string'):[];if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();showEndReport(name,unlocked)}
-function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>晚飯後，窗外還聽得見機車聲。書桌上的手機亮了。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板移動，點物資拾取。</strong></p>':''}<div class="mission">60 秒內裝好背包，到大門撤離。</div><p class="caption">倒數為遊戲演練。平時備好避難包，聽到正式警報應立即避難。</p><label class="intro-audio"><input type="checkbox" id="introAudio" ${gameAudio.prefs.muted?'':'checked'}> 遊戲聲音</label><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">開始教學</button></div>`,'intro')}
+function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>晚飯前，周管理員讓你簽收包裹。住戶簿折了一角，鉛筆短得快捏不住。你答應明天替他帶一枝。碗還沒收，書桌上的手機就亮了。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板移動，點物資拾取。</strong></p>':''}<div class="mission">60 秒內裝好背包，到大門撤離。</div><p class="caption">倒數為遊戲演練。平時備好避難包，聽到正式警報應立即避難。</p><label class="intro-audio"><input type="checkbox" id="introAudio" ${gameAudio.prefs.muted?'':'checked'}> 遊戲聲音</label><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">開始教學</button></div>`,'intro')}
 function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points">${phoneLayout.matches?'<li>點地板移動，點道具拾取，點居民交談。</li><li>拖曳查看附近。點小地圖看整層，青色是你，金色是目標。</li>':'<li>方向鍵或 WASD 移動，E 互動。也可點地板或目標。</li>'}<li>整備限時 60 秒，背包越重走得越慢。開啟選單仍會倒數。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>物資和交情會開啟新選項。冒險行動可能受傷或喪命。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
 
 
@@ -3632,13 +3882,13 @@ const PORTRAITS={};function portrait(id){if(PORTRAITS[id])return PORTRAITS[id];l
 
 // v0.6 — optional character arcs and state-aware epilogues.
 const CHARACTERS={
- manager:{role:'周建國・64 歲・退休郵差',trait:'習慣把每戶人的名字記在冊子裡；退休後仍不放心把事情交給別人。',object:'一串鑰匙與手寫住戶簿',idle:['「以前送信怕漏一戶，退休了還是這個毛病。」','他把鑰匙放回口袋，確認同事是否已接手。']},
+ manager:{role:'周建國・64 歲・退休郵差',trait:'總想親耳聽到每一戶的回應。第一次把住戶簿交出去時，他的手還扣著封面。',object:'折角的住戶簿與短鉛筆',idle:['「以前送信怕漏一戶，退休了還是這個毛病。」','他把鑰匙放回口袋，確認同事是否已接手。']},
  uncle:{role:'陳明德・73 歲・退休計程車司機',trait:'知道城市的每條舊街名，卻不習慣開口求助。妻子過世八年。',object:'妻子的淡水合照',idle:['「以前載客，三句話就能找到路。今天還是得請人帶路。」','他用袖口擦了擦相片。']},
  aunt:{role:'林秀芬・49 歲・便當店老闆娘',trait:'嘴上愛念人，總會多留一份飯。和離家工作的兒子吵了三天。',object:'沒送出去的便當盒',idle:['「我才不是愛念人……你晚餐吃了沒？」','她翻看手機又收起來，怕自己再寫出一長串叮嚀。']},
  kid:{role:'小晴・8 歲・國小二年級',trait:'用畫畫記住地方和人；害怕時會數地磚。',object:'熊熊與折好的畫紙',idle:['「這裡有幾塊藍色磁磚？我數到二十七就忘了。」','她在志工旁邊畫畫，特別在入口上方添了一顆星。']},
  gamer:{role:'陳柏哲・22 歲・大學生',trait:'越不安越愛講遊戲梗，與妹妹為合作遊戲吵過架。',object:'沒存檔的合作遊戲紙條',idle:['「這副本沒有存檔點，也沒有新手禮包，太硬了吧。」','他假裝研究攻略，實際一直看向聯絡服務桌。']},
  volunteer:{role:'許雅雯・35 歲・社區志工',trait:'總是先記下別人的需要，常忘了自己的。',object:'寫滿待辦事項的值班單',idle:['「稍等，我寫一下……奇怪，我剛剛把水放在哪？」','她把名冊交給同事，揉了揉肩膀。']},
- nurse:{role:'周予安・28 歲・護理師',trait:'說話直接，交接仔細。今天原本要替父親慶生。',object:'父親的生日卡',idle:['「先告訴我你哪裡不舒服，不用跟我比誰能忍。」','她檢查交班表，手邊壓著一張沒寫完的生日卡。']},
+ nurse:{role:'周予安・28 歲・護理師',trait:'習慣把照護桌擺在進門就看得見的地方。口袋裡還有一張沒寫完的生日卡。',object:'父親的生日卡',idle:['「先告訴我你哪裡不舒服，不用跟我比誰能忍。」','她檢查交班表，手邊壓著一張沒寫完的生日卡。']},
  reg:{role:'蔡以安・20 歲・登記志工',trait:'第一次參與收容工作，緊張時會把筆蓋開開關關。',object:'改了好幾遍的登記表',idle:['「您好，我是……啊，對不起，先從聯絡需求開始。」','他向資深志工確認流程，妥善收起居民資料。']},
  supply:{role:'張美霞・58 歲・市場雜貨攤老闆',trait:'會心算每箱物資，討厭浪費，也害怕有人因為不好意思而沒領到補給。',object:'畫著格子的庫存簿',idle:['「兩箱半，三十六瓶……慢慢來，先說你的需求。」','她在庫存簿畫了一個圈，和同事核對配發安排。']}
 };
@@ -3841,7 +4091,7 @@ function showResidentGrid(focusId) {
     const locked=!residentArchive[id];
     const sprite='<img class="gallery-sprite" width="36" height="34" alt="" src="'+galleryPortrait(id,locked)+'">';
     if (locked) return '<div class="resident-tile is-locked" role="img" aria-label="第 '+(index+1)+' 格，尚未相遇">'+sprite+'</div>';
-    return '<button type="button" class="resident-tile" data-resident="'+id+'">'+sprite+'<span>'+PERSON[id][0]+'</span></button>';
+    return '<button type="button" class="resident-tile" data-resident="'+id+'">'+sprite+'<span>'+PERSON[id][0]+'</span>'+(residentOrigins[id]?'<small class="origin-tag">史實取材</small>':'')+'</button>';
   }).join('');
   openDialog('<div class="gallery-head"><h2 id="dialogTitle">人物圖鑑</h2><span>'+count+'／'+ids.length+'</span></div>'+
     '<p class="gallery-instruction">'+(count===0?'和居民交談，點亮他們的剪影。':count===ids.length?'已遇見所有居民。點肖像看故事。':'點已點亮的肖像，重讀你們的故事。')+'</p>'+
@@ -3849,6 +4099,14 @@ function showResidentGrid(focusId) {
   if (focusId) $('dialog').querySelector('[data-resident="'+focusId+'"]')?.focus({preventScroll:true});
 }
 
+const residentOrigins={
+  manager:{person:'黃金俊',place:'1999 年・南投埔里桃米',record:'九二一地震後，桃米里長黃金俊邀新故鄉文教基金會進入社區。居民透過一次次會議，討論家園怎麼重建。',caption:'周管理員是虛構人物。他邀住戶親口說需求的這段故事，取材自桃米居民一起決定家園未來的做法。',url:'https://tcmb.culture.tw/zh-tw/detail?id=560403&indexCode=Culture_Event',source:'新故鄉文教基金會協助桃米社區重建'},
+  nurse:{person:'陳里維',place:'1999 年・南投埔里',record:'九二一地震後，陳里維在自家藥局門口設了三天的臨時療傷站，也和藥師同業將醫藥物資送到育英國小。',caption:'小周是虛構的護理師。她把照護桌設在居民一進門就能看見的地方，靈感來自這段藥局門口的故事。',url:'https://tcmb.culture.tw/zh-tw/detail?id=554641&indexCode=Culture_Place',source:'新仁壽藥局協助救災'}
+};
+function originNote(id){
+  const o=residentOrigins[id];
+  return o?'<section class="resident-origin"><h3>故事取材 · '+o.person+'</h3><small>'+o.place+'</small><p>'+o.record+'</p><p>'+o.caption+'</p><a href="'+o.url+'" target="_blank" rel="noopener">國家文化記憶庫｜'+o.source+' ↗</a></section>':'';
+}
 function showResidentDetails(id) {
   const record=residentArchive[id], character=CHARACTERS[id];
   if(!record||!character)return;
@@ -3863,7 +4121,7 @@ function showResidentDetails(id) {
     '<div><div class="resident-role">'+character.role+'</div><p>'+character.trait+'</p></div></div>'+
     '<dl class="resident-notes"><div><dt>初遇地點</dt><dd>'+LOC[record.first]+'</dd></div>'+
     '<div><dt>隨身物</dt><dd>'+character.object+'</dd></div></dl>'+
-    (history?'<div class="resident-history"><h3>共同經歷</h3>'+history+'</div>':'')+
+    originNote(id)+(history?'<div class="resident-history"><h3>共同經歷</h3>'+history+'</div>':'')+
     '<div class="foot"><button type="button" data-gallery-back="'+id+'">返回圖鑑</button></div>','residentDetail');
 }
 
@@ -4227,7 +4485,7 @@ function respondToSupply(t,key){
   changeStats(answer.effects);
   S.decisions.push({id:'gym_'+t.bulletin,title:scene.title,choice:answer.words,result:answer.result,items,fact:scene.fact,source:packSource});
   log(scene.title+'｜'+answer.words);
-  const gear='<aside class="gym-kit"><img src="'+ICONS[scene.icon]+'" alt=""><div><b>避難包小筆記</b><p>'+scene.tip+'</p><a href="'+packSource+'" target="_blank" rel="noopener">全民安全指引 ↗</a></div></aside>';
+  const gear='<aside class="gym-kit">'+knowledgeMark(t.bulletin==='signal'?'radio':'water')+'<div><b>避難包小筆記</b><p>'+scene.tip+'</p><a href="'+packSource+'" target="_blank" rel="noopener">全民安全指引 ↗</a></div></aside>';
   openDialog(gymCard('安置站消息',scene.title,'','<p>'+answer.result+'</p>'+gear,gymButton('done','回到體育館',true)),'gymNotice');
   $('dialog').scrollTop=0;renderUI();
 }
