@@ -912,14 +912,14 @@ body > #mapNotices {position:fixed;z-index:1301;}
 </style>
 
 <style id="v14-minimap-menu-badges">
-/* Small image-only mini-map, anchored bottom-right of the scene on all screens. */
+/* Slightly larger clean mini-map, bottom-right; no expand icon or visible label. */
 .mapwrap > .touch-map-tools {
   position:absolute; inset:auto 9px 9px auto;
   display:flex; align-items:flex-end; gap:4px; z-index:14;
 }
 .mapwrap > .touch-map-tools #mapOverview {
   position:relative; display:flex; flex-direction:column; justify-content:center;
-  align-items:stretch; width:78px; min-width:0; min-height:44px;
+  align-items:stretch; width:92px; min-width:0; min-height:44px;
   padding:3px; margin:0; border:1px solid #91aaa7;
   border-radius:7px; background:#132a2ee8; overflow:hidden;
   box-shadow:0 2px 8px #08171bbb; touch-action:manipulation;
@@ -929,22 +929,13 @@ body > #mapNotices {position:fixed;z-index:1301;}
   aspect-ratio:26 / 19; margin:0; padding:0; border:0;
   border-radius:3px; box-shadow:none; pointer-events:none;
 }
-.mapwrap > .touch-map-tools .mini-caption {
-  position:absolute; bottom:4px; right:4px; width:18px; height:18px;
-  display:flex; align-items:center; justify-content:center;
-  padding:2px; margin:0; border:1px solid #8ba5a0aa;
-  border-radius:3px; background:#10262acf; color:#e3eee7;
-  pointer-events:none;
-}
-.mapwrap > .touch-map-tools #miniMapCaption { display:none!important; }
-.mapwrap > .touch-map-tools .mini-expand {flex:none; width:12px; height:12px;}
+.mapwrap > .touch-map-tools #miniMapCaption {display:none!important;}
+/* The map itself remains visible and tappable even while viewing the full floor. */
 .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {
-  width:44px; min-width:44px; min-height:44px; padding:4px;
+  width:92px; min-width:0; min-height:44px; padding:3px;
+  border-color:#e3ca93; background:#142d30ee;
 }
-.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap {display:none;}
-.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] .mini-caption {
-  position:static; width:24px; height:24px; border:0; background:transparent;
-}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap {display:block;}
 .mapwrap > .touch-map-tools #mapRecenter {
   position:absolute; right:0; top:auto; bottom:calc(100% + 5px);
   white-space:nowrap;
@@ -967,7 +958,8 @@ body > #badgeToast {
   .mapwrap > .touch-map-tools {
     inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) auto;
   }
-  .mapwrap > .touch-map-tools #mapOverview { width:76px; }
+  .mapwrap > .touch-map-tools #mapOverview,
+  .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] { width:88px; }
   .mapwrap > #mapNoticeAnchor {top:10px;}
   .mapwrap .scene-status {bottom:84px;}
   #touchDrawer .drawer-body > .top-actions {
@@ -983,7 +975,8 @@ body > #badgeToast {
   #badgeToast {max-width:min(220px,calc(100% - 20px));}
 }
 @media (max-width:350px) {
-  .mapwrap > .touch-map-tools #mapOverview {width:72px;}
+  .mapwrap > .touch-map-tools #mapOverview,
+  .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {width:82px;}
   #touchDrawer .drawer-body > .top-actions {gap:4px;}
   #touchDrawer .drawer-body > .top-actions > button {font-size:11px;padding-inline:2px;}
 }
@@ -1003,7 +996,7 @@ body > #badgeToast {
 <button type="button" id="practiceMovement" aria-describedby="tutorialScale tutorialMeanings">練習移動</button></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div id="playerStatus" class="player-status" role="group" aria-label="角色的健康與體力" hidden>
 <span class="vital" data-vital="health"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label" id="vitalLabel-health">健康</span><small class="vital-condition" id="vitalHealthNote" role="status" hidden></small></span><span class="vital-reading" role="meter" aria-labelledby="vitalLabel-health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-describedby="vitalHealthNote"><span class="vital-fill" aria-hidden="true"></span><strong class="vital-value" aria-hidden="true">0</strong></span></span>
 <span class="vital" data-vital="energy"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label" id="vitalLabel-energy">體力</span><small class="vital-condition" id="vitalEnergyNote" role="status" hidden></small></span><span class="vital-reading" role="meter" aria-labelledby="vitalLabel-energy" aria-describedby="vitalEnergyNote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vital-fill" aria-hidden="true"></span><strong class="vital-value" aria-hidden="true">0</strong></span></span>
-</div><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="mini-caption" aria-hidden="true"><span id="miniMapCaption">小地圖</span><span class="mini-expand"></span></span></button></div><div id="mapNoticeAnchor"><div class="toast" id="toast" aria-live="polite"></div><div id="mapNotices"><div id="conversationReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div></div></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">點地板移動，點人物或道具互動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><section id="activityPrizeShelf" aria-label="待領獎品" hidden><strong>待領獎品</strong><p id="activityRoomHint" class="small muted" hidden>點選背包物品可將它留在現場，空出格數。</p><div></div></section><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
+</div><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="visually-hidden" id="miniMapCaption" aria-hidden="true">小地圖</span></button></div><div id="mapNoticeAnchor"><div class="toast" id="toast" aria-live="polite"></div><div id="mapNotices"><div id="conversationReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div></div></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">點地板移動，點人物或道具互動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button><button class="primary" id="finishprep">完成整備</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><section id="activityPrizeShelf" aria-label="待領獎品" hidden><strong>待領獎品</strong><p id="activityRoomHint" class="small muted" hidden>點選背包物品可將它留在現場，空出格數。</p><div></div></section><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script>
 'use strict';
 const $=id=>document.getElementById(id), T=32,W=26,H=19,CAP=14;
 const sceneSurface=$('mapSurface'), sceneContext=sceneSurface.getContext('2d');
@@ -6300,7 +6293,7 @@ function buildMiniTerrain(width, height) {
 }
 
 function drawMiniMap(now) {
-  if (camera.overview || !miniWidth || !map?.length || !camera.tile) return;
+  if (!miniWidth || !map?.length || !camera.tile) return;
   const ratio = window.devicePixelRatio || 1;
   const width = Math.max(1, Math.round(miniWidth*ratio));
   const height = Math.max(1, Math.round(miniWidth*H/W*ratio));
