@@ -593,7 +593,8 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 .lamp-meter span{position:absolute;top:-1px;bottom:-1px;background:repeating-linear-gradient(120deg,#be9b59 0 3px,#dfc284 3px 7px);border:1px solid #f5d793}
 .lamp-meter i{position:absolute;top:-.25rem;bottom:-.25rem;width:4px;transform:translateX(-50%);background:white;border:1px solid #364644;box-shadow:0 0 0 1px white}
 .lamp-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
-.lamp-buttons button{min-height:44px}.lamp-buttons button[aria-pressed=true]{border-color:#ffdf94;color:#ffe8aa}
+.lamp-buttons button{min-height:44px;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){.lamp-shift .lamp-meter{display:none}}
 .lamp-shift .lamp-position{text-align:center;font-weight:600}.lamp-shift[data-aligned=yes] .lamp-position{color:#ffe2a5}
 .lamp-shift [hidden]{display:none!important}.lamp-shift .fixture-feedback:empty{min-height:0;margin:0}
 .fixture-feedback{min-height:1.5em;text-align:center}.fixture-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
@@ -676,6 +677,8 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 #dialog .phone-note .notebook-source,#dialog .phone-note .notebook-source:visited{color:#6b3706}
 
 
+#intakeHint{padding:4px 12px;background:#34332b;color:#f6dfa8;border-bottom:1px solid #575044;font-size:13px;line-height:1.4}
+#intakeHint[hidden]{display:none}
 .player-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;min-width:0;background:#1b2e32;border-bottom:1px solid #465b5b}
 .player-status[hidden],.player-status [hidden]{display:none}
 .player-status .vital{--ink:#abcbb8;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:5px 2px;gap:2px;line-height:1.1}
@@ -723,10 +726,10 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 <span class="vital" data-vital="energy"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label">體力</span></span><span class="vital-reading"><strong class="vital-value"></strong></span></span>
 <span class="vital" data-vital="comm"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label">通訊</span></span><span class="vital-reading"><strong class="vital-value"></strong></span></span>
 <span class="vital" data-vital="trust"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label">互助</span></span><span class="vital-reading"><strong class="vital-value"></strong></span></span>
-</div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
+</div><div id="intakeHint" role="status" aria-live="polite" hidden></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
 <p id="tutorialScale">每項滿分 100。</p>
 <dl id="tutorialMeanings" aria-label="四項狀態說明">
-  <div><dt>健康</dt><dd>受傷會降低，照護可恢復。</dd></div>
+  <div><dt>健康</dt><dd>受傷或太久沒吃喝都會下降。</dd></div>
   <div><dt>體力</dt><dd>走路消耗，飲食或休息可補回。</dd></div>
   <div><dt>通訊</dt><dd>聯絡家人的能力，充電可提升。</dd></div>
   <div><dt>互助</dt><dd>幫街坊解決困難時會增加。</dd></div>
@@ -2275,9 +2278,9 @@ const QUESTS=[
  ev('register','relief','reg','名字先寫這裡','你走進國小體育館。桌上放著一疊登記表，志工忙得連原子筆都快找不到。',[
  opt('出示證件和紙本聯絡資訊','資料很快核對完成，志工幫你登記聯繫需求。',{trust:8,comm:12},{need:['id','contact'],flag:'registered',rel:{reg:3},extraFlag:'contactPlan'}),opt('出示證件，口頭提供聯絡方式','你完成登記。',{trust:5},{need:['id'],flag:'registered',rel:{reg:2}}),opt('請志工協助確認登記方式','志工依程序協助登記。沒有證件也能求助。',{trust:4,energy:-3},{flag:'registered',rel:{reg:1}})],'救濟站可提供臨時安置及聯繫等協助。沒有證件仍應尋求協助。'),
  ev('water','relief','supply','水桶只剩一半','下一批飲水的車子延遲了。補給站阿姨看著名冊，問你是否需要飲水。',[
- opt('喝自己的飲用水，把配發留給需要的人','你補充水分，阿姨向你道謝。',{energy:14,health:8,trust:6},{need:['water'],use:['water'],rel:{supply:2}}),opt('告知需求，依序領取安全飲水','阿姨安排了安全飲水。',{energy:8,health:5},{rel:{supply:1}}),opt('先休息，等下一批補給','你沒有勉強自己外出尋找來路不明的水。',{energy:-7})],'使用安全飲水；缺水向救濟站反映需求，不喝來源不明的水。',{source:sourceDanas,history:'史實啟發：臺灣颱風、地震可能造成供水與道路中斷。'}),
+ opt('喝自己的飲用水，把配發留給需要的人','你補充水分，阿姨向你道謝。',{energy:14,health:8,trust:6},{intake:['water'],need:['water'],use:['water'],rel:{supply:2}}),opt('告知需求，依序領取安全飲水','輪到你時，阿姨替你倒了一杯水。你喝完才離開。',{energy:8,health:5},{intake:['water'],rel:{supply:1}}),opt('先休息，等下一批補給','你沒有勉強自己外出尋找來路不明的水。',{energy:-7})],'使用安全飲水；缺水向救濟站反映需求，不喝來源不明的水。',{source:sourceDanas,history:'史實啟發：臺灣颱風、地震可能造成供水與道路中斷。'}),
  ev('food','relief','aunt','泡麵富翁','今晚的餐點延遲。林阿姨看著你背包，忍不住問：「你那個泡麵有附熱水嗎？」',[
- opt('吃即食乾糧，留住體力','不用開火就能吃。林阿姨十分羨慕。',{energy:18},{any:['food','snack'],useAny:['food','snack'],rel:{aunt:1}}),opt('在配餐處確認是否有安全熱水','這裡暫時沒有安全煮食條件。你收起泡麵，等待配餐。',{energy:-4},{need:['noodle'],flag:'noodles',rel:{aunt:2}}),opt('等待配餐，和林阿姨聊天','餐點到了，阿姨還把空位留給你。',{energy:7,trust:3},{rel:{aunt:2}})],'優先準備可即食且耐保存的食物，不在不安全的室內煮食。'),
+ opt('吃即食乾糧，留住體力','不用開火就能吃。林阿姨十分羨慕。',{energy:18},{intake:['meal'],any:['food','snack'],useAny:['food','snack'],rel:{aunt:1}}),opt('在配餐處確認是否有安全熱水','這裡暫時沒有安全煮食條件。你收起泡麵，等待配餐。',{energy:-4},{need:['noodle'],flag:'noodles',rel:{aunt:2}}),opt('等待配餐，和林阿姨聊天','餐點到了，阿姨還把空位留給你。',{energy:7,trust:3},{intake:['meal'],rel:{aunt:2}})],'優先準備可即食且耐保存的食物，不在不安全的室內煮食。'),
  ev('medical','relief','nurse','小周的急救桌','小周護理師正處理一位居民的擦傷。她看了看你，問：「你自己有沒有不舒服？」',[
  opt('提供急救包，由護理師接手使用','護理師接過適用用品，幫你確認自身狀況。',{trust:12,health:8},{need:['aid'],use:['aid'],rel:{nurse:3},flag:'helper'}),opt('說明自己的不適，請護理師評估','她依需要安排休息與進一步處理。',{health:12,energy:3},{rel:{nurse:1}}),opt('將自己常備藥與用藥資訊交給護理師確認','她確認你有適當的後續用藥安排，提醒不任意共用處方藥。',{health:8,trust:5},{need:['med'],flag:'medPlan',rel:{nurse:2}}),opt('說明撤離時身體不適，請護理師安排進一步照護','工作人員協助你轉介醫療照護。這是另一條安全的故事路線。',{trust:3},{max:{health:95},flag:'medicalTransfer'})],'傷病應尋求醫護協助；依本人醫囑用藥，不任意分享處方藥。'),
  ev('night','relief','rest','床位旁的機車聲','夜裡外面下雨，或者只是冷氣太強。休息區只剩幾個位置，陳伯正在打瞌睡。',[
@@ -2295,7 +2298,7 @@ const QUESTS=[
  ev('shoe','relief','uncle','鞋子的重要性','陳伯指著腳下，笑說自己差點穿拖鞋就出門。體育館地面濕滑，志工提醒注意腳下。',[
  opt('換上耐走鞋，沿安全通道移動','腳下踏實多了。',{energy:8,health:4},{need:['shoes'],rel:{uncle:2},flag:'shoeSafe'}),opt('沿乾燥通道慢慢走，向志工詢問','你保持安全，不勉強走遠路。',{energy:2},{rel:{uncle:1}})],'避難時穿著合適鞋具，遵循安全通道。',{optional:true}),
  ev('rain','relief','supply','補給車晚到了','雨勢影響運輸，配發時間延後。阿姨拿著新公告，請大家按需求等待。',[
- opt('使用自備食物或點心','你留住體力，晚一點再領取需要的補給。',{energy:14,trust:3},{any:['food','snack'],useAny:['food','snack'],rel:{supply:2}}),opt('告知自己的需求，等候工作人員安排','你沒有自行前往受阻道路。',{energy:4},{rel:{supply:1}})],'災害中補給可能延誤，遵循官方配發與安置安排。',{optional:true,source:sourceDanas}),
+ opt('使用自備食物或點心','你留住體力，晚一點再領取需要的補給。',{energy:14,trust:3},{intake:['meal'],any:['food','snack'],useAny:['food','snack'],rel:{supply:2}}),opt('告知自己的需求，等候工作人員安排','你沒有自行前往受阻道路。',{energy:4},{rel:{supply:1}})],'災害中補給可能延誤，遵循官方配發與安置安排。',{optional:true,source:sourceDanas}),
  ev('auntAfter','relief','aunt','阿姨留的位置','林阿姨終於收到了兒子的消息。她看見你，想起地下室那段時間。',[
  opt('一起交換平安消息，謝謝她','她把自己的後續聯絡方式寫下來，說以後可以互相照應。',{trust:11,comm:8},{relation:{aunt:2},rel:{aunt:2},flag:'auntBond'}),opt('向她道賀，繼續自己的安置程序','她微笑著祝你平安。',{trust:4},{rel:{aunt:1}})],'社區互助及可靠聯絡有助於危機後安置。',{optional:true})
 ];
@@ -2325,7 +2328,7 @@ function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(
 function sampleIDs(loc,n,always=[]){let ids=QUESTS.filter(e=>e.loc===loc&&e.optional&&!always.includes(e.id)).map(e=>e.id);return [...always,...shuffle(ids).slice(0,Math.max(0,n-always.length))]}
 const oldSetMap=base_setMap, oldRender=base_renderUI, oldDrawBase=base_drawBase, oldMove=base_move, oldAdvance=base_advance, oldBag=base_showBag;
 let activeQuest=null;
-function initialRunState(){return {phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null}}
+function initialRunState(){return {intake:{water:0,meal:0},phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:85,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null}}
 function resetState(){stopBroadcast();resetBadgeToast();S=initialRunState();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';dismissPassageCard();setMap('home');renderUI()}
 function addNPCs(arr){for(const n of arr)if(!objects.some(o=>o.id===n.id))objects.push(n)}
 function setMap(m){gameAudio.tuneReceiver(null);gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=2;S.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=3;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);for(const [id,lamp] of Object.entries(gymLanterns))mountStation(id,lamp.x,lamp.y);}resetMotion();bgCache=null;lightCache=null;return}
@@ -2393,7 +2396,69 @@ function showVital(key,reading,tone='normal'){
   if(value.textContent!==text)value.textContent=text;
   if(cell.dataset.tone!==tone)cell.dataset.tone=tone;
 }
+// These intervals balance the 72-hour story and use its simulated clock.
+const intakeRules={
+  water:{warn:4,first:8,every:4,damage:3},
+  meal:{warn:8,first:16,every:8,damage:2}
+};
+function markIntake(...kinds){
+  for(const kind of kinds)S.intake[kind]=S.clock;
+  S.lastIntakeLoss=null;
+}
+function intakeLoss(from,to,last){
+  let loss=0;
+  for(const [kind,rule] of Object.entries(intakeRules)){
+    const ticks=hour=>Math.max(0,1+Math.floor((hour-last[kind]-rule.first)/rule.every));
+    loss+=(ticks(to)-ticks(from))*rule.damage;
+  }
+  return loss;
+}
+function advanceStoryTime(target,{provided=false}={}){
+  const from=S.clock;
+  if(S.phase!=='story'||target<=from)return 0;
+  if(provided){
+    S.clock=target;
+    markIntake('water','meal');
+    return 0;
+  }
+  const health=S.stats.health;
+  let loss=intakeLoss(from,target,S.intake);
+  if(health>0&&loss>=health){
+    for(let hour=from+1;hour<=target;hour++){
+      if(intakeLoss(from,hour,S.intake)>=health){target=hour;break;}
+    }
+    loss=health;
+    S.flags.deathCause='長時間缺少補給，身體沒能撐到下一站。';
+  }
+  S.clock=target;
+  loss=Math.min(loss,health);
+  if(loss>0){
+    changeStats({health:-loss});
+    S.lastIntakeLoss={hour:target,loss};
+    log('H + '+target+'｜飲食不足，健康 −'+loss+'。');
+  }
+  return loss;
+}
+function waitIntakeHint(goal,last=S.intake){
+  const loss=intakeLoss(S.clock,goal,last);
+  return loss?' · 補給不足預估扣 '+loss+' 點健康':'';
+}
+function renderIntakeHint(){
+  const hint=$('intakeHint'),needs=[];
+  if(S.phase==='story'){
+    if(S.clock-S.intake.water>=intakeRules.water.warn)needs.push('口渴');
+    if(S.clock-S.intake.meal>=intakeRules.meal.warn)needs.push('肚子餓');
+  }
+  hint.hidden=needs.length===0;
+  if(hint.hidden)return;
+  const recent=S.lastIntakeLoss;
+  const cost=recent?.hour===S.clock?'（健康 −'+recent.loss+'）':'';
+  const canWait=mode==='basement'&&S.clock<10||mode==='relief'&&S.clock<70;
+  const message=needs.join('、')+cost+(canWait?' · 可用背包補充，或等候時領取配給。':' · 可打開背包補充。');
+  if(hint.textContent!==message)hint.textContent=message;
+}
 function renderPlayerStatus(){
+  renderIntakeHint();
   statusStrip.hidden=S.phase==='end';
   if(statusStrip.hidden)return;
   const {health,energy,comm,trust}=S.stats;
@@ -2476,7 +2541,7 @@ function paintCommunitySupply(o){
   if(sprite.complete&&sprite.naturalWidth)ctx.drawImage(sprite,x+4,y-2,24,24);
 }
 
-function moveScene(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);S.clock=Math.max(S.clock,clock);S.route.push(LOC[m]);setMap(m);placeCommunitySupply(m);renderUI();sceneTransition(LOC[m],`H + ${String(S.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`);if(m==='relief'){log('體育館只開著入口的備用燈。三座提燈分別掛在登記桌、休息區和東側連廊。');toast('入口有燈。登記桌、床位和連廊還暗著。');}if(m==='basement'){incidentState().next=performance.now()+3200;if(S.landingDelay?.signal){const line=S.landingDelay.signal==='whistle'?'陳伯把哨聲聽得很清楚。「剛才我數了兩次，這下三個人都到了。」':S.landingDelay.signal==='flash'?'許志工指著樓層牌。「剛才那束光一照，我就知道你們在哪了。」':'值班員在三個名字旁畫了勾。「剛才回喊的，就是你吧？」';log(line);toast(line);}else{log('H + 02｜B1 頂燈仍未恢復。許志工已點亮營燈，在長椅旁引導居民就座。');toast('長椅旁亮著幾盞營燈。許志工招呼居民坐下。')}}}
+function moveScene(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);advanceStoryTime(clock);if(S.stats.health<=0){end(true);return}S.route.push(LOC[m]);setMap(m);placeCommunitySupply(m);renderUI();sceneTransition(LOC[m],`H + ${String(S.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`);if(m==='relief'){log('體育館只開著入口的備用燈。三座提燈分別掛在登記桌、休息區和東側連廊。');toast('入口有燈。登記桌、床位和連廊還暗著。');}if(m==='basement'){incidentState().next=performance.now()+3200;if(S.landingDelay?.signal){const line=S.landingDelay.signal==='whistle'?'陳伯把哨聲聽得很清楚。「剛才我數了兩次，這下三個人都到了。」':S.landingDelay.signal==='flash'?'許志工指著樓層牌。「剛才那束光一照，我就知道你們在哪了。」':'值班員在三個名字旁畫了勾。「剛才回喊的，就是你吧？」';log(line);toast(line);}else{log('H + 02｜B1 頂燈仍未恢復。許志工已點亮營燈，在長椅旁引導居民就座。');toast('長椅旁亮著幾盞營燈。許志工招呼居民坐下。')}}}
 function remainingHomeCopies(k){
   return Math.max(0,S.packed.filter(item=>item===k).length-(S.spent[k]||0)-(S.setAsideHome?.[k]||0));
 }
@@ -2525,6 +2590,7 @@ function showLandingDelay(){
     const k=button.dataset.landing,method=methods[k];
     if(modalType!=='landingDelay'||!offered.includes(k)||((k!=='wait'&&k!=='call')&&!hasHomeItem(k)))return;
     const gear=k!=='call'&&k!=='wait';if(gear)recordItem(k,'受困的樓梯平台',!!method.consume);
+    if(k==='water')markIntake('water');
     changeStats(method.stat);
     S.decisions.push({title:'樓梯平台受阻',choice:method.text,result:method.line,items:gear?[k]:[]});
     if(signal){incident.signal=k;incident.signalLine=method.line;incident.phase='shelter';showLandingDelay();return;}
@@ -2563,8 +2629,8 @@ function crossStairs(choice){if(mode!=='stairs'||S.flags.stairCrossed)return;let
  if(shoes){recordItem('shoes','樓梯撤離');if(choice==='rush')damage=Math.max(0,damage-10)}changeStats({health:-damage,energy:delta});S.flags.stairCrossed=true;S.decisions.push({title:'樓梯斷電',choice:choice==='flash'?'手電筒照明':choice==='wait'?'等待協助':'摸黑奔跑',result,items:choice==='flash'?['flash']:[],fact:'照明不足時避免冒險移動，遵循現場指引。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();moveScene('basement',2);
 }
 function waitGoal(){return mode==='basement'?10:S.clock<36?36:70}
-function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=waitGear();let situation=isBas?'許志工把營燈放在長椅旁。地下室有些悶，大家坐著等廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'工作人員正在測試備用照明，安排大家輪流休息。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室等候區':'體育館休息區'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p>${noteAtEvent({title:'等候通知',fact:'有傷病應儘早向現場醫療及救災人員反映。',source:sourceMnd})}<div class="choices">${w||f?`<button class="choice" data-wait="self"><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')}</span></button>`:''}<button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>等候配發會消耗體力</span></button>${gear&&!S.flags.stairInjury?`<button class="choice" data-wait="gear"><strong>使用${ITEMS[gear].n}休息</strong><span>保留飲食，消耗少量體力</span></button>`:''}<button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
-function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=waitGear();if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){recordItem('water','長時間等候',true);items.push('water')}if(f){recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='你在現場安排下休息，有需要時得到安全飲水與照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}if(!isBas&&lanternLit('crankLamp')&&choice!=='ignore'){changeStats({energy:4});result+=' 床腳亮著一盞燈。你放好水杯，踏實睡了一會。';}S.clock=goal;S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
+function waitScene(){if(!['basement','relief'].includes(mode)||S.phase!=='story')return;let m=mode,goal=waitGoal();let hours=Math.max(0,goal-S.clock);if(!hours){toast('已收到下一階段通知，可前往出口。');return}let isBas=m==='basement',w=has('water'),f=has('food')?'food':has('snack')?'snack':null,gear=waitGear();let situation=isBas?'許志工把營燈放在長椅旁。地下室有些悶，大家坐著等廣播。':S.scenario==='rain'?'雨勢使補給延遲，休息區冷了下來。':S.scenario==='network'?'網路斷斷續續，大家正在等候下一次公告。':'工作人員正在測試備用照明，安排大家輪流休息。';openDialog(`<div class="eyebrow">H + ${S.clock} → ${goal}</div><h2 id="dialogTitle">${isBas?'地下室等候區':'體育館休息區'}</h2><p>${situation} ${S.flags.stairInjury?'你的傷勢尚未處理，請先尋求醫療協助。':''}</p>${noteAtEvent({title:'等候通知',fact:'有傷病應儘早向現場醫療及救災人員反映。',source:sourceMnd})}<div class="choices">${w||f?`<button class="choice" data-wait="self"><strong>使用自備飲食，在安全區休息</strong><span>${[w?'飲用水':'',f?ITEMS[f].n:''].filter(Boolean).join('、')}${waitIntakeHint(goal,{water:w?S.clock:S.intake.water,meal:f?S.clock:S.intake.meal})}</span></button>`:''}<button class="choice" data-wait="support"><strong>依現場安排休息，反映飲水與醫療需求</strong><span>等候期間會領水、用餐並接受所需照護</span></button>${gear&&!S.flags.stairInjury?`<button class="choice" data-wait="gear"><strong>使用${ITEMS[gear].n}休息</strong><span>保留飲食，消耗少量體力${waitIntakeHint(goal)}</span></button>`:''}<button class="choice danger-choice" data-wait="ignore"><strong>不休息也不反映身體不適，硬撐到通知</strong><span>可能讓疲勞或傷勢惡化${waitIntakeHint(goal)}</span></button></div><div class="foot"><button data-action="close">取消</button></div>`,'npc')}
+function resolveWait(choice){if(S.phase!=='story'||!['basement','relief'].includes(mode)||S.clock>=(mode==='basement'?10:70))return;let isBas=mode==='basement',goal=waitGoal(),items=[],result='',hours=goal-S.clock,gear=waitGear();if(choice==='self'){let water=has('water'),f=has('food')?'food':has('snack')?'snack':null;if(!water&&!f)return;if(water){markIntake('water');recordItem('water','長時間等候',true);items.push('water')}if(f){markIntake('meal');recordItem(f,'長時間等候',true);items.push(f)}changeStats({energy:water&&f?12:1,health:S.flags.stairInjury?-12:3,comm:-5});result='你使用自備物資休息，留下一點體力。';}else if(choice==='gear'){if(!has(gear)||S.flags.stairInjury)return;recordItem(gear,'等候期間的突發狀況');items.push(gear);changeStats({energy:-4,health:2,comm:gear==='radio'?1:-3,trust:3});result='你的'+ITEMS[gear].n+'在這段等待派上用場。';}else if(choice==='support'){changeStats({energy:isBas?-9:-(S.scenario==='rain'?15:11),health:S.flags.stairInjury?24:2,comm:-5,trust:2});S.flags.stairInjury=false;result='等候期間，你定時領取飲水和餐食，也接受所需的照護。';}else{S.flags.riskCount=(S.flags.riskCount||0)+1;changeStats({energy:isBas?-21:-36,health:S.flags.stairInjury?(isBas?-34:-65):(isBas?-8:(S.stats.energy<35?-43:-25)),comm:-8});result='長時間疲勞與未處理的傷勢讓你的狀況惡化。';if(S.stats.health<=0)S.flags.deathCause='長時間忽視身體不適，未及時尋求照護。';}if(!isBas&&lanternLit('crankLamp')&&choice!=='ignore'){changeStats({energy:4});result+=' 床腳亮著一盞燈。你放好水杯，踏實睡了一會。';}const intakeDamage=advanceStoryTime(goal,{provided:choice==='support'});if(intakeDamage)result+=' 飲食不足，健康 −'+intakeDamage+'。';S.decisions.push({title:'等候通知',choice:choice==='self'?'使用飲食':choice==='gear'?'使用'+ITEMS[gear].n:choice==='support'?'接受現場安排':'忽視不適',result,items,fact:'有傷病應儘早向現場醫療及救災人員反映。'});log(result);if(S.stats.health<=0){end(true);return}closeDialog();renderUI();toast(S.clock>=(isBas?10:70)?'收到正式通知，可以前往出口。':'時間已推進。你可繼續探索或休息。')}
 
 function interactObject(o,ordinary=false){if(!o)return;if(handleRequestObject(o,ordinary))return;if(o.kind==='communitySupply'){collectCommunitySupply(o);return}if(S.phase==='story'&&near(o)&&Object.hasOwn(CHARACTERS,o.id))recordResidentMeeting(o.id);if(o.kind==='station'){if(!near(o))return;if(o.id==='hallPlan')openHallPlan();else if(Object.hasOwn(gymLanterns,o.id))openGymLantern(o.id);else openFieldGame(o.id);return}if(o.kind==='incident'){incidentInteract(o);return}if(o.kind){openPortal(o);return}if(S.phase==='prep'||S.phase==='tutorial'){pickup(o);return}if(S.phase==='story'){if(mode==='final'){epilogue(o);return}if(RESIDENT_VISITS[mode]?.id===o.id){
       if(S.world?.visit?.plan?.id===o.id){
@@ -2676,7 +2742,7 @@ const QUEST_DIALOGUE = {
     opening: '這箱水我數了兩次，下一車還沒到。你也要領水嗎？',
     turns: [
       ['我自己的水還夠，先喝這瓶。這份留給需要的人。', '好，我照實記。你要是喝完了，再來跟我講。'],
-      ['我需要水，麻煩幫我登記，我照順序領。', '記好了。輪到你的時候我會叫你，喝完再慢慢走。'],
+      ['我需要水，麻煩幫我登記，我照順序領。', '輪到你了，這杯給你。喝完再慢慢走。'],
       ['我先在這邊休息，等下一批水到了再來問。', '行，休息的那排聽得到通知。等車到了我會跟大家說。']
     ]
   },
@@ -2685,7 +2751,7 @@ const QUEST_DIALOGUE = {
     turns: [
       ['我包裡有打開就能吃的，先吃一點。', '真羨慕。今天不用等熱水的那個人，就是最會點餐的人。'],
       ['我帶了泡麵。我先去配餐處問，有沒有能用的熱水。', '問回來了？那就先放著吧。來，跟我一起等配餐。'],
-      ['我也等配餐。阿姨，我坐這裡聽你講便當店的事，好嗎？', '坐！我留的就是這個位子。等飯送來再繼續講。']
+      ['我也等配餐。阿姨，我坐這裡聽你講便當店的事，好嗎？', '坐！你的餐也到了，邊吃邊說。']
     ]
   },
   medical: {
@@ -3155,10 +3221,13 @@ function choose(i,paperFinished=false){let e=activeQuest,o=e?.options[i];if(!e||
 if(!paperFinished && e.id==='sharedGame' && (i===0||i===2)){
   startPaperGame(i===0?'route':'pairs',e,i);return;
 }
-playCue('decision');changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;if(e.id==='medical'||e.id==='nurseShift')S.flags.stairInjury=false;S.done.push(e.id);recordResidentMemory(e,i);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}let delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;if(delta){let cost=e.loc==='basement'?3:6;cost+=(capacity()>=10?2:0);if(S.scenario==='rain'&&e.loc==='relief')cost+=1;changeStats({energy:-cost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});if(S.stats.energy<18)changeStats({health:-5});}S.clock=Math.max(S.clock,Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));S.decisions.push({id:e.id,title:e.title,choice:o.t,result:o.r,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects:o.d,rel:o.rel});log(`${e.title}｜${o.t}`);S.lastResult=o.r;const chips=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k)?.n||k} ${v>0?'+':''}${v}</span>`).join('')+Object.entries(o.rel||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${PERSON[k]?.[0]} ${v>0?'+':''}${v} 關係</span>`).join('')+(keysUsed.length?`<span class="chip">使用：${[...new Set(keysUsed)].map(k=>ITEMS[k].n).join('、')}</span>`:'');activeQuest=null;finishQuestTalk(e,exchange,chips,S.clock-startHour);renderUI()}
+playCue('decision');if(o.intake)markIntake(...o.intake);changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;if(e.id==='medical'||e.id==='nurseShift')S.flags.stairInjury=false;S.done.push(e.id);recordResidentMemory(e,i);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}let delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;if(delta){let cost=e.loc==='basement'?3:6;cost+=(capacity()>=10?2:0);if(S.scenario==='rain'&&e.loc==='relief')cost+=1;changeStats({energy:-cost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});if(S.stats.energy<18)changeStats({health:-5});}const intakeDamage=advanceStoryTime(Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));S.decisions.push({id:e.id,title:e.title,choice:o.t,result:o.r,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects:o.d,rel:o.rel});log(`${e.title}｜${o.t}`);S.lastResult=o.r;const chips=Object.entries(o.d||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${stages.find(s=>s.k===k)?.n||k} ${v>0?'+':''}${v}</span>`).join('')+Object.entries(o.rel||{}).map(([k,v])=>`<span class="chip ${v<0?'bad':''}">${PERSON[k]?.[0]} ${v>0?'+':''}${v} 關係</span>`).join('')+(keysUsed.length?`<span class="chip">使用：${[...new Set(keysUsed)].map(k=>ITEMS[k].n).join('、')}</span>`:'');activeQuest=null;
+if(intakeDamage&&S.stats.health<=0){end(true);return}
+const intakeChip=intakeDamage?'<span class="chip bad">飲食不足 · 健康 −'+intakeDamage+'</span>':'';
+finishQuestTalk(e,exchange,chips+intakeChip,S.clock-startHour);renderUI()}
 
 function showBag(i){if(!phoneLayout.matches && S.bag[i])playCue('bag');if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&(k!=='power'||hasChoiceGear({need:['power','cable'],once:'charge'}));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 負重單位 · 已使用 ${S.used[k]?.length||0} 次</p></div></div>${use?noteAtEvent({title:'自主使用物品',fact:'依自身需求合理使用物資。',source:sourceBag}):''}<div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${needsPrizeRoom()?`<button type="button" data-prize-set-aside="${i}" data-item="${k}">放下這件物品（空出 ${ITEMS[k].w} 格）</button>`:''}${use?`<button class="primary" data-use="${i}">${k==='power'?'充電':'使用'}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
-function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!hasChoiceGear({need:['power','cable'],once:'charge'}))return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true);changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
+function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!hasChoiceGear({need:['power','cable'],once:'charge'}))return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true);if(k==='water')markIntake('water');else if(k==='food'||k==='snack')markIntake('meal');changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
 function epilogue(o){let line=characterAftermath(o.id);visitResident(o,line,true);if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
 // The paper games pause the world in the ordinary dialogue overlay.
 const paperLayouts = [
@@ -3652,53 +3721,58 @@ function openGymLantern(id){
   const spec=gymLanterns[id],liveLabel=()=>'電池提燈 · '+lanternCount()+'／3 盞已亮';
   openDialog('<article class="field-game lamp-shift"><header><small data-lamp-count></small><h2 id="dialogTitle">'+spec.label+'的提燈</h2></header>'+
     '<p data-lamp-story></p><canvas width="208" height="65" aria-hidden="true"></canvas>'+
-    '<div data-lamp-work><p class="lamp-help"></p>'+
+    '<div data-lamp-work><p class="lamp-help" id="lampTimingHelp"></p>'+
     '<div class="lamp-meter" aria-hidden="true"><span data-lamp-target></span><i data-lamp-marker></i></div>'+
     '<p class="lamp-position" data-lamp-position></p>'+
-    '<div class="lamp-buttons"><button type="button" class="primary" data-lamp-tap>掛好點亮</button><button type="button" data-lamp-step hidden>前進一格</button>'+
-    '<button type="button" data-lamp-mode aria-pressed="false">逐格對位</button></div></div>'+
+    '<div class="lamp-buttons"><button type="button" class="primary" data-lamp-tap aria-describedby="lampTimingHelp">掛上提燈</button></div></div>'+
     '<p class="fixture-feedback" role="status" data-lamp-status></p><div class="fixture-foot"><button type="button" data-fixture-leave>回到體育館</button></div></article>','sceneFixture');
   const panel=$('dialog').querySelector('.lamp-shift');
   const el=s=>panel.querySelector(s),canvas=el('canvas'),marker=el('[data-lamp-marker]'),zone=el('[data-lamp-target]');
-  const feedback=el('[data-lamp-status]'),align=el('[data-lamp-tap]'),manualButton=el('[data-lamp-mode]'),step=el('[data-lamp-step]');
+  const feedback=el('[data-lamp-status]'),align=el('[data-lamp-tap]'),hint=el('[data-lamp-position]');
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let manual=motion.matches,frameId=0,phase=0,started=performance.now(),position=0;
-  let stage=0;
-  const center=()=>stage===0?spec.hook:100-spec.hook;
-  const width=()=>stage===0?spec.width:spec.width-5;
-  const within=p=>Math.abs(p-center())<=width()/2;
-  function setTarget(){
-    zone.style.left=(center()-width()/2)+'%';zone.style.width=width()+'%';
-    panel.dataset.lampStage=String(stage+1);align.textContent=stage?'扣緊燈扣':'掛上提燈';
-  }
-  function renderAt(p){
-    position=p;marker.style.left=p+'%';
-    const ready=within(p);
-    panel.dataset.aligned=ready?'yes':'no';
-    const words=ready?(stage?'燈扣對正了。':'燈耳對正了。'):(p<center()?'白線在金色區左側。':'白線在金色區右側。');
-    const hint=el('[data-lamp-position]');if(hint.textContent!==words)hint.textContent=words;
-    paintHangingLamp(canvas,spec,stage?spec.hook:p,false);
-    if(stage){
-      const g=canvas.getContext('2d'),x=Math.round(19+1.7*spec.hook);
-      g.fillStyle='#ebce88';g.fillRect(x-4,15,4,3);g.fillStyle='#c9d9cb';g.fillRect(x-10+Math.round(p/12),18,9,2);
-    }
-  }
-  function updateSwing(now){
-    const t=manual?phase:((now-started)/(stage?spec.period*.91:spec.period))%1;
-    renderAt(100*(1-Math.cos(2*Math.PI*t))/2);
+  let stage=0,frameId=0,started=0,lastAttempt=-1,lastCue=-1;
+  function beatAt(now){
+    const elapsed=Math.max(0,now-started)/(spec.period*(stage ? .30 : 1/3));
+    const number=Math.floor(elapsed),phase=elapsed-number;
+    const center=stage?100-spec.hook:spec.hook, width=stage?spec.width-5:spec.width;
+    const reverse=number%2===1;
+    const progress=reverse?1-phase:phase;
+    // Both swing directions cross the hook halfway through their beat.
+    const lead=.5-width/200,end=1-lead,low=center-width/2,high=center+width/2;
+    let position;
+    if(progress<lead)position=low*progress/lead;
+    else if(progress>end)position=high+(100-high)*(progress-end)/lead;
+    else position=low+width*(progress-lead)/(end-lead);
+    return {number,position,aligned:progress>=lead&&progress<=end};
   }
   function tick(now){
-    if(manual||lanternLit(id)||!panel.isConnected)return;
-    updateSwing(now);frameId=requestAnimationFrame(tick);
+    if(!panel.isConnected||lanternLit(id))return;
+    const beat=beatAt(now),ready=beat.aligned&&lastAttempt!==beat.number;
+    panel.dataset.aligned=ready?'yes':'no';
+    const words=ready?'現在！':lastAttempt===beat.number?'錯過了，等下一拍。':'等下一拍……';
+    if(hint.textContent!==words)hint.textContent=words;
+    if(ready&&lastCue!==beat.number){
+      lastCue=beat.number;
+      if(!document.hidden)playCue('count');
+    }
+    if(!motion.matches){
+      marker.style.left=beat.position+'%';
+      paintHangingLamp(canvas,spec,stage?spec.hook:beat.position,false);
+      if(stage){
+        const g=canvas.getContext('2d'),x=Math.round(19+1.7*spec.hook);
+        g.fillStyle='#ebce88';g.fillRect(x-4,15,4,3);g.fillStyle='#c9d9cb';g.fillRect(x-10+Math.round(beat.position/12),18,9,2);
+      }
+    }
+    frameId=requestAnimationFrame(tick);
   }
-  function changeMode(){
-    cancelAnimationFrame(frameId);step.hidden=!manual;
-    setTarget();
-    el('.lamp-help').textContent=(stage?'2／2　燈已掛上。等金屬扣對齊，再扣緊。':'1／2　風正吹動燈耳。等白線進入金色區，掛上提燈。')+(manual?' 點「前進一格」移動白線。':'');
-    manualButton.setAttribute('aria-pressed',String(manual));
-    started=performance.now();phase=0;
-    updateSwing(started);
-    if(!manual)frameId=requestAnimationFrame(tick);
+  function startBeat(){
+    cancelAnimationFrame(frameId);
+    const center=stage?100-spec.hook:spec.hook,width=stage?spec.width-5:spec.width;
+    zone.style.left=(center-width/2)+'%';zone.style.width=width+'%';
+    panel.dataset.lampStage=String(stage+1);align.textContent=stage?'扣緊燈扣':'掛上提燈';
+    el('.lamp-help').textContent=(stage?'2／2　扣緊燈扣。':'1／2　掛上提燈。')+'看到「現在！」或聽到節拍聲時按一下。';
+    paintHangingLamp(canvas,spec,stage?spec.hook:0,false);
+    lastAttempt=-1;lastCue=-1;started=performance.now();tick(started);
   }
   function litView(receipt=''){
     cancelAnimationFrame(frameId);el('[data-lamp-work]').hidden=true;
@@ -3707,10 +3781,11 @@ function openGymLantern(id){
     feedback.textContent=[lanternCount()===3?'三盞燈都亮了。入口到登記桌，一路都看得見。':'',receipt].filter(Boolean).join(' ');
     paintHangingLamp(canvas,spec,spec.hook,true);
   }
-  function hang(aligned){
-    if(lanternLit(id)||!panel.isConnected)return;
-    if(!aligned){feedback.textContent=stage?'扣環滑開了。燈還掛著，再試一次。':'燈耳錯開了。等它再擺回來。';return;}
-    if(!stage){stage=1;playCue('step');feedback.textContent='燈掛住了。';changeMode();return;}
+  function hang(beat){
+    if(lanternLit(id)||!panel.isConnected||beat.number===lastAttempt)return;
+    lastAttempt=beat.number;
+    if(!beat.aligned){feedback.textContent=stage?'扣環滑開了。燈還掛著，再試一次。':'燈耳錯開了。等它再擺回來。';return;}
+    if(!stage){stage=1;playCue('step');feedback.textContent='燈掛住了。';startBeat();return;}
     (S.gymLights??={})[id]=true;
     if(id==='crankLamp')S.flags.gymLampLit=true;
     let receipt=applyActivityEffects({trust:2});
@@ -3723,12 +3798,10 @@ function openGymLantern(id){
     playCue('pickup');litView(receipt);el('[data-fixture-leave]').focus({preventScroll:true});
   }
   el('[data-lamp-count]').textContent=liveLabel();el('[data-lamp-story]').textContent=spec.before;
-  manualButton.onclick=()=>{manual=!manual;changeMode();feedback.textContent='';};
-  step.onclick=()=>{if(manual){phase=(phase+1/40)%1;updateSwing(performance.now());feedback.textContent=el('[data-lamp-position]').textContent;}};
   // A tap is aimed on contact. Commit only after an uncancelled click.
   let press=null;
   align.onpointerdown=e=>{
-    if(e.isPrimary&&e.button===0)press={id:e.pointerId,aligned:within(position)};
+    if(e.isPrimary&&e.button===0)press={id:e.pointerId,stage,beat:beatAt(performance.now())};
   };
   align.onpointercancel=e=>{if(press?.id===e.pointerId)press=null;};
   align.onpointerup=e=>{
@@ -3738,11 +3811,17 @@ function openGymLantern(id){
   };
   align.onclick=e=>{
     const sample=press;press=null;
-    if(e.detail===0)hang(within(position)); // Keyboard and assistive activation.
-    else if(sample)hang(sample.aligned);
+    if(e.detail===0)hang(beatAt(performance.now())); // Assistive activation.
+    else if(sample&&sample.stage===stage)hang(sample.beat);
+  };
+  align.onkeydown=e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    e.preventDefault();
+    if(!e.repeat)hang(beatAt(performance.now()));
   };
   el('[data-fixture-leave]').onclick=closeSceneFixture;
-  if(lanternLit(id))litView();else changeMode();
+  if(lanternLit(id))litView();
+  else {startBeat();align.focus({preventScroll:true});}
 }
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&modalType==='sceneFixture'){e.preventDefault();closeSceneFixture();}
@@ -4375,7 +4454,7 @@ function escapeReportText(value){
 
 function end(failed){S.phase='end';let name;let rel=S.relations, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天'}else if(failed){name='下一站：醫療照護'}else if(S.stats.health<30){name='下一站：醫療照護'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭'}else if(flags.late){name='晚了幾秒'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人'}else if(flags.family){name='我回來了'}else if(flags.noodles){name='泡麵富翁'}else if(S.stats.comm<15){name='永遠的離線'}else if(S.packed.length<=3&&!S.late){name='極簡生存者'}else{name='平安度過'}S.outcome=name;playCue(failed||S.stats.health<30?'loss':'ending');let unlocked=[];try{const saved=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');unlocked=Array.isArray(saved)?saved.filter(n=>typeof n==='string'):[];if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();showEndReport(name,unlocked)}
 function intro(){openDialog(`<div class="intro-art">${[44,78,60,90,47,67,53].map(h=>`<div class="building" style="height:${h}%"></div>`).join('')}</div><div class="eyebrow">台灣 · 某個星期五 · 19:42</div><h1 id="dialogTitle">撤離倒數：72小時</h1><p>晚飯前，周管理員讓你簽收包裹。住戶簿折了一角，鉛筆短得快捏不住。你答應明天替他帶一枝。碗還沒收，書桌上的手機就亮了。</p>${phoneLayout.matches?'<p class="touch-intro"><strong>點地板移動，點物資拾取。</strong></p>':''}<div class="mission">60 秒內裝好背包，到大門撤離。</div><p class="caption">倒數為遊戲演練。平時備好避難包，聽到正式警報應立即避難。</p><label class="intro-audio"><input type="checkbox" id="introAudio" ${gameAudio.prefs.muted?'':'checked'}> 遊戲聲音</label><div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">開始教學</button></div>`,'intro')}
-function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points">${phoneLayout.matches?'<li>點地板移動，點道具拾取，點居民交談。</li><li>拖曳查看附近。點小地圖看整層，青色是你，金色是目標。</li>':'<li>方向鍵或 WASD 移動，E 互動。也可點地板或目標。</li>'}<li>整備限時 60 秒，背包越重走得越慢。開啟選單仍會倒數。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>物資和交情會開啟新選項。冒險行動可能受傷或喪命。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
+function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points">${phoneLayout.matches?'<li>點地板移動，點道具拾取，點居民交談。</li><li>拖曳查看附近。點小地圖看整層，青色是你，金色是目標。</li>':'<li>方向鍵或 WASD 移動，E 互動。也可點地板或目標。</li>'}<li>整備限時 60 秒，背包越重走得越慢。開啟選單仍會倒數。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>連續 8 遊戲小時沒喝水，或 16 遊戲小時沒吃東西，健康會下降。可從背包吃喝，或在等候時領水、用餐。</li><li>物資和交情會開啟新選項。冒險行動可能受傷或喪命。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
 
 
 const NPC_IDLE={manager:'「我以前送信，現在送包裹。怎麼退休了還是在幫大家找東西。」',uncle:'「這棟樓我住了三十年，閉著眼睛都知道哪扇門是誰家。今天可不能閉著眼走。」',aunt:'「我兒子總說我想太多。其實我只是想知道他吃飯了沒有。」',kid:'「我把今天的事都畫下來，媽媽看到就會知道我在這裡。」',gamer:'「現實副本沒有存檔點。希望下一關可以有熱水。」',volunteer:'「先照顧好自己。等我換班，也想打個電話回家。」',nurse:'「你不用忍著不舒服。有需要就告訴我，這不是比誰能撐。」',supply:'「每一批物資都在登記。先說你的需求，不用不好意思。」',reg:'「我先記下聯絡方式；不必因為證件沒帶就不敢來。」',notice:'公告上的時間正在更新。',rest:'休息區有居民坐著等候。'};
@@ -4423,7 +4502,7 @@ const extra=[
  opt('陪他看看淡水相片','他說那天河風很大，太太還嫌他拍照太慢。',{energy:3},{rel:{uncle:1}})],'預備緊急聯絡資訊，個資交由正式服務人員處理。',{optional:true,after:['unclePhoto']}),
  ev('auntRecipe','relief','aunt','不加蔥的那一份',()=>sf('auntReconcile')?'林阿姨把寫好的話讀了一遍：「這次不問吃飯了。我寫：對不起，等你平安再慢慢說。」她忽然想起兒子不吃蔥，忍不住笑了。':'她把便當盒當寫字板，在紙上寫「等你平安」。她說自己習慣把關心變成命令，想換一種方式。',[
  opt('陪她把簡短訊息交給聯絡服務桌','她沒有再加一長串叮嚀。「這次就這樣，等他方便再回。」',{trust:6,energy:-2},{rel:{aunt:3},flag:'auntRecipe'}),
- opt('分享一份點心，聽她講便當店的趣事','她笑說等安置完成，要請你吃不用加熱的特製便當。',{energy:3,trust:5},{need:['snack'],use:['snack'],rel:{aunt:2},flag:'auntRecipe'}),
+ opt('分享一份點心，聽她講便當店的趣事','她笑說等安置完成，要請你吃不用加熱的特製便當。',{energy:3,trust:5},{intake:['meal'],need:['snack'],use:['snack'],rel:{aunt:2},flag:'auntRecipe'}),
  opt('讓她自己決定何時送出訊息','她把紙妥善收好，說稍後自己去。',{}, {rel:{aunt:1}})],'尊重當事人意願，透過可靠管道聯絡。',{optional:true,after:['auntSon']}),
  ev('kidPostcard','relief','kid','熊熊也要有名字',()=>sf('kidDrawing')?'小晴在畫紙背面添了志工背心、集合點和熊熊名牌。「我不是迷路，我在等媽媽。」':'小晴想做一張給家人的明信片。「如果媽媽看到，會不會知道我今天也有勇敢一下下？」',[
  opt('一起完成畫紙，交給照顧她的志工','她畫了一顆大星星，說以後要記得集合點。',{trust:7,energy:-2},{rel:{kid:3},flag:'kidPostcard'}),
@@ -4436,7 +4515,7 @@ const extra=[
  ev('volunteerRelay','relief','volunteer','名冊最後一格',()=>sf('volunteerBond')?'許志工在自己的聯絡欄填上家人的姓名。「剛才你提醒我，我才想起我也可以請人幫忙。」':'值班單背面還寫著「回家打電話」。許志工把新的工作留給接班同事，而不是全接下來。',[
  opt('讓接班同事協助，她去辦理家庭聯繫','她終於填了自己的聯絡需求。「謝謝你沒叫我再多撐一下。」',{trust:6},{rel:{volunteer:3},flag:'volunteerRelay'}),
  opt('依現場分工轉告已確認的服務資訊','她交代適合你做的簡單工作，你們沒有越過安全範圍。',{trust:8,energy:-5},{min:{energy:35,health:45},rel:{volunteer:2},flag:'volunteerRelay'}),
- opt('照顧自己的飲食與休息','她鬆一口氣：「這樣就很好。」',{energy:3},{rel:{volunteer:1}})],'依分工在安全範圍互助，不自行救援。',{optional:true,after:['volunteerLetter']}),
+ opt('照顧自己的飲食與休息','你在休息區喝了水，也吃了配餐。她鬆一口氣：「這樣就很好。」',{energy:3},{intake:['water','meal'],rel:{volunteer:1}})],'依分工在安全範圍互助，不自行救援。',{optional:true,after:['volunteerLetter']}),
  ev('nurseCake','relief','nurse','沒吹熄的生日蠟燭',()=>sf('nurseTrust')?'小周把先前的照護紀錄交給同事，拿出生日卡。「我爸會問我有沒有吃飯，跟我問你的一模一樣。」':'完成交班的小周才發現父親的未讀訊息。她拿出生日卡，想等有空時報平安。',[
  opt('讓她安心交班，自己依照照護安排休息','她在卡片上補了「等我平安回家再一起吃蛋糕」。',{health:5,trust:4},{rel:{nurse:3},flag:'nurseCake'}),
  opt('自己仍有不適，請接班醫護協助評估','接班醫護確認你的狀況，小周放心離開工作桌。',{health:12,energy:4},{rel:{nurse:2},flag:'nurseCake'}),
@@ -4896,7 +4975,10 @@ $('dialog').addEventListener('click',event=>{
   if(action!=='match')return;
   const equipped=state.route==='equipped';
   state.byLamp=!glasses&&lanternLit('rosterLamp');
-  if(!equipped&&!state.byLamp)S.clock=Math.min(mode==='basement'?10:70,S.clock+1);
+  if(!equipped&&!state.byLamp){
+    advanceStoryTime(Math.min(mode==='basement'?10:70,S.clock+1));
+    if(S.stats.health<=0){end(true);return}
+  }
   setRequestStage(spec,'report');renderUI();
   const answer=glasses?'核對過了，就是這個。輪到你領的時候，下一班值班人員都已經到了。':equipped?'服務桌就在圖上這裡。你趕上了！她姊姊正要換班，親口請你跟妹妹說：「西邊那張椅子留給你。」':state.byLamp?'志工用桌燈讀出她姊姊剛留下的字：「靠窗那張留給我。」你趕得及在換班前帶話。':'下一班志工帶回她姊姊的回訊：「靠窗那張留給我，我等一下就到。」';
   requestTalk(spec,glasses?'volunteer':(equipped?'reg':'volunteer'),answer,[],glasses?'是這道補線。':'她們約在西側長椅。','',glasses?'把袋子帶回去':'回去轉達');
@@ -5043,7 +5125,7 @@ function worldWander(w,now){let movers=objects.filter(o=>o.npc&&!o.kind&&(worldM
 function worldSync(){let el=$('worldActivity');if(!el)return;el.hidden=S.phase!=='story';if(el.hidden)return;let w=S.world,stage=worldStage(),note=w?.bubble&&S.flags['heard_'+w.bubble.t.id]?w.bubble.t.note:'';const task=requestObjective(),canLeave=mode==='basement'&&S.clock>=10||mode==='relief'&&S.clock>=70;let next=task?(canLeave?stage+'｜':'')+task:stage+(note?'｜'+note:'');if(el.textContent!==next)el.textContent=next;let o=nearest(),b=$('interact');b.disabled=!o;if(phoneLayout.matches)syncStoryTouch(o);let hint=o?(phoneLayout.matches?'點「'+o.n+'」互動':'E｜與「'+o.n+'」互動'):mode==='basement'?'可在此等候解除警報。':mode==='relief'?'可休息至下一次安置通知。':mode==='final'?'可向居民道別，或到東南點名桌翻開手帳。':'沿指示前往樓梯或出口。';if($('hint').textContent!==hint)$('hint').textContent=hint}
 function worldTick(now){if(!S||S.phase!=='story'){showResidentOffer(false);if($('worldActivity'))$('worldActivity').hidden=true;return}if(!S.world||S.world.objects!==objects)worldInit(now);let w=S.world,dt=Math.max(0,Math.min(500,now-w.last));w.last=now;if(!$('overlay').hidden||document.hidden||$('touchDrawer').open){showResidentOffer(false);if(w.visit)w.visit.expires+=dt;w.nextWalk=Math.max(w.nextWalk,now+300);w.nextTalk=Math.max(w.nextTalk,now+300);if(w.bubble){w.bubble.start+=dt;w.bubble.end+=dt}if(w.meeting)w.meeting.expires+=dt;return}
  if(mode==='stairs')tickStairTraffic(w,now);
- playSceneNotice();if(['basement','relief'].includes(mode)){let cap=mode==='basement'?10:70;if(S.clock<cap){w.clockMs+=dt;if(w.clockMs>=24000){w.clockMs-=24000;S.clock=Math.min(cap,S.clock+1);if(S.clock%2===0)changeStats({energy:-1});renderUI();if(S.clock===cap)toast('收到正式模擬通知，集合點已開放。')}}else w.clockMs=0}
+ playSceneNotice();if(['basement','relief'].includes(mode)){let cap=mode==='basement'?10:70;if(S.clock<cap){w.clockMs+=dt;if(w.clockMs>=24000){w.clockMs-=24000;advanceStoryTime(Math.min(cap,S.clock+1));if(S.stats.health<=0){end(true);return}if(S.clock%2===0)changeStats({energy:-1});renderUI();if(S.clock===cap)toast('收到正式模擬通知，集合點已開放。')}}else w.clockMs=0}
  if(w.bubble){if(now>=w.bubble.end)w.bubble=null;else{let t=w.bubble.t,a=worldActor(t.a),b=worldActor(t.b),p={x:S.px,y:S.py};if(a&&b&&Math.min(worldDistance(a,p),worldDistance(b,p))<=7)worldWitness(t)}}
  if(tickResidentVisit(w,now)){worldSync();return}
  if(target||path.length){if(w.meeting)w.meeting.expires+=dt;worldSync();return}
@@ -5161,9 +5243,9 @@ const gymBulletins={
     icon:'water',fact:'避難包可備飲用水和能直接吃的食物；沒有熱水時，也能先補充飲食。',
     tip:'瓶裝水和即食乾糧用得到。停水或熱水不足時，泡麵還得另外找水烹煮。',
     answers:[
-      {key:'meal',ready:()=>has('water')&&(has('food')||has('snack')),words:'我用自己的水和即食食物',items:()=>['water',has('food')?'food':'snack'],consume:true,effects:{energy:10},result:'你打開自己的水和口糧，在補給車到站前先吃了這一餐。'},
-      {key:'drink',ready:()=>has('water'),words:'我先喝自己帶的水',items:()=>['water'],consume:true,effects:{energy:3},result:'你打開水瓶先補充飲水，把食物需求登記在白板上。'},
-      {key:'ration',ready:()=>has('food')||has('snack'),words:'我有即食食物，再向服務台領水',items:()=>[has('food')?'food':'snack'],consume:true,effects:{energy:5},result:'不用煮的食物立刻能吃。志工也幫你登記了飲水需求。'},
+      {key:'meal',intake:['water','meal'],ready:()=>has('water')&&(has('food')||has('snack')),words:'我用自己的水和即食食物',items:()=>['water',has('food')?'food':'snack'],consume:true,effects:{energy:10},result:'你吃了自備的口糧，也喝了水。補給車還在路上。'},
+      {key:'drink',intake:['water'],ready:()=>has('water'),words:'我先喝自己帶的水',items:()=>['water'],consume:true,effects:{energy:3},result:'你打開水瓶先補充飲水，把食物需求登記在白板上。'},
+      {key:'ration',intake:['meal'],ready:()=>has('food')||has('snack'),words:'我先吃口糧，再登記飲水需求',items:()=>[has('food')?'food':'snack'],consume:true,effects:{energy:5},result:'不用煮的食物立刻能吃。志工也幫你登記了飲水需求。'},
       {key:'desk',words:'我到服務台登記需要的飲食',effects:{trust:1},result:'美霞阿姨記下你的需要，指給你供水桌和等候配餐的位置。'}
     ]
   },
@@ -5192,6 +5274,7 @@ function respondToSupply(t,key){
   const items=answer.items?answer.items():[];
   t.stage='receipt';
   for(const k of items)recordItem(k,scene.title,answer.consume===true);
+  if(answer.intake)markIntake(...answer.intake);
   changeStats(answer.effects);
   S.decisions.push({id:'gym_'+t.bulletin,title:scene.title,choice:answer.words,result:answer.result,items,fact:scene.fact,source:packSource});
   log(scene.title+'｜'+answer.words);
