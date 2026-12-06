@@ -685,7 +685,7 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 .player-status .vital-icon{width:11px;height:11px;flex:none;background:var(--ink)}
 .player-status .vital-condition{margin-inline-start:auto;color:#ffc7a9;font-size:11px}
 .player-status .vital-reading{position:relative;display:grid;place-items:center;min-width:0;height:19px;box-sizing:border-box;overflow:hidden;border:1px solid #637b77;border-radius:3px;background:#172326}
-.player-status .vital-fill{position:absolute;inset-block:0;inset-inline-start:0;width:var(--level,0%);background:var(--fill)}
+.player-status .vital-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--fill);transition-property:none}
 .player-status .vital-value{position:relative;z-index:1;color:#fff9ec;font-size:13px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
 .player-status .vital[data-tone="watch"] .vital-reading{border-color:#d6b277}
 .player-status .vital[data-tone="low"] .vital-reading{border-color:#ffa992}
@@ -2499,16 +2499,16 @@ function advance(n){oldAdvance(n);requestAnimationFrame(updateCoach)}
 function updateCoach(){const active=S.phase==='tutorial'&&$('overlay').hidden;document.body.classList.toggle('coaching',active);document.body.dataset.coach=active?String(tutorialStep):'';}
 const statusStrip=$('playerStatus');
 const vitalCells=Object.fromEntries(Array.from(statusStrip.children,cell=>[
-  cell.dataset.vital,{cell,value:cell.querySelector('.vital-value'),meter:cell.querySelector('.vital-reading')}
+  cell.dataset.vital,{cell,value:cell.querySelector('.vital-value'),meter:cell.querySelector('.vital-reading'),fill:cell.querySelector('.vital-fill')}
 ]));
 const healthNote=$('vitalHealthNote');
 function showVital(key,reading,tone='normal'){
-  const {cell,value,meter}=vitalCells[key];
+  const {cell,value,meter,fill}=vitalCells[key];
   const text=String(clamp(reading));
   if(value.textContent!==text){
     value.textContent=text;
     meter.setAttribute('aria-valuenow',text);
-    meter.style.setProperty('--level',text+'%');
+    fill.style.width=text+'%';
   }
   if(cell.dataset.tone!==tone)cell.dataset.tone=tone;
 }
