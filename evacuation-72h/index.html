@@ -910,6 +910,90 @@ body > #mapNotices {position:fixed;z-index:1301;}
   .game-stage .controls { justify-content:flex-end; }
 }
 </style>
+
+<style id="v14-minimap-menu-badges">
+/* Small image-only mini-map, anchored bottom-right of the scene on all screens. */
+.mapwrap > .touch-map-tools {
+  position:absolute; inset:auto 9px 9px auto;
+  display:flex; align-items:flex-end; gap:4px; z-index:14;
+}
+.mapwrap > .touch-map-tools #mapOverview {
+  position:relative; display:flex; flex-direction:column; justify-content:center;
+  align-items:stretch; width:78px; min-width:0; min-height:44px;
+  padding:3px; margin:0; border:1px solid #91aaa7;
+  border-radius:7px; background:#132a2ee8; overflow:hidden;
+  box-shadow:0 2px 8px #08171bbb; touch-action:manipulation;
+}
+.mapwrap > .touch-map-tools canvas#miniMap {
+  display:block; position:static; width:100%; max-width:none; height:auto;
+  aspect-ratio:26 / 19; margin:0; padding:0; border:0;
+  border-radius:3px; box-shadow:none; pointer-events:none;
+}
+.mapwrap > .touch-map-tools .mini-caption {
+  position:absolute; bottom:4px; right:4px; width:18px; height:18px;
+  display:flex; align-items:center; justify-content:center;
+  padding:2px; margin:0; border:1px solid #8ba5a0aa;
+  border-radius:3px; background:#10262acf; color:#e3eee7;
+  pointer-events:none;
+}
+.mapwrap > .touch-map-tools #miniMapCaption { display:none!important; }
+.mapwrap > .touch-map-tools .mini-expand {flex:none; width:12px; height:12px;}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {
+  width:44px; min-width:44px; min-height:44px; padding:4px;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap {display:none;}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] .mini-caption {
+  position:static; width:24px; height:24px; border:0; background:transparent;
+}
+.mapwrap > .touch-map-tools #mapRecenter {
+  position:absolute; right:0; top:auto; bottom:calc(100% + 5px);
+  white-space:nowrap;
+}
+/* The map no longer occupies the top of the playfield; messages return there. */
+.mapwrap > #mapNoticeAnchor {top:10px;}
+.mapwrap .scene-status {bottom:87px;}
+/* Badge notification uses the scene's top-left, below any active message. */
+#badgeToast {
+  position:absolute; top:11px; left:11px; right:auto; bottom:auto;
+  width:max-content; max-width:min(238px,calc(100% - 22px));
+  z-index:1302; box-sizing:border-box; margin:0;
+}
+.mapwrap > #badgeToast {position:absolute;}
+#touchDrawer > #badgeToast {position:absolute; top:70px; left:10px;}
+body > #badgeToast {
+  position:fixed; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left));
+}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
+  .mapwrap > .touch-map-tools {
+    inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) auto;
+  }
+  .mapwrap > .touch-map-tools #mapOverview { width:76px; }
+  .mapwrap > #mapNoticeAnchor {top:10px;}
+  .mapwrap .scene-status {bottom:84px;}
+  #touchDrawer .drawer-body > .top-actions {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px; width:100%; margin:12px 0 0; align-items:stretch;
+  }
+  #touchDrawer .drawer-body > .top-actions > button {
+    min-width:0; width:100%; min-height:62px;
+    padding:10px 3px; font-size:clamp(11px,3.1vw,13px);
+    line-height:1.25; text-align:center; white-space:normal;
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  #badgeToast {max-width:min(220px,calc(100% - 20px));}
+}
+@media (max-width:350px) {
+  .mapwrap > .touch-map-tools #mapOverview {width:72px;}
+  #touchDrawer .drawer-body > .top-actions {gap:4px;}
+  #touchDrawer .drawer-body > .top-actions > button {font-size:11px;padding-inline:2px;}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .touch-wide .mapwrap > .touch-map-tools {
+    top:auto; right:7px; bottom:7px; left:auto;
+  }
+  .touch-wide .mapwrap > #mapNoticeAnchor {top:8px;}
+}
+</style>
 </head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="intakeHint" role="status" aria-live="polite" hidden></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
 <p id="tutorialScale">每項滿分 100。</p>
 <dl id="tutorialMeanings" aria-label="健康與體力說明">
@@ -4677,17 +4761,64 @@ let badgeTimer;
 window.addEventListener('storage',e=>{if(e.key===badgeKey)for(const id of storedBadges())earnedBadges.add(id)});
 function attachBadgeToast(){
   const box=$('badgeToast');
-  const shell=$('touchDrawer').open?$('touchDrawer'):noticeDock;
+  const shell=$('touchDrawer').open ? $('touchDrawer')
+    : ($('overlay').hidden ? mapViewport : document.body);
   if(box.parentNode!==shell)shell.append(box);
 }
-new MutationObserver(()=>{if(!$('badgeToast').hidden)attachBadgeToast()}).observe($('touchDrawer'),{attributes:true,attributeFilter:['open']});
+function placeBadgeToast(){
+  const box=$('badgeToast');
+  if(box.hidden)return;
+  attachBadgeToast();
+  if(box.parentNode===$('touchDrawer')){
+    const head=$('touchDrawer').querySelector('.drawer-head');
+    box.style.position='absolute';
+    box.style.left='10px';
+    box.style.top=((head?.getBoundingClientRect().height||56)+9)+'px';
+    box.style.right='auto';
+    return;
+  }
+  if(box.parentNode===document.body){
+    const vv=window.visualViewport;
+    box.style.position='fixed';
+    box.style.left=((vv?.offsetLeft||0)+12)+'px';
+    box.style.top=((vv?.offsetTop||0)+12)+'px';
+    box.style.right='auto';
+    return;
+  }
+  const scene=mapViewport.getBoundingClientRect();
+  let top=11;
+  // Any visible top banner or conversation receipt is allowed to grow and wrap.
+  // Place the badge below the banner's actual bottom edge, not at a fixed line.
+  for(const el of [$('toast'),$('conversationReceipt')]){
+    if(!el || (el.id==='toast'?!el.classList.contains('visible'):el.hidden))continue;
+    const rect=el.getBoundingClientRect();
+    if(rect.height>0 && rect.bottom>scene.top && rect.top<scene.bottom)
+      top=Math.max(top,rect.bottom-scene.top+8);
+  }
+  // Keep the notification inside the visible scene even on short landscape phones.
+  const limit=Math.max(8,mapViewport.clientHeight-box.offsetHeight-9);
+  box.style.position='absolute';
+  box.style.left='11px';
+  box.style.right='auto';
+  box.style.top=Math.min(top,limit)+'px';
+}
+new MutationObserver(()=>{if(!$('badgeToast').hidden)placeBadgeToast()})
+  .observe($('touchDrawer'),{attributes:true,attributeFilter:['open']});
+new MutationObserver(()=>{if(!$('badgeToast').hidden)placeBadgeToast()})
+  .observe($('overlay'),{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(!$('badgeToast').hidden)placeBadgeToast()})
+  .observe($('toast'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(!$('badgeToast').hidden)placeBadgeToast()})
+  .observe($('conversationReceipt'),{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
+window.addEventListener('resize',placeBadgeToast);
+window.visualViewport?.addEventListener('resize',placeBadgeToast);
 function displayBadge(){
   const box=$('badgeToast'),badge=badgeQueue.shift();
   if(!badge){box.hidden=true;badgeTimer=0;return}
   attachBadgeToast();
   box.hidden=false;
   box.innerHTML=meritMark(badge)+'<div><small>成就解鎖</small><strong>'+badge.name+'</strong></div>';
-  placeMapNotices();badgeTimer=setTimeout(displayBadge,2650);
+  placeMapNotices();placeBadgeToast();badgeTimer=setTimeout(displayBadge,2650);
 }
 function checkMilestones(){
   if(!S || S.phase==='tutorial')return;
