@@ -656,9 +656,20 @@ body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
 #dialog .notebook-detail article+article{margin-top:.65rem;padding-top:.65rem;border-top:1px solid #556b68}
 #dialog .notebook-tabs{display:flex;gap:.4rem;margin:.5rem 0}
 #dialog .notebook-tabs button{min-height:44px;flex:1}
-#dialog .event-field-note{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;margin:.7rem 0;background:#293e3c;color:#f0eddb;border-left:3px solid #d7ba78}
-#dialog .event-field-note img{flex:0 0 auto;image-rendering:pixelated}
-#dialog .event-field-note strong{font-size:.84rem;color:#f6d38c}
+#dialog .event-field-note{width:100%;box-sizing:border-box;min-width:0;margin:.55rem 0 0;border-block:1px solid #536360;color:#edead9}
+#dialog .event-field-note>summary{box-sizing:border-box;display:flex;gap:.5rem;align-items:center;min-height:44px;padding:.35rem .3rem;list-style:none;cursor:pointer;color:#f5d697;font-size:.9rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+#dialog .event-field-note>summary::-webkit-details-marker{display:none}
+#dialog .event-field-note>summary:focus-visible{outline:2px solid #efce89;outline-offset:-2px;border-radius:.25rem}
+#dialog .event-field-note>summary .knowledge-mark{width:22px;height:21px;object-fit:contain;flex:none;image-rendering:pixelated}
+.note-toggle-mark{box-sizing:border-box;position:relative;width:22px;height:22px;margin-inline-start:auto;flex:none;border:1px solid #81948d;border-radius:50%}
+.note-toggle-mark::before,.note-toggle-mark::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;transform:translate(-50%,-50%);background:currentColor}
+.note-toggle-mark::after{transform:translate(-50%,-50%) rotate(90deg)}
+.event-field-note[open]>summary .note-toggle-mark::after{display:none}
+#dialog .note-copy{padding:.1rem .65rem .45rem .9rem;margin:.1rem .3rem .55rem;border-left:2px solid #ceaf70;background:#293c3b}
+#dialog .note-copy a.notebook-source{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+#dialog .run-tips>li{margin:0;padding:0;border:0;background:none}
+#dialog .run-tips .event-field-note{margin:0}
+#dialog .run-tips li+li .event-field-note{border-top:0}
 #dialog a.notebook-source,#dialog a.notebook-source:visited,#incidentHUD a.notebook-source,#incidentHUD a.notebook-source:visited{color:#ffe29f;text-decoration:underline;text-underline-offset:.16em;font-weight:600}
 #incidentHUD .notebook-source{display:inline-block;white-space:nowrap;font-size:.82em;padding:.24em}
 #dialog .event-field-note a,#dialog .notebook-detail a{display:inline-block;padding:.2rem 0 .25rem}
@@ -3799,9 +3810,14 @@ function noteLink(note){
   const label=note.source===sourceDanas?'災害紀實':note.source===sourceBag?'避難包清單':note.source.includes('.nfa.gov.tw/')?'消防署指引':'官方資料';
   return '<a class="notebook-source" href="'+escapeReportText(note.source)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
 }
+function noteDisclosure(note,label){
+  return '<details class="event-field-note"><summary>'+knowledgeMark(note.topic)+
+    '<span>'+escapeReportText(label)+'</span><span class="note-toggle-mark" aria-hidden="true"></span></summary>'+
+    '<div class="note-copy"><p>'+escapeReportText(note.fact)+'</p>'+noteLink(note)+'</div></details>';
+}
 function noteAtEvent(raw){
   const note=rememberNote(raw);
-  return note?'<aside class="event-field-note">'+knowledgeMark(note.topic)+'<div><strong>'+notebookNames[note.topic]+'</strong><p>'+escapeReportText(note.fact)+'</p>'+noteLink(note)+'</div></aside>':'';
+  return note?noteDisclosure(note,'小知識 · '+notebookNames[note.topic]):'';
 }
 function recentNotes(){
   return (S.seenNotes||[]).map(id=>notebookArchive.get(id)).filter(Boolean).reverse();
@@ -4172,7 +4188,7 @@ function showEndReport(name,unlocked){
   const profile=analyzeRun(),dead=name==='未能抵達明天',ledger=Object.entries(S.used);
   const names=ids=>ids.map(k=>ITEMS[k]?.n).filter(Boolean).join('、')||'無';
   const art=dead?deathArt():eventArt({loc:'relief'},11);
-  const tipCards=knowledgeForRun().map(n=>'<li><strong class="tip-heading">'+knowledgeMark(n.topic)+escapeReportText(n.title)+'</strong><p>'+escapeReportText(n.fact)+'</p>'+noteLink(n)+'</li>').join('');
+  const tipCards=knowledgeForRun().map(n=>'<li>'+noteDisclosure(n,n.title)+'</li>').join('');
   const timeline=S.decisions.map(d=>'<div><b>'+d.title+'</b><small>'+d.choice+' · '+d.result+'</small></div>').join('');
   const inRun=S.newBadges||[];
   openDialog(`<div class="eyebrow">終章 · H + ${S.clock} · 已收集結局 ${unlocked.length}/13</div>
@@ -5009,7 +5025,7 @@ function respondToSupply(t,key){
   changeStats(answer.effects);
   S.decisions.push({id:'gym_'+t.bulletin,title:scene.title,choice:answer.words,result:answer.result,items,fact:scene.fact,source:packSource});
   log(scene.title+'｜'+answer.words);
-  const gear='<aside class="gym-kit">'+knowledgeMark(t.bulletin==='signal'?'radio':'water')+'<div><b>避難包小筆記</b><p>'+scene.tip+'</p><a href="'+packSource+'" target="_blank" rel="noopener">全民安全指引 ↗</a></div></aside>';
+  const gear=noteDisclosure({topic:t.bulletin==='signal'?'radio':'water',fact:scene.tip,source:packSource},'避難包小筆記');
   openDialog(gymCard('安置站消息',scene.title,'','<p>'+answer.result+'</p>'+gear,gymButton('done','回到體育館',true)),'gymNotice');
   $('dialog').scrollTop=0;renderUI();
 }
