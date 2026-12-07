@@ -1,4 +1,4 @@
-import { zhTW } from '../data/zh-tw.js?v=20261206-2';
+import { zhTW } from '../data/zh-tw.js?v=20261207-evac';
 
 export const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 const ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];

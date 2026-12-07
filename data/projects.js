@@ -142,12 +142,35 @@ export const projectTracks = [
         id: 'evacuation-72h',
         title: 'Evacuation Countdown: 72 Hours',
         type: 'Disaster preparedness · Browser RPG',
-        description: 'You have 60 seconds to pack and reach the door in one of nine apartment layouts. Meet your neighbors on the way to shelter and revisit your choices in the ending journal.',
-        href: 'evacuation-72h/',
-        linkLabel: 'Play in browser →',
+        description: 'An interactive evacuation experience that turns emergency preparedness into practical decisions. Pack your emergency bag, reach safety, assist neighbors, and explore the consequences of your choices.',
+        href: 'projects/evacuation-72h.html',
+        linkLabel: 'View gameplay guide →',
+        tags: ['HTML Canvas', 'JavaScript', 'Game Design', 'Emergency Preparedness', 'HCI'],
+        details: [
+          'This original browser game was created as an interactive national defense and disaster-preparedness learning activity. It turns an emergency evacuation scenario into choices players can make and review.',
+          'The story begins in one of nine apartment layouts. Players have 60 seconds to pack a limited-capacity emergency bag and reach the exit. Food, drinking water, lighting, medical supplies, and other objects compete for space; heavier bags consume more stamina as the player moves.',
+          'After the initial alarm, players follow the evacuation route and encounter residents, volunteers, public information and shelter logistics. Conversations, practical tasks, rest, food and water influence later events and multiple possible endings.',
+          'The aim is not to simulate a real emergency perfectly, but to encourage practical readiness, thoughtful information sharing, safe movement and mutual assistance. Actual emergencies require following official guidance.'
+        ],
+        overviewFacts: [
+          { label: 'Format', value: 'Responsive browser game with a pixel-art exploration interface and interactive dialog.' },
+          { label: 'Opening challenge', value: '60 seconds; nine apartment layouts; choose supplies and reach the door.' },
+          { label: 'Interaction', value: 'Tap or click to move, collect items, use the mini-map, talk to residents, and manage stamina.' },
+          { label: 'Learning focus', value: 'Emergency bags, evacuation choices, information checks and community resilience.' }
+        ],
+        links: [
+          { label: 'Play the game ↗', url: 'https://thomasyang0318.github.io/evacuation-72h/' },
+          { label: 'View source on GitHub ↗', url: 'https://github.com/ThomasYang0318/evacuation-72h' }
+        ],
+        images: [
+          { src: 'assets/images/projects/software/evacuation-72h/opening.webp', alt: 'Gameplay screenshot showing the 60-second evacuation preparation briefing' },
+          { src: 'assets/images/projects/software/evacuation-72h/hall.webp', alt: 'Gameplay screenshot showing the hallway, the apartment manager and a safe route' },
+          { src: 'assets/images/projects/software/evacuation-72h/conversation.webp', alt: 'Gameplay screenshot showing a conversation with a resident and response choices' },
+          { src: 'assets/images/projects/software/evacuation-72h/shelter.webp', alt: 'Gameplay screenshot showing the underground shelter and resource management' }
+        ],
         image: {
-          src: 'assets/images/projects/software/evacuation-72h.svg',
-          alt: 'A flashlight lights the way through a dark apartment in the game'
+          src: 'assets/images/projects/software/evacuation-72h/cover.webp',
+          alt: 'Three real gameplay screenshots of evacuation preparation, shelter life and navigating the hallway'
         }
       },
       {
