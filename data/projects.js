@@ -139,6 +139,36 @@ export const projectTracks = [
     otherLabel: 'Other software projects',
     otherProjects: [
       {
+        "id": "island-resilience",
+        "title": "Island Resilience",
+        "type": "Educational game · Strategy cards",
+        "description": "A three-country card game about resource exchange, shared services and cooperation under uncertainty. Negotiate, play a card and explore the knowledge behind each decision.",
+        "href": "projects/island-resilience.html",
+        "linkLabel": "Explore the game",
+        "tags": [
+          "JavaScript",
+          "Game Design",
+          "HCI",
+          "Civic Resilience"
+        ],
+        "image": {
+          "src": "assets/images/projects/software/island-resilience/board.jpg",
+          "alt": "Island Resilience gameplay with the three-country map, shared-service meters and face-up cards"
+        },
+        "images": [],
+        "details": [
+          "Island Resilience is an interactive card game built around the international-affairs theme of national defense education. Players represent a harbor, industrial or commercial country in a fictional archipelago, exchanging supplies, technology and funds while facing shipping delays, communication failures and local blackouts. Each country pursues prosperity, but all three must protect shared livelihoods, communications and trust before comparing their final results. This semi-cooperative structure connects individual interests with collective resilience.",
+          "The game presents information through an island map, a single row of face-up cards and shared-service meters. Each round begins with fixed supplies and a new card, followed by a public crisis whose severity is determined by a dice throw. Players can negotiate a trade, then drag one card to a highlighted site and confirm its effect. Power Overload and Priority Requisition introduce trade-offs alongside the core actions. Each card has a knowledge button in its upper-right corner, opening background explanations and source links. Completed rounds settle automatically, while players who can still trade keep their opportunity to act. Solo AI, shared-device and room-code modes support individual practice and classroom discussion. Card effects and dice probabilities are teaching abstractions, not predictions of real policies or infrastructure.",
+          "The intended outcome is for players to explain why they accepted a trade, prioritized a crisis or invested in a shared service, and how those choices affected others. Replaying and discussing the results can help compare resource accumulation with coordinated contributions to common needs. Round records and reflection questions connect these choices with public services, information verification and international cooperation. Winning is not a learning grade; any improvement in understanding or communication still needs classroom observation, playtesting and feedback."
+        ],
+        "links": [
+          {
+            "label": "Play Island Resilience",
+            "url": "https://thomasyang0318.github.io/island-resilience-play/"
+          }
+        ]
+      },
+      {
         id: 'evacuation-72h',
         title: 'Evacuation Countdown: 72 Hours',
         type: 'Disaster preparedness · Browser RPG',
@@ -529,3 +559,4 @@ export const projectLookup = Object.fromEntries(
     }])
   ])
 );
+

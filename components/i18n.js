@@ -1,4 +1,4 @@
-import { zhTW } from '../data/zh-tw.js?v=20261207-evac';
+import { zhTW } from '../data/zh-tw.js?v=20261208-island';
 
 export const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 const ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
@@ -109,3 +109,4 @@ export function initLanguageSwitcher(root = document, host = window) {
   apply();
   return { apply, get language() { return language; }, disconnect: () => observer.disconnect() };
 }
+
