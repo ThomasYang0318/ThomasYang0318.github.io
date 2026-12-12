@@ -32,7 +32,37 @@ export async function runWearableChecks(browser, baseURL) {
     await page.waitForSelector('.studio.labeled');
     assert.equal(await pins.count(), 9);
     assert.equal(await page.locator('img[src$="hardware.jpg"], .reference').count(), 0);
-    assert.equal(await page.locator('.assembly-routes path[d]').count(), 3);
+    assert.equal(await page.locator('.assembly-routes, .device-stage [stroke-dasharray]').count(), 0);
+    // Measure the generated solids independently of the camera and labels.
+    const fit = await page.evaluate(async () => {
+      const { buildDevice, mount } = await import('./wearable/model.js');
+      const { positionDevice } = await import('./wearable/viewer.js');
+      const model = buildDevice();
+      function boxes(group) {
+        return group.children.filter(n => n.isMesh).map(n => {
+          n.geometry.computeBoundingBox();
+          return n.geometry.boundingBox.clone().applyMatrix4(n.matrixWorld);
+        });
+      }
+      let gap = Infinity;
+      for (let i = 0; i <= 100; i++) {
+        positionDevice(model, i / 100);
+        model.ppg.updateMatrixWorld(true);
+        model.imu.updateMatrixWorld(true);
+        // Each metal finish is one batch, including pads on both faces.
+        // Only the black header body sits entirely above the substrate.
+        const header = boxes(model.ppg).find(b => b.min.y > model.ppg.position.y &&
+          b.max.y - b.min.y > 8 && b.max.z - b.min.z < 6);
+        const imuBack = Math.min(...boxes(model.imu).map(b => b.min.z));
+        gap = Math.min(gap, imuBack - header.max.z);
+      }
+      const board = boxes(model.ppg).find(b => b.max.x - b.min.x > 67);
+      return { gap, x: board.min.x + board.max.x, z: board.min.z + board.max.z,
+        switchZ: mount.switch.z };
+    });
+    assert.ok(fit.gap > 0, 'IMU intersects the main header');
+    assert.ok(Math.abs(fit.x) < .001 && Math.abs(fit.z) < .001, 'PCB is off centre');
+    assert.equal(fit.switchZ, 0);
     assert.equal(await label(), '智慧重訓手環');
     await click('assembled');
     assert.equal(await state(), 'assembled');
@@ -50,8 +80,8 @@ export async function runWearableChecks(browser, baseURL) {
     await click('cpu');
     for (const [name, title] of [
       ['cpu','Luckfox Pico Zero'], ['imu','LSM9DS0 · IMU'], ['ppg','五波長 PPG'],
-      ['battery','鋰電池'], ['port','Type-C 充電孔'], ['switch','指撥開關'],
-      ['lid','白色上蓋'], ['base','黑色底殼'], ['band','織帶與側扣']
+      ['battery','鋰電池'], ['port','USB-C 供電與資料'], ['switch','0／1 翹板開關'],
+      ['lid','白色上蓋'], ['base','黑色底殼'], ['band','黑色織帶']
     ]) {
       assert.equal(await state(), name);
       assert.equal(await label(), title);
@@ -63,7 +93,20 @@ export async function runWearableChecks(browser, baseURL) {
         await page.locator('[data-next]').click();
         assert.equal(await state(), 'battery');
       }
-      if (name === 'port') assert.match(await page.locator('[data-description]').innerText(), /Luckfox Pico Zero/);
+      if (name === 'port') {
+        const text = await page.locator('[data-description]').innerText();
+        assert.match(text, /Luckfox Pico Zero/);
+        assert.match(text, /獨立的充電管理電路/);
+      }
+      if (name === 'port' || name === 'base') {
+        const inspect = page.locator('[data-inspect]');
+        await inspect.click();
+        assert.equal(await inspect.getAttribute('aria-pressed'), 'true');
+        assert.equal(await slider.inputValue(), '0');
+        assert.match(await page.locator('[data-description]').innerText(), name === 'port' ? /凹槽/ : /支柱/);
+        await inspect.click();
+        assert.equal(await slider.inputValue(), '100');
+      }
       if (name === 'switch') {
         const toggle = page.locator('[data-power]');
         assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
@@ -71,9 +114,14 @@ export async function runWearableChecks(browser, baseURL) {
         assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
         await toggle.click();
         assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+        const box = await canvas.boundingBox();
+        for (const fraction of [.63, .63, .37, .37]) {
+          await page.mouse.click(box.x+box.width*fraction,box.y+box.height/2);
+          assert.equal(await toggle.getAttribute('aria-pressed'), String(fraction > .5));
+        }
       }
       if (name === 'ppg') {
-        const optics = page.locator('[data-optics]');
+        const optics = page.locator('[data-inspect]');
         await optics.click();
         assert.equal(await optics.getAttribute('aria-pressed'), 'true');
         assert.match(await page.locator('[data-description]').innerText(), /MTMD6788594SMT6/);
@@ -189,5 +237,5 @@ export async function runWearableChecks(browser, baseURL) {
     assert.ok(await still.locator('#research').isVisible());
   } finally { await still.context().close(); }
   assert.deepEqual(errors, []);
-  return 'Nine parts, three board views, optical close-up, slide switch, mesh picking, zoom, keyboard, mobile touch targets, language, article links and 14 fallback renders passed.';
+  return 'Nine parts, three board views, optical close-up, rocker switch, mesh picking, zoom, keyboard, mobile touch targets, language, article links and 14 fallback renders passed.';
 }

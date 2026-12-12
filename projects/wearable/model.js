@@ -1,5 +1,5 @@
 // Coordinates are for a visual reconstruction. X is the long edge, +Y is the lid,
-// +Z the buckle. Board features follow the photos, not an electronic CAD layout.
+// +Z the USB-C side. Board features follow the photos, not an electronic CAD layout.
 import * as T from './vendor/three.min.js';
 
 const pi = Math.PI;
@@ -153,11 +153,11 @@ function ic(g,x,z,y,w,d,dir=1) {
 }
 
 function computer(g) {
-  board(g,charcoal,64,1.32,29.6,outerHoles,3.05,nickel);
+  board(g,charcoal,65,1.32,30,outerHoles,3.05,nickel);
   // Double header and solder pads, following the colour sequence in the top photo.
   const colors=[0x9e2722,0xb7a338,0x218047,0x239258,0x3365ad].map(c=>mat(c,.15,.37));
   for (let row=0;row<2;row++) {
-    box(g, socket,0,-1.88,-11.75+row*2.54,50.8,2.44,2.48,.15);
+    box(g, socket,0,-1.82,-11.75+row*2.54,50.8,2.32,2.48,.15);
     for(let i=0;i<20;i++){
       const x=pitch(i),z=-11.75+row*2.54;
       const k= i<2 ? row : i===7||i===8 ? 1 : i===13 ? 4 : (i+row)%2+2;
@@ -227,19 +227,21 @@ function computer(g) {
 }
 
 function inertia(g) {
-  // The IMU daughterboard is shorter than the computer and mounted to one side.
-  board(g,red,33.64,1.15,15.88,[[-15.1,6.2,.92],[14.1,6.2,.92]],.84,tin);
-  box(g,socket,.02,-1.6,-4.98,32.21,2.06,2.45,.13);
+  // Keep the mating features fixed to J2 while clearing the taller J1 socket.
+  const pinZ=j2Z-imuZ;
+  const holes=imuMounts.map(([x,z])=>[x-imuX,z-imuZ,.92]);
+  board(g,red,33.02,1.15,15.24,holes,.84,tin);
+  box(g,socket,.02,-1.6,pinZ,32.21,2.06,2.45,.13);
   for(let i=0;i<13;i++){
     const x=imuPin(i);
-    disc(g,tin,x,.7,-4.98,.93,.27,12);
-    box(g,nickel,x,-2.15,-4.98,.55,6.29,.55);
+    disc(g,tin,x,.7,pinZ,.9,.27,12);
+    box(g,nickel,x,-2.15,pinZ,.55,6.29,.55);
     smd(g,x,-2.78,.58,i);
   }
   ic(g,-.33,.94,.58,3.53,3.53);
   ic(g,4.29,.73,.58,2.14,2.14);
   for (const x of [-10.7,-7.7,-5.3,8.6,11.4])for(let i=0;i<3;i++)smd(g,x,-.8+1.4*i,.58,i);
-  printing(g,0,.62,0,33.46,14,(c,t,line)=>{
+  printing(g,0,.62,0,32.8,14,(c,t,line)=>{
     t('LSM9DS0',.4,5.58,1.35,pi);
     t('9DOF',7,5.58,.98,pi);
     t('IMU',-6.3,5.48,1.07,pi);
@@ -251,13 +253,14 @@ function inertia(g) {
 
 // Board coordinates are read from the two faces of the prototype. Looking
 // at the underside reverses X. J2 lines up with the IMU on the opposite face.
-export const imuX=-16.04, imuZ=-1.52;
+export const imuX=-16.04, imuZ=.08;
 export const optX=19.84, optZ=.04;
+const j2Z=-6.5;
+const imuMounts=[[-31.14,4.68,.97],[-1.94,4.68,.97]];
 const imuPin = i => (i-6)*2.54;
 function optics(g) {
-  const j2=Array.from({length:13},(_,i)=>[imuX+imuPin(i),-6.5,.56]);
-  const clearance=[[-31.14,4.68,.97],[-1.94,4.68,.97]];
-  board(g,green,67.5,1.38,32.0,[...outerHoles,...j2,...clearance],.33,null);
+  const j2=Array.from({length:13},(_,i)=>[imuX+imuPin(i),j2Z,.56]);
+  board(g,green,68,1.38,32.0,[...outerHoles,...j2,...imuMounts],.33,null);
   for(const [x,z] of outerHoles)for(const y of [-.7,.7])ring(g,tin,x,y,z,1.53,.088);
   const header=rect(50.86,5.04,.26);
   for(let row=0;row<2;row++)for(let i=0;i<20;i++){
@@ -274,7 +277,7 @@ function optics(g) {
   const strip=shell(g,socket,header,5.06,8.73,.035);
   strip.position.z=-10.48;
   for(const [x,z] of j2)for(const y of [-.708,.708])ring(g,gold,x,y,z,.736,.182);
-  printing(g,0,.722,0,67.5,32,(ctx,txt,line)=>{
+  printing(g,0,.722,0,68,32,(ctx,txt,line)=>{
     const ink='#e9f0de';
     ctx.strokeStyle=ink;ctx.lineWidth=.14;
     ctx.beginPath();ctx.roundRect(-32.54,-14.83,65.08,29.66,3.14);ctx.stroke();
@@ -325,7 +328,7 @@ function optics(g) {
     box(g,chip,x,-1.13,10.48,2.92,.95,1.51,.12);
     for(const [dx,dz] of [[-.97,1.03],[.97,1.03],[0,-1.03]])box(g,tin,x+dx,-1.02,10.48+dz,.93,.57,1.66,.11);
   }
-  printing(g,0,-.724,0,67.5,32,(ctx,txt,line)=>{
+  printing(g,0,-.724,0,68,32,(ctx,txt,line)=>{
     const ink='#e5ede8';
     for(let i=0;i<5;i++){
       const x=-13.11+i*4.05;
@@ -367,19 +370,20 @@ function cover(g) {
   top.rotation.x=-pi/2;
 }
 // Locations refer to the assembled coordinate system, in model millimetres.
-// +Z faces the keeper. The red IMU and the slide switch are on the -X end.
-export const boardZ=4.74;
+// Centre the boards independently of the cutout. The plug body can enter
+// the case to reach the recessed connector on the unmodified computer.
+export const boardZ=0, baseY=-1.975;
+const wallY=-.2;
 export const mount = {
-  switch: {x:-37.75,y:-5.24,z:boardZ+1.8, yaw:-pi/2, w:12.47,h:5.53,r:.66},
-  port:   {x:20.93,y:4.49,z:23, yaw:0, w:12.0,h:6.27,r:2.26}
+  switch: {x:-37.75,y:baseY+wallY,z:0, yaw:-pi/2, w:14,h:8.4,r:.82},
+  port:   {x:20.93,y:4.49,z:23, yaw:0, w:14.5,h:8.4,r:1.9}
 };
-const baseY=-1.975;
 
 function caseWalls(g){
   // Make real apertures in the two panels. The other two sides are unbroken.
   const radius=2.75, thick=2.05, maxX=37.75, maxZ=23;
   const cx=maxX-radius, cz=maxZ-radius;
-  const height=25.34, centerY=-.2;
+  const height=25.34, centerY=wallY;
   function panel(half,depth,yaw){
     const shape=rect(half*2,height,.001);
     for(const item of Object.values(mount)){
@@ -396,6 +400,18 @@ function caseWalls(g){
   panel(cx,maxZ,pi);
   panel(cz,maxX,-pi/2);
   panel(cz,maxX,pi/2);
+  // Leave a clear path through the wall for the plug's moulded shoulder.
+  // The shroud ends just in front of the socket and travels with the case.
+  const usb=mount.port;
+  const lip=rect(usb.w+1.9,usb.h+1.9,usb.r+.95);
+  lip.holes.push(rect(usb.w,usb.h,usb.r));
+  const recess=new T.ExtrudeGeometry(lip,{depth:4.5,bevelEnabled:false,curveSegments:12});
+  add(g,recess,black,usb.x,usb.y-baseY,maxZ-thick-4.5);
+  const edge=rect(usb.w+.78,usb.h+.78,usb.r+.39);
+  edge.holes.push(rect(usb.w+.14,usb.h+.14,usb.r+.07));
+  const bevel=new T.ExtrudeGeometry(edge,{depth:.12,bevelEnabled:true,
+    bevelSize:.06,bevelThickness:.06,bevelSegments:3,curveSegments:12});
+  add(g,bevel,socket,usb.x,usb.y-baseY,maxZ+.02);
   for(let i=0;i<4;i++){
     const a=i*pi/2,b=a+pi/2;
     const corner=new T.Shape();
@@ -457,29 +473,34 @@ function cell(g) {
 // Component coordinates put the control surface on local +Z.
 // The housing and the control share a common cutout on the IMU side.
 function powerSwitch(g) {
-  box(g,socket,0,0,-2.74,11.68,4.72,3.6,.42);
-  box(g,nickel,0,0,-1.39,12.07,5.01,2.47,.32);
-  box(g,steel,0,0,-.22,12.34,5.32,.52,.22);
-  box(g,black,0,0,.06,8.75,3.51,.38,.17);
-  for(const x of [-5.21,5.21]){
-    const pin=disc(g,tin,x,0,.102,.57,.21,18);
-    pin.rotation.x=pi/2;
-    box(g,steel,x,0,.225,.77,.14,.065,.03);
+  // A shallow panel-mount body leaves space for the IMU directly behind it.
+  box(g,socket,0,0,-1.66,13.43,7.9,3.26,.56);
+  for(const x of [-4,4]){
+    box(g,ceramic,x,0,-3.44,2.1,2.7,.51,.2);
+    box(g,gold,x,0,-3.92,1.04,1.83,.62,.12);
   }
-  for(const x of [-3,0,3]){
-    box(g,ceramic,x,0,-4.15,1.8,2.16,.68,.15);
-    box(g,gold,x,0,-4.61,.73,1.17,.49,.1);
-  }
-  for(const x of [-3.4,3.4])box(g,nickel,x,1.99,-2.89,1.61,1.28,1.54,.23);
+  const bezel=rect(15.62,9.98,1.27);
+  bezel.holes.push(rect(12.7,7.53,.86));
+  const frame=new T.ExtrudeGeometry(bezel,{
+    depth:.96,bevelEnabled:true,bevelSize:.17,bevelThickness:.17,bevelSegments:3,curveSegments:10
+  });
+  add(g,frame,socket,0,0,.17);
+  box(g,black,0,0,-.93,12.87,7.62,1.05,.49);
 }
-function thumb(g) {
-  box(g,socket,0,0,.93,4.51,3.03,2.13,.39);
-  for(let i=-2;i<=2;i++)box(g,chip,i*.8,0,2,.39,2.68,.53,.17);
-  box(g,white,0,0,2.28,.27,1.58,.1,.04);
+
+function rocker(g) {
+  // The white marks are part of the moving key. Local +X is the 1 end.
+  box(g,chip,0,0,.57,11.93,6.77,2.56,.58);
+  const zero=ring(g,white,-3.06,0,1.89,1.31,.166);
+  zero.rotation.x=0;
+  zero.scale.x=.79;
+  box(g,white,3.15,0,1.9,.334,2.9,.15,.064);
+  box(g,white,2.84,1.06,1.9,.93,.31,.15,.064).rotation.z=.59;
+  box(g,white,3.14,-1.33,1.9,1.73,.3,.15,.064);
 }
 
 // The receptacle and the opening in the enclosure are separate geometries.
-function charge(g){
+function receptacle(g){
   const sleeve=rect(8.96,3.32,1.52);
   sleeve.holes.push(rect(8.29,2.72,1.22));
   const barrel=new T.ExtrudeGeometry(sleeve,{depth:7.42,bevelEnabled:true,
@@ -495,8 +516,21 @@ function charge(g){
   }
 }
 
+// The two eyelets are part of the base, with open slots along the long walls.
+// Use the same centreline for the fabric so the strap clears both lips.
+const strapZ=25.43;
+function eyelets(g){
+  for (const sign of [-1,1]){
+    const wing=rect(34.1,5.87,1.4);
+    wing.holes.push(rect(29.3,3.85,1.06));
+    const loop=shell(g,housing,wing,wallY,3.74,.28);
+    loop.position.z=sign*strapZ;
+  }
+}
+
 function tray(g) {
   caseWalls(g);
+  eyelets(g);
   const floor=rect(74.6,45.1,2.32);
   const port=rect(17.7,17.7,2.22);
   const path=new T.Path(port.getPoints(40).map(p=>p.add(new T.Vector2(optX,-optZ-boardZ))));
@@ -510,11 +544,10 @@ function tray(g) {
 }
 
 function strap(g) {
-  // A continuous woven loop passes over the lid and through the black keeper.
-  const coords=[[0,16.18],[15,16.18],[20.4,16.1],[23.6,15.2],[25.2,12],
-    [25.7,4],[26.05,-4],[28.5,-13],[30,-22],[28,-37],[21,-48],
-    [11,-53],[0,-54.8],[-13,-52],[-25,-44],[-31.3,-30],[-29.1,-16],
-    [-25.9,-4],[-25.3,8],[-24.2,14],[-21,16],[-15,16.18]];
+  // Begin at the underside so both ends can withdraw through the slots.
+  const side=[[0,-54.8],[13,-52],[25,-44],[30,-31],[29.1,-18],
+    [strapZ,-7],[strapZ,-2],[strapZ,5],[25.1,12],[23.6,15.2],[20.4,16.1],[15,16.18]];
+  const coords=[...side.map(([z,y])=>[-z,y]),[0,16.18],...side.slice(1).reverse()];
   const curve=new T.CatmullRomCurve3(coords.map(([z,y])=>new T.Vector3(0,y,z)),true);
   const fabricMap=texture(128,128,(c,w,h)=>{
     c.fillStyle='#1c1c21';c.fillRect(0,0,w,h);
@@ -528,7 +561,7 @@ function strap(g) {
   fabricMap.wrapS=fabricMap.wrapT=T.RepeatWrapping;
   fabricMap.repeat.set(3,23);
   const woven=mat(0xffffff,.08,.76,{map:fabricMap,bumpMap:fabricMap,bumpScale:.052,side:T.DoubleSide});
-  const pos=[],uv=[],indices=[],steps=172;
+  const pos=[],uv=[],indices=[],steps=256;
   const cross=[[-11.95,-.72],[-12.28,-.43],[-12.28,.43],[-11.95,.72],[11.95,.72],[12.28,.43],[12.28,-.43],[11.95,-.72],[-11.95,-.72]];
   const paths=[[],[]];
   for(let i=0;i<=steps;i++){
@@ -548,17 +581,26 @@ function strap(g) {
   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   geo.setIndex(indices);geo.computeVertexNormals();
   add(g,geo,woven,0,0,0);
-  const stitch=mat(0x303139,.02,.66);
-  for(const seam of paths)add(g,new T.TubeGeometry(new T.CatmullRomCurve3(seam,true),162,.24,6,true),stitch,0,0,0);
-  for(const x of [-13.49,13.49])box(g,socket,x,-.45,25.9,2.09,10,6.1,.68);
-  box(g,housing,0,-.45,28.99,28.95,10.18,3.02,.82);
-  box(g,socket,0,-.45,24.23,28.64,9.42,1.54,.42);
-  box(g,black,0,-12.1,28.96,23.95,12.12,1.88,.9).rotation.x=-.22;
+  for(const seam of paths){
+    const thread=new T.TubeGeometry(new T.CatmullRomCurve3(seam,true),steps,.24,6,true);
+    add(g,thread,mat(0x303139,.02,.66),0,0,0);
+  }
+  // Each strip is stored in path order, even after batching. Only expose the
+  // portion above the slots until the centre of the strap is clear of the lid.
+  let cut=0;
+  while (cut<steps/2 && curve.getPointAt(cut/steps).y<7) cut++;
+  g.userData.retract = amount => {
+    const start=Math.round(cut*amount);
+    for(const mesh of g.children){
+      const stride=mesh.geometry.attributes.position.count/steps;
+      mesh.geometry.setDrawRange(stride*start,stride*(steps-2*start));
+    }
+  };
 }
 
 export function buildDevice() {
   const layers = {};
-  for (const [id,make] of Object.entries({band:strap,lid:cover,cpu:computer,imu:inertia,battery:cell,ppg:optics,base:tray,port:charge,switch:powerSwitch})) {
+  for (const [id,make] of Object.entries({band:strap,lid:cover,cpu:computer,imu:inertia,battery:cell,ppg:optics,base:tray,port:receptacle,switch:powerSwitch})) {
     const obj=new T.Group();
     make(obj);
     if(id==='battery')for(const item of obj.children){item.scale.z*=.93;item.position.z*=.93;}
@@ -566,11 +608,11 @@ export function buildDevice() {
     obj.name=id;
     obj.children.forEach(child=>child.userData.layer=id);
   }
-  const slider=new T.Group();
-  thumb(slider);
-  batch(slider);
-  slider.name='thumb';
-  slider.children.forEach(mesh=>mesh.userData.layer='switch');
-  layers.switch.add(slider);
+  const key=new T.Group();
+  rocker(key);
+  batch(key);
+  key.name='rocker';
+  key.children.forEach(mesh=>mesh.userData.layer='switch');
+  layers.switch.add(key);
   return layers;
 }

@@ -13,6 +13,7 @@ export const parts = {
   },
   ppg:{
     category:'Optical sensing', name:'Five-wavelength PPG',
+    inspect:'Inspect optical module', back:'View full board',
     closeup:'U3 is a Marktech MTMD6788594SMT6. One package holds five emitters at 670, 770, 810, 850 and 950 nm. D1 to D4 are the four photodiodes around it.',
     description:'The central emitter sends five wavelengths of light toward the wrist. Four VEMD8082 photodiodes collect the reflections. The ADPD4101 reads their signals for effort estimation.'
   },
@@ -21,12 +22,14 @@ export const parts = {
     description:'The lithium-ion cell shares a layer with the IMU, filling the space between the custom PCB and the Luckfox board. Both boards draw power from the same cell.'
   },
   port:{
-    category:'Charging', name:'USB-C charging port',
-    description:'The USB-C connector sits on the edge of the Luckfox Pico Zero. The opening in the case lines up with the connector so you can charge the wristband with the lid in place.'
+    category:'Connection', name:'USB-C power and data',
+    inspect:'Check case opening', back:'View board connector',
+    closeup:'Look through the opening to see the recessed USB-C socket. The plug body fits into the opening between the lid and the strap loop.',
+    description:'This USB-C port supplies power to the Luckfox Pico Zero and transfers data. Charging the battery would require a separate charging circuit.'
   },
   switch:{
-    category:'Power control', name:'Slide switch',
-    description:'The slide switch is mounted on the IMU end of the case. Select the switch in the 3D view to try both positions.'
+    category:'Power control', name:'0/1 rocker switch',
+    description:'The rocker sits in the middle of the case wall next to the IMU. Press 1 on the model to turn it on or 0 to turn it off.'
   },
   lid:{
     category:'Enclosure', name:'Top cover',
@@ -34,11 +37,13 @@ export const parts = {
   },
   base:{
     category:'Enclosure', name:'Lower housing',
-    description:'The black housing holds the board stack above the wrist. The optical opening and internal supports are illustrated here.'
+    inspect:'Fit the sensor board', back:'Remove the board',
+    closeup:'The board sits on four posts with equal gaps on opposite sides. The long black socket connects to the Luckfox board. The sensors face down toward the wrist.',
+    description:'The green sensor board sits in the centre of the case. The optical window lines up with the emitter and four photodiodes. A loop on each side holds the strap.'
   },
   band:{
-    category:'Wear', name:'Strap & keeper',
-    description:'The black strap wraps over the lid and through a side keeper. This keeps the optical sensing surface against the wrist during exercise.'
+    category:'Wear', name:'Woven strap',
+    description:'The black strap passes through both side loops and across the white lid to keep the optical sensors against the wrist during exercise.'
   }
 };
 export const projections = {

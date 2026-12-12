@@ -8,7 +8,7 @@ const next=find('[data-next]');
 const previous=find('[data-previous]');
 const back=find('.return-all');
 const power=find('[data-power]');
-const optics=find('[data-optics]');
+const inspectButton=find('[data-inspect]');
 const views=Object.keys(projections);
 const order=Object.keys(parts);
 const stills=[...studio.querySelectorAll('img[data-still]')];
@@ -39,9 +39,9 @@ function select(name,manual=false){
     find('.research-link').hidden=!all;
     previous.hidden=back.hidden=all;
     power.hidden=name!=='switch';
-    optics.hidden=name!=='ppg';
-    optics.setAttribute('aria-pressed','false');
-    optics.querySelector('span').textContent='Inspect optical module';
+    inspectButton.hidden=!component?.inspect;
+    inspectButton.setAttribute('aria-pressed','false');
+    inspectButton.querySelector('span').textContent=component?.inspect || '';
     previous.setAttribute('aria-label',projection?'Previous view':'Previous part');
     next.textContent=projection?'Next view':all?'Explore the parts':
       name===order.at(-1)?'Reassemble':'Next part';
@@ -52,19 +52,25 @@ function select(name,manual=false){
     studio.dataset.view=name;
   }
 }
-function flip(){
-  powered=!powered;
+function flip(on=!powered){
+  powered=on;
   power.setAttribute('aria-pressed',String(powered));
   power.querySelector('span').textContent=powered?'Switch on':'Switch off';
   viewer?.setPower(powered);
 }
-power.addEventListener('click',flip);
-optics.addEventListener('click',()=>{
-  const inspect=optics.getAttribute('aria-pressed')!=='true';
-  optics.setAttribute('aria-pressed',String(inspect));
-  optics.querySelector('span').textContent=inspect?'View full board':'Inspect optical module';
-  find('[data-description]').textContent=inspect?parts.ppg.closeup:parts.ppg.description;
-  viewer?.show('ppg',false,null,inspect);
+power.addEventListener('click',event=>{
+  if(event.target.tagName!=='I')return flip();
+  const box=event.target.getBoundingClientRect();
+  flip(event.clientX>box.left+box.width/2);
+});
+inspectButton.addEventListener('click',()=>{
+  const part=parts[current];
+  const inspect=inspectButton.getAttribute('aria-pressed')!=='true';
+  if(current==='port'||current==='base')setSlider(inspect?0:100);
+  inspectButton.setAttribute('aria-pressed',String(inspect));
+  inspectButton.querySelector('span').textContent=inspect?part.back:part.inspect;
+  find('[data-description]').textContent=inspect?part.closeup:part.description;
+  viewer?.show(current,false,null,inspect);
 });
 for(const button of buttons) button.addEventListener('click',()=>{
   select(button.dataset.select);

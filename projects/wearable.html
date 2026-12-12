@@ -29,27 +29,26 @@
     <section id="device" class="studio" aria-label="Interactive wearable" data-view="exploded">
       <div class="device-stage">
         <div class="device-shadow"></div>
-        <img class="still" data-still="exploded" alt="Exploded wristband showing the boards, battery, charging port, switch and enclosure" src="./wearable/assembly.webp">
+        <img class="still" data-still="exploded" alt="Exploded wristband showing the boards, battery, USB-C port, switch and enclosure" src="./wearable/assembly.webp">
         <img class="still" data-still="assembled" hidden alt="Assembled wristband with a black strap and white lid" src="./wearable/assembled.webp" loading="lazy">
         <img class="still" data-still="cpu" src="./wearable/cpu.webp" alt="Luckfox Pico Zero" loading="lazy" hidden>
         <img class="still" data-still="imu" src="./wearable/imu.webp" alt="LSM9DS0 · IMU" loading="lazy" hidden>
         <img class="still" data-still="ppg" src="./wearable/ppg.webp" alt="Five-wavelength PPG" loading="lazy" hidden>
         <img class="still" data-still="battery" src="./wearable/battery.webp" alt="Lithium-ion battery" loading="lazy" hidden>
-        <img class="still" data-still="port" src="./wearable/port.webp" alt="USB-C charging port" loading="lazy" hidden>
-        <img class="still" data-still="switch" src="./wearable/switch.webp" alt="Slide switch" loading="lazy" hidden>
+        <img class="still" data-still="port" src="./wearable/port.webp" alt="USB-C power and data" loading="lazy" hidden>
+        <img class="still" data-still="switch" src="./wearable/switch.webp" alt="0/1 rocker switch" loading="lazy" hidden>
         <img class="still" data-still="lid" src="./wearable/lid.webp" alt="Top cover" loading="lazy" hidden>
         <img class="still" data-still="base" src="./wearable/base.webp" alt="Lower housing" loading="lazy" hidden>
-        <img class="still" data-still="band" src="./wearable/band.webp" alt="Strap &amp; keeper" loading="lazy" hidden>
+        <img class="still" data-still="band" src="./wearable/band.webp" alt="Woven strap" loading="lazy" hidden>
         <img class="still" data-still="top" src="./wearable/top.webp" alt="Board view · Top" loading="lazy" hidden>
         <img class="still" data-still="side" src="./wearable/side.webp" alt="Board view · Side" loading="lazy" hidden>
         <img class="still" data-still="bottom" src="./wearable/bottom.webp" alt="Board view · Bottom" loading="lazy" hidden>
-        <svg class="assembly-routes" aria-hidden="true"><path/><path/><path/></svg>
         <canvas class="device-render" tabindex="0" role="group" aria-label="3D wristband. Drag or press the arrow keys to rotate. Use plus and minus to zoom. Home resets the view." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - Home"></canvas>
         <div class="annotations">
           <button type="button" data-point="band" data-select="band" class="left-label" hidden>Strap</button>
           <button type="button" data-point="lid" data-select="lid" class="left-label" hidden>Lid</button>
           <button type="button" data-point="battery" data-select="battery" hidden>Battery</button>
-          <button type="button" data-point="port" data-select="port" class="left-label" hidden>Charge</button>
+          <button type="button" data-point="port" data-select="port" class="left-label" data-no-translate hidden>USB-C</button>
           <button type="button" data-point="switch" data-select="switch" class="left-label" hidden>Switch</button>
           <button type="button" data-point="cpu" data-select="cpu" hidden>Processor</button>
           <button type="button" data-point="imu" data-select="imu" class="left-label" data-no-translate hidden>IMU</button>
@@ -68,7 +67,7 @@
             <div class="card-meta"><i aria-hidden="true"></i><span data-category>Wearable sensing</span><small data-order></small></div>
             <h1 data-name>Strength training wristband</h1>
             <p data-description>How hard was that last rep? This wristband uses motion and optical signals to count repetitions, measure tempo and estimate effort.</p>
-            <button class="optics-control needs-gl" type="button" data-optics aria-pressed="false" hidden>
+            <button class="inspect-control needs-gl" type="button" data-inspect aria-pressed="false" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
               <span>Inspect optical module</span>
             </button>

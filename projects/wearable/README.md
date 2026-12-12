@@ -4,11 +4,12 @@ The parent page loads local JavaScript modules and a small set of local renders.
 
 ## Geometry and layout
 
-- `model.js` builds the parts. X follows the long edge, +Y points to the lid and +Z faces the strap keeper. One model unit represents one millimetre. The enclosure envelope is 75.5 × 46 × 29.7 mm. Other dimensions, including the battery pouch, switch body, supports, and clearances, are visual approximations.
-- The IMU and battery share a layer between Luckfox Pico Zero and the custom PCB. The slide switch sits at the IMU end. The USB-C socket has its own picking target and moves with the Luckfox board. The case has openings for both controls.
+- In `model.js`, X follows the long edge, +Y points to the lid and +Z faces USB-C. One model unit represents one millimetre. The main case measures 75.5 × 46 × 29.7 mm excluding the lateral strap loops. The lid is white. The case, loops and webbing are black. The eyelet thickness, switch, battery and clearances are estimates.
+- The green board is centred under the computer. The battery and IMU share the space in between. A 0/1 rocker sits at the centre of the short wall nearest the IMU. Both sides of the rocker respond to presses in the detail view.
+- The USB-C receptacle moves with the computer. A recess lets the plug housing reach the connector while the boards stay centred. The interface supplies power and carries data. Battery charging would require a separate circuit. See the [Luckfox Pico Zero schematic](https://github.com/LuckfoxTECH/Luckfox-Pico-docs/blob/main/Hardware/Schematic/Luckfox-Pico-Zero.pdf) for H2 and D23.
 - J2 is aligned with the IMU header. U3, the four photodiodes, and the analog front end are on the skin side. The optical window follows the same center as U3. Viewed from below with the long header at the top, the sensor is on the left and the J2 row on the right.
-- `viewer.js` projects guide lines behind the model using the mounting coordinates. The slider moves the strap and switch clear of the housing before separating the electronics. The three orthographic views hide the enclosure and switch.
-- `explorer.js` manages the bilingual card, previous/next controls, optical close-up, switch and static fallback. The switch is a visual demonstration. No measurements or charging state are simulated.
+- `positionDevice()` in `viewer.js` drives both assembly and disassembly. The strap retracts at the two slots before moving sideways. The rocker clears its opening before it turns. Unselected layers fade in place to preserve board clearances. The three orthographic views hide the enclosure and switch.
+- `explorer.js` manages the bilingual card, part controls, inspection views and static fallback. The base view can seat the PCB on its supports. The USB-C view can show the connection through the case. PPG inspection centres the emitter. The switch is a visual demonstration.
 
 ## Local checks
 
