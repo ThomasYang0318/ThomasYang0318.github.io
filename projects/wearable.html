@@ -29,14 +29,30 @@
     <section id="device" class="studio" aria-label="Interactive wearable" data-view="exploded">
       <div class="device-stage">
         <div class="device-shadow"></div>
-        <img class="still" alt="Exploded view of the wristband, case and three circuit boards" src="./wearable/assembly.webp">
-        <img class="still" hidden alt="Assembled wristband with a black strap and white lid" src="./wearable/assembled.webp" loading="lazy">
+        <img class="still" data-still="exploded" alt="Exploded wristband showing the boards, battery, charging port, switch and enclosure" src="./wearable/assembly.webp">
+        <img class="still" data-still="assembled" hidden alt="Assembled wristband with a black strap and white lid" src="./wearable/assembled.webp" loading="lazy">
+        <img class="still" data-still="cpu" src="./wearable/cpu.webp" alt="Luckfox Pico Zero" loading="lazy" hidden>
+        <img class="still" data-still="imu" src="./wearable/imu.webp" alt="LSM9DS0 · IMU" loading="lazy" hidden>
+        <img class="still" data-still="ppg" src="./wearable/ppg.webp" alt="Five-wavelength PPG" loading="lazy" hidden>
+        <img class="still" data-still="battery" src="./wearable/battery.webp" alt="Lithium-ion battery" loading="lazy" hidden>
+        <img class="still" data-still="port" src="./wearable/port.webp" alt="USB-C charging port" loading="lazy" hidden>
+        <img class="still" data-still="switch" src="./wearable/switch.webp" alt="Slide switch" loading="lazy" hidden>
+        <img class="still" data-still="lid" src="./wearable/lid.webp" alt="Top cover" loading="lazy" hidden>
+        <img class="still" data-still="base" src="./wearable/base.webp" alt="Lower housing" loading="lazy" hidden>
+        <img class="still" data-still="band" src="./wearable/band.webp" alt="Strap &amp; keeper" loading="lazy" hidden>
+        <img class="still" data-still="top" src="./wearable/top.webp" alt="Board view · Top" loading="lazy" hidden>
+        <img class="still" data-still="side" src="./wearable/side.webp" alt="Board view · Side" loading="lazy" hidden>
+        <img class="still" data-still="bottom" src="./wearable/bottom.webp" alt="Board view · Bottom" loading="lazy" hidden>
+        <svg class="assembly-routes" aria-hidden="true"><path/><path/><path/></svg>
         <canvas class="device-render" tabindex="0" role="group" aria-label="3D wristband. Drag or press the arrow keys to rotate. Use plus and minus to zoom. Home resets the view." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - Home"></canvas>
         <div class="annotations">
           <button type="button" data-point="band" data-select="band" class="left-label" hidden>Strap</button>
           <button type="button" data-point="lid" data-select="lid" class="left-label" hidden>Lid</button>
+          <button type="button" data-point="battery" data-select="battery" hidden>Battery</button>
+          <button type="button" data-point="port" data-select="port" class="left-label" hidden>Charge</button>
+          <button type="button" data-point="switch" data-select="switch" class="left-label" hidden>Switch</button>
           <button type="button" data-point="cpu" data-select="cpu" hidden>Processor</button>
-          <button type="button" data-point="imu" data-select="imu" data-no-translate hidden>IMU</button>
+          <button type="button" data-point="imu" data-select="imu" class="left-label" data-no-translate hidden>IMU</button>
           <button type="button" data-point="ppg" data-select="ppg" data-no-translate hidden>PPG</button>
           <button type="button" data-point="base" data-select="base" hidden>Case</button>
         </div>
@@ -48,22 +64,28 @@
             <img src="../assets/images/projects/embedded/wearable/app-live.jpg" alt="Live training screen with exercise, repetitions, tempo, RPE, and estimated VO2" width="297" height="609">
             <img src="../assets/images/projects/embedded/wearable/app-guidance.jpg" alt="" width="291" height="597">
           </div>
-          <div class="reference" hidden>
-            <div class="photo-crop"><img src="../assets/images/projects/embedded/wearable/hardware.jpg" width="623" height="556" alt="Wearable hardware photo"></div>
-            <span>Prototype photo</span>
-          </div>
           <div class="details">
             <div class="card-meta"><i aria-hidden="true"></i><span data-category>Wearable sensing</span><small data-order></small></div>
             <h1 data-name>Strength training wristband</h1>
             <p data-description>How hard was that last rep? This wristband uses motion and optical signals to count repetitions, measure tempo and estimate effort.</p>
+            <button class="optics-control needs-gl" type="button" data-optics aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+              <span>Inspect optical module</span>
+            </button>
+            <button class="power-control needs-gl" type="button" data-power aria-pressed="false" hidden>
+              <i aria-hidden="true"></i><span>Switch off</span>
+            </button>
             <div class="card-actions">
+              <button class="previous" type="button" aria-label="Previous part" data-previous hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+              </button>
               <button class="primary needs-script" type="button" data-next>Explore the parts</button>
               <a class="research-link" href="#research">See the study ↓</a>
               <button class="return-all" type="button" data-select="exploded" hidden>All parts</button>
             </div>
           </div>
         </div>
-        <p class="reconstruction">Reconstructed from photos. Internal spacing and hidden details are approximate.</p>
+        <p class="reconstruction">Illustration based on the prototype. Hidden details and spacing are approximate.</p>
       </div>
       <div class="controls" role="group" aria-label="Model controls">
         <div class="model-tools needs-script">
@@ -82,7 +104,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5v-4a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v5-3a1.5 1.5 0 0 1 3 0v5A6.5 6.5 0 0 1 13.5 22h-1A7 7 0 0 1 7 19L3 13.5c-1.5-2.5 1.5-3.5 3-2L8 14Z"/></svg>
           <span>Drag to rotate · Select a part</span>
         </p>
-        <p class="no-gl">Static views · Select a view to compare photos.</p>
+        <p class="no-gl">Static view · Choose a component or viewing angle.</p>
       </div>
       <div class="view-options needs-script" role="group" aria-label="Circuit board views">
         <span>Board views</span>
@@ -121,7 +143,11 @@
         <div class="case-content">
           <p>The 75.5 × 46.0 × 29.7 mm prototype integrates a custom PCB, a 3D-printed enclosure, a lithium-ion battery, and a Luckfox Pico Zero. Its LSM9DS0 nine-axis IMU supplies three-axis acceleration and three-axis angular velocity to the motion model.</p>
           <p>The reflectance PPG module uses 670, 770, 810, 850, and 950 nm light, four photodiodes, and an ADPD4101 analog front end. Synchronized IMU and optical signals are processed on the device, and results are sent to the smartphone via Bluetooth.</p>
-          <figure class="case-image manuscript-figure"><img src="../assets/images/projects/embedded/wearable/hardware.jpg" width="623" height="556" loading="lazy" alt="Top, side, and bottom views of the wearable hardware" /><figcaption>Hardware configuration from manuscript Fig. 2(b).</figcaption></figure>
+          <div class="board-views" role="group" aria-label="Circuit board views">
+            <a href="#device" data-board="top"><img src="./wearable/top.webp" loading="lazy" alt=""><span>Top</span></a>
+            <a href="#device" data-board="side"><img src="./wearable/side.webp" loading="lazy" alt=""><span>Side</span></a>
+            <a href="#device" data-board="bottom"><img src="./wearable/bottom.webp" loading="lazy" alt=""><span>Bottom</span></a>
+          </div>
         </div>
       </div>
     </section>

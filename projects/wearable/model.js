@@ -184,10 +184,6 @@ function computer(g) {
     txt('ARM',-1.48,0,1.06,pi/2,'#989488');
     txt('•',-4.56,-4.5,1.28);
   });
-  box(g,nickel,20.93,2.28,12.34,8.95,3.33,7.7,.58);
-  box(g,black,20.93,2.24,16.165,8.02,2.52,.28,.13);
-  box(g,steel,20.93,2.24,16.33,5.65,.5,.23,.1);
-  for(let i=0;i<9;i++)box(g,gold,18.83+i*.528,2.48,16.27,.2,.12,.3);
   for (const x of [3.18,9.45]) {
     box(g,white,x,1.93,12.61,4.34,2.5,3.64,.31);
     box(g,nickel,x,3.11,12.61,3.84,.3,3.37,.14);
@@ -232,94 +228,116 @@ function computer(g) {
 
 function inertia(g) {
   // The IMU daughterboard is shorter than the computer and mounted to one side.
-  board(g,red,30.8,1.15,14.1,[[-12.7,4.49,1.1],[12.7,4.49,1.1]],1.35,tin);
-  box(g,socket,.02,-1.6,-4.89,30.08,2.06,2.45,.13);
-  for(let i=0;i<12;i++){
-    const x=(i-5.5)*2.54;
-    disc(g,tin,x,.7,-4.9,.93,.27,12);
-    box(g,nickel,x,-1.45,-4.9,.55,4.92,.55);
+  board(g,red,33.64,1.15,15.88,[[-15.1,6.2,.92],[14.1,6.2,.92]],.84,tin);
+  box(g,socket,.02,-1.6,-4.98,32.21,2.06,2.45,.13);
+  for(let i=0;i<13;i++){
+    const x=imuPin(i);
+    disc(g,tin,x,.7,-4.98,.93,.27,12);
+    box(g,nickel,x,-2.15,-4.98,.55,6.29,.55);
     smd(g,x,-2.78,.58,i);
   }
   ic(g,-.33,.94,.58,3.53,3.53);
   ic(g,4.29,.73,.58,2.14,2.14);
   for (const x of [-10.7,-7.7,-5.3,8.6,11.4])for(let i=0;i<3;i++)smd(g,x,-.8+1.4*i,.58,i);
-  printing(g,0,.62,0,30.8,14,(c,t,line)=>{
+  printing(g,0,.62,0,33.46,14,(c,t,line)=>{
     t('LSM9DS0',.4,5.58,1.35,pi);
     t('9DOF',7,5.58,.98,pi);
     t('IMU',-6.3,5.48,1.07,pi);
-    for(let i=0;i<12;i++)t(['VIN','3V','GND','SCL','SDA','SDO','CS','DR','INT','G','X','M'][i],(i-5.5)*2.54,-1.78,.58,pi/2);
+    for(let i=0;i<13;i++)t(['VIN','3V','GND','SCL','SDA','SDOG','SDOXM','CSG','CSXM','INT1','INT2','DRDY','INTG'][i],imuPin(i),-1.78,.58,pi/2);
     line([[-10.1,3.65],[-10.1,-.19],[-6.7,-.19]],'#ffefe6',.21);
     c.strokeStyle='#ffe3da'; c.lineWidth=.13; c.strokeRect(-2.5,-1.52,4.53,4.68);
   });
 }
 
+// Board coordinates are read from the two faces of the prototype. Looking
+// at the underside reverses X. J2 lines up with the IMU on the opposite face.
+export const imuX=-16.04, imuZ=-1.52;
+export const optX=19.84, optZ=.04;
+const imuPin = i => (i-6)*2.54;
 function optics(g) {
-  // The sensor cluster is soldered to the underside of the green board. Turn the
-  // board around its long axis in the viewer before entering the bottom view.
-  board(g,green,64,1.38,29.6,outerHoles,.94,null);
-  for(const [x,z] of outerHoles) for(const y of [-.7,.7]) ring(g,tin,x,y,z,1.59,.13);
-  box(g,socket,0,5.06,-10.48,50.86,8.73,5.04,.26);
+  const j2=Array.from({length:13},(_,i)=>[imuX+imuPin(i),-6.5,.56]);
+  const clearance=[[-31.14,4.68,.97],[-1.94,4.68,.97]];
+  board(g,green,67.5,1.38,32.0,[...outerHoles,...j2,...clearance],.33,null);
+  for(const [x,z] of outerHoles)for(const y of [-.7,.7])ring(g,tin,x,y,z,1.53,.088);
+  const header=rect(50.86,5.04,.26);
   for(let row=0;row<2;row++)for(let i=0;i<20;i++){
     const x=pitch(i), z=-11.75+2.54*row;
-    box(g,black,x,9.436,z,1.77,.03,1.76);
-    box(g,steel,x,9.462,z,1.03,.04,.98);
-    box(g,black,x,9.49,z,.8,.02,.75);
-    disc(g,tin,x,-.83,z,.91,.29,12);
-    disc(g,nickel,x,-1.03,z,.56,.19,12);
+    const cut=new T.Path(rect(1.42,1.42,.09).getPoints(3).map(pt=>pt.add(new T.Vector2(x,-10.48-z))));
+    header.holes.push(cut);
+    box(g,steel,x,8.57,z,1.38,.13,1.4);
+    box(g,black,x,8.65,z,1.15,.06,1.15);
+    // Rounded through-hole solder fillets on the reverse face.
+    disc(g,tin,x,-.82,z,.9,.3,12);
+    ring(g,tin,x,-.97,z,.56,.25);
+    box(g,nickel,x,-1.14,z,.63,.37,.63,.11);
   }
-  box(g,socket,-14.8,1.71,-4.15,30.21,2.07,2.51,.13);
-  for (let i=0;i<12;i++) {
-    const x=-14.8+(i-5.5)*2.54;
-    disc(g,gold,-x,-.74,-4.15,.91,.13,12);
-    disc(g,black,-x,-.84,-4.15,.53,.17,12);
-    box(g,black,x,2.78,-4.15,1.46,.08,1.53);
-  }
-  printing(g,0,.714,0,64,29.6,(_,txt,line)=>{
-    for(let i=0;i<8;i++){
-      const x=-16+i*2.5;
-      line([[x,-3],[x,1+i*.46],[x+7,8+i*.46],[19+i*.48,8+i*.46],[21+i*.48,6+i*.46],[21+i*.48,2]],'#2d7554',.15);
-      line([[21-i*2.54,-8],[21-i*2.54,-4+i*.5],[19-i*2.54,-2+i*.5],[19-i*2.54,2+i*.42]],'#0b4938',.26);
+  const strip=shell(g,socket,header,5.06,8.73,.035);
+  strip.position.z=-10.48;
+  for(const [x,z] of j2)for(const y of [-.708,.708])ring(g,gold,x,y,z,.736,.182);
+  printing(g,0,.722,0,67.5,32,(ctx,txt,line)=>{
+    const ink='#e9f0de';
+    ctx.strokeStyle=ink;ctx.lineWidth=.14;
+    ctx.beginPath();ctx.roundRect(-32.54,-14.83,65.08,29.66,3.14);ctx.stroke();
+    line([[-32.54,-7.66],[.75,-7.66],[.75,7.48],[-32.54,7.48]],ink,.14);
+    txt('J2',-18.88,8.49,1.04,0,ink);
+    txt('J1',.35,-7.95,.75,pi,ink);
+    txt('1',-26,-9.06,.8,0,ink);
+    txt('2',-26,-11.81,.8,0,ink);
+    for(let i=0;i<7;i++){
+      const x=5.54+i*1.51;
+      line([[x,-7.92],[x,-3.25],[x-1.05,-2.2],[x-1.05,1.1],[x-2.99,3.04],[x-3,8.2]],'#0c4936',.24);
     }
-    txt('IMU',-10.5,4.85,1.36,0,'#cdd7b7');
-    for(let i=0;i<3;i++)txt('+',21+i*2,12,1.3);
+    for(let i=0;i<4;i++){
+      const z=1.16+i*.41;
+      line([[-1.07-i*2.53,-5.59],[-1.07-i*2.53,-3.77],[2.4-i*2.53,-.3],[2.4-i*2.53,z],[5.2,z],[7.72,z+2.52],[7.72,10.23]],'#1b6044',.13);
+    }
+    line([[-21,3.08],[-17.3,3.08],[-9.74,10.64],[18.8,10.64],[21.24,8.2]],'#0b3e30',.21);
+    line([[18.15,-8.35],[18.15,-4.7],[24.1,1.25],[24.1,9.85]],'#0b4230',.22);
   });
-  const x=-18.7, z=.73;
-  box(g,green,x,-.969,z,16.3,.56,16.23,.23);
-  // Four dark photodiodes around the central multiwavelength source.
+  // D1–D4 are surface-mounted on the board itself around the five-die LED.
+  const ink=mat(0x16151a,.15,.25);
   for(let i=0;i<4;i++){
     const angle=i*pi/2;
-    const a=x+6.04*Math.cos(angle), b=z+6.04*Math.sin(angle);
-    for(const [m,y,w,d,h] of [[tin,-1.38,2.78,4.78,.3],[black,-1.76,2.68,4.17,.56],[glass,-2.08,2.25,3.64,.19]]) {
-      box(g,m,a,y,b,w,h,d,.16).rotation.y=angle;
+    const x=optX+6.57*Math.cos(angle),z=optZ+6.57*Math.sin(angle);
+    for(const [m,y,w,h,d] of [[black,-.94,2.93,.47,5.02],[tin,-1.209,2.44,.12,4.07],[ink,-1.301,2.06,.11,3.74]]){
+      box(g,m,x,y,z,w,h,d,.052).rotation.y=angle;
     }
+    box(g,ceramic,x+.98*Math.cos(angle)-2.1*Math.sin(angle),-1.298,z+.98*Math.sin(angle)+2.1*Math.cos(angle),.33,.15,.43,.045);
   }
-  box(g,nickel,x,-1.48,z,5.82,.43,5.82,.19);
-  box(g,white,x,-1.78,z,5.32,.66,5.32,.19);
-  disc(g,ceramic,x,-2.15,z,1.65,.19,26);
-  disc(g,white,x,-2.32,z,1.44,.21,26);
-  for (let j=0;j<5;j++) {
-    const theta=j*2*pi/5;
-    box(g,j===0 ? gold : tin,x+.7*Math.cos(theta),-2.454,z+.7*Math.sin(theta),.48,.1,.48);
+  for(const sign of [-1,1])for(let i=-1;i<=1;i++)box(g,tin,optX+sign*2.86,-.894,optZ+i*1.52,1.15,.45,1.04,.13);
+  box(g,white,optX,-1.15,optZ,5.07,.97,5.08,.15);
+  disc(g,ceramic,optX,-1.65,optZ,2.19,.06,32);
+  disc(g,white,optX,-1.693,optZ,1.69,.06,32);
+  for(const [dx,dz] of [[-.6,-.24],[-.6,.24],[0,-.24],[0,.24],[.6,0]]){
+    box(g,steel,optX+dx,-1.745,optZ+dz,.39,.054,.35,.018);
+    box(g,gold,optX+dx,-1.778,optZ+dz,.15,.02,.15);
   }
-  ic(g,-3.72,.08,-.69,3.89,3.81,-1);
-  for(let i=0;i<9;i++)smd(g,5.82+i*1.92,.97,-.69,i,-1);
-  for(let i=0;i<6;i++){
-    const xx=-8.2+i*3.26;
-    box(g,chip,xx,-1.26,9.6,1.91,1.13,1.41,.15);
-    for(const dz of [-1,1])box(g,nickel,xx,-.91,9.6+dz*.88,.82,.47,.75);
+  // U2 is the optical front end. Keep five packages and their traces along the edge.
+  box(g,mat(0x667799,.24,.52),3.56,-.992,-.34,2.28,.63,3.23,.11);
+  for(const z of [-2.53,-.61,1.39])smd(g,7.58,z,-.69,z>0?0:1,-1);
+  smd(g,-.85,.1,-.69,0,-1);
+  const caps=[-9.16,-11.1,-13.1,-15.14,-22.01,-23.6];
+  for(const x of caps)smd(g,x,2.01,-.69,0,-1);
+  ic(g,-18.5,2.01,-.69,1.53,2.81,-1);
+  smd(g,-7.63,10.98,-.69,0,-1);
+  for(let i=0;i<5;i++){
+    const x=13.11-i*4.05;
+    box(g,chip,x,-1.13,10.48,2.92,.95,1.51,.12);
+    for(const [dx,dz] of [[-.97,1.03],[.97,1.03],[0,-1.03]])box(g,tin,x+dx,-1.02,10.48+dz,.93,.57,1.66,.11);
   }
-  printing(g,0,-.714,0,64,29.6,(_,txt,line)=>{
+  printing(g,0,-.724,0,67.5,32,(ctx,txt,line)=>{
+    const ink='#e5ede8';
     for(let i=0;i<5;i++){
-      line([[-24+i*2,-6],[-24+i*2,-4],[-21+i*2,-1],[3+i,-1]],'#378568',.22);
-      line([[3+i,2],[3+i,5],[8+i,10]],'#326951',.17);
+      const x=-13.11+i*4.05;
+      line([[x,9.63],[x,8.39],[x+1.8,6.59],[7.4+i*.42,6.59-i*.4],[9.1+i*.42,4.89-i*.4],[9.1+i*.42,-1],[5.06,-3.26-i*.35],[-3.75,-3.26-i*.35]],'#34735c',.117);
+      txt(['TR5','TR4','TR1','TR2','TR3'][i],x,13.65,.99,0,ink);
     }
-    for(let i=0;i<9;i++)txt('R'+(i+1),-5.82-i*1.92,3.16,.72);
-    for(let i=0;i<6;i++)txt('Q'+(i+1),8.2-i*3.26,11.97,.82);
-    txt('AFE',3.55,3.4,.95);
-  },true);
-  printing(g,x,-1.27,z,15.8,15.8,(_,txt)=>{
-    txt('D1',3.5,-5.82,.89); txt('D2',5.74,3.39,.89);
-    txt('D3',-3.66,5.68,.89); txt('D4',-5.86,-3.52,.89);
+    for(const [x,z,id] of [[-26.4,3.59,'D1'],[-16.2,6.63,'D2'],[-13.28,3.55,'D3'],[-16.28,-6.62,'D4'],[-19.85,-3.34,'U3'],[-3.5,-2.68,'U2'],[18.48,.11,'U1'],[.82,-1.53,'C8'],[7.62,9.27,'C9']]){
+      txt(id,x,z,1.01,0,ink);
+    }
+    for(const [i,x] of caps.entries())txt('C'+(6-i),-x,.15,.91,0,ink);
+    line([[-29.17,3.12],[-29.17,-1.73],[-27.62,-3.28],[-25.11,-3.28],[-25.11,-6.41],[-23.23,-8.3],[-9.68,-8.3],[-7.68,-6.3]],'#054130',.3);
+    for(let i=0;i<3;i++)line([[-21.01+i*.41,3.02],[-21.01+i*.41,4.12],[-16.03+i*.41,4.12],[-14.48+i*.41,5.67],[-7.09,5.67+i*.36]],'#34735c',.12);
   },true);
 }
 
@@ -348,19 +366,146 @@ function cover(g) {
     mat(0xe2e4e6,.03,.68,{map:grain,bumpMap:grain,bumpScale:.19,aoMap:contact}),0,1.984,0);
   top.rotation.x=-pi/2;
 }
+// Locations refer to the assembled coordinate system, in model millimetres.
+// +Z faces the keeper. The red IMU and the slide switch are on the -X end.
+export const boardZ=4.74;
+export const mount = {
+  switch: {x:-37.75,y:-5.24,z:boardZ+1.8, yaw:-pi/2, w:12.47,h:5.53,r:.66},
+  port:   {x:20.93,y:4.49,z:23, yaw:0, w:12.0,h:6.27,r:2.26}
+};
+const baseY=-1.975;
+
+function caseWalls(g){
+  // Make real apertures in the two panels. The other two sides are unbroken.
+  const radius=2.75, thick=2.05, maxX=37.75, maxZ=23;
+  const cx=maxX-radius, cz=maxZ-radius;
+  const height=25.34, centerY=-.2;
+  function panel(half,depth,yaw){
+    const shape=rect(half*2,height,.001);
+    for(const item of Object.values(mount)){
+      if(item.yaw!==yaw)continue;
+      const u=item.x*Math.cos(yaw)-item.z*Math.sin(yaw);
+      const hole=rect(item.w,item.h,item.r).getPoints(12);
+      shape.holes.push(new T.Path(hole.map(pt=>pt.add(new T.Vector2(u,item.y-baseY-centerY)))));
+    }
+    const geom=new T.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,curveSegments:2});
+    const distance=depth-thick;
+    add(g,geom,housing,Math.sin(yaw)*distance,centerY,Math.cos(yaw)*distance).rotation.y=yaw;
+  }
+  panel(cx,maxZ,0);
+  panel(cx,maxZ,pi);
+  panel(cz,maxX,-pi/2);
+  panel(cz,maxX,pi/2);
+  for(let i=0;i<4;i++){
+    const a=i*pi/2,b=a+pi/2;
+    const corner=new T.Shape();
+    corner.absarc(0,0,radius,a,b,false);
+    corner.absarc(0,0,radius-thick,b,a,true);
+    corner.closePath();
+    const round=shell(g,housing,corner,centerY,height,0);
+    round.position.x=Math.sign(Math.cos(a+.1))*cx;
+    round.position.z=-Math.sign(Math.sin(a+.1))*cz;
+  }
+  const rim=rect(75.08,45.58,2.54);
+  rim.holes.push(rect(71.82,42.32,.91));
+  shell(g,housing,rim,12.626,.498,.21);
+}
+
+// The cell fills the empty half of the board stack next to the red IMU.
+// Foil, crimped edges, insulating tape and lead routing are visual approximations.
+function cell(g) {
+  const foil=mat(0xc9ced4,.58,.34);
+  const wrap=mat(0xe4a32b,.32,.34);
+  const tape=mat(0xd38a15,.25,.28);
+  const lead=mat(0xb91618,.06,.43);
+  box(g,foil,-.6,0,0,25.05,6.42,19.73,1.31);
+  box(g,foil,-.76,0,0,25.64,.31,20.38,.15);
+  for(const z of [-9.7,9.7])box(g,tin,-.63,0,z,24.9,.49,.62,.16);
+  box(g,wrap,11.67,0,0,4.15,6.08,19.46,1.03);
+  box(g,tape,13.19,0,0,1.47,5.48,19.03,.5);
+  for(const y of [-3.16,3.16])box(g,wrap,11.05,y,0,3.75,.17,18.2,.07);
+  box(g,black,13.96,.05,0,.31,2.28,17.39,.15);
+  printing(g,-1.52,3.224,0,20.1,15.7,(ctx,txt,line)=>{
+    const ink='#30373c';
+    txt('Li-ion',-3.97,-1.73,3.27,0,ink);
+    // Polarity marks and a battery pictogram avoid inventing a capacity or part number.
+    line([[-8.1,1.4],[7.68,1.4]],ink,.13);
+    line([[4.09,-2.78],[7.53,-2.78],[7.53,-.92],[4.09,-.92],[4.09,-2.78]],ink,.17);
+    line([[7.92,-2.25],[7.92,-1.45]],ink,.32);
+    for(let j=0;j<3;j++) line([[4.74+j,-2.38],[4.74+j,-1.28]],ink,.65);
+    txt('−',7.03,-5.52,1.53,0,ink);
+    txt('+',7.03,5.57,1.51,0,ink);
+    const recycle=[[0,-1.43],[1.13,.86],[-1.13,.86],[0,-1.43]];
+    line(recycle.map(([x,z])=>[x-6.86,z+4.4]),ink,.2);
+    txt('Li',-6.86,4.57,.8,0,ink);
+  });
+  // Short insulated pigtail, kept clear of the rear pin headers.
+  for (const [i,m] of [black,lead].entries()){
+    const k=i*1.04;
+    const path=[[12.88,.02,4+k],[14.34,.14,5+k],[15,.49,7.79+k],
+      [14.18,.82,10.84+k],[10,.54,11.45+k],[6.3,.23,11.14+k],[4.1,.12,11.16+k]];
+    add(g,new T.TubeGeometry(new T.CatmullRomCurve3(path.map(p=>new T.Vector3(...p))),28,.426,9,false),m,0,0,0);
+  }
+  box(g,white,2.94,.11,11.67,3.31,2.28,3.44,.24);
+  box(g,white,2.9,1.44,11.67,2.29,.48,2.76,.12);
+  for(const z of [11,12.34]){
+    box(g,steel,1.266,.09,z,.08,1.21,.86,.03);
+    box(g,tin,3.01,1.016,z,1.11,.44,.56,.09);
+  }
+}
+
+// Component coordinates put the control surface on local +Z.
+// The housing and the control share a common cutout on the IMU side.
+function powerSwitch(g) {
+  box(g,socket,0,0,-2.74,11.68,4.72,3.6,.42);
+  box(g,nickel,0,0,-1.39,12.07,5.01,2.47,.32);
+  box(g,steel,0,0,-.22,12.34,5.32,.52,.22);
+  box(g,black,0,0,.06,8.75,3.51,.38,.17);
+  for(const x of [-5.21,5.21]){
+    const pin=disc(g,tin,x,0,.102,.57,.21,18);
+    pin.rotation.x=pi/2;
+    box(g,steel,x,0,.225,.77,.14,.065,.03);
+  }
+  for(const x of [-3,0,3]){
+    box(g,ceramic,x,0,-4.15,1.8,2.16,.68,.15);
+    box(g,gold,x,0,-4.61,.73,1.17,.49,.1);
+  }
+  for(const x of [-3.4,3.4])box(g,nickel,x,1.99,-2.89,1.61,1.28,1.54,.23);
+}
+function thumb(g) {
+  box(g,socket,0,0,.93,4.51,3.03,2.13,.39);
+  for(let i=-2;i<=2;i++)box(g,chip,i*.8,0,2,.39,2.68,.53,.17);
+  box(g,white,0,0,2.28,.27,1.58,.1,.04);
+}
+
+// The receptacle and the opening in the enclosure are separate geometries.
+function charge(g){
+  const sleeve=rect(8.96,3.32,1.52);
+  sleeve.holes.push(rect(8.29,2.72,1.22));
+  const barrel=new T.ExtrudeGeometry(sleeve,{depth:7.42,bevelEnabled:true,
+    bevelSize:.05,bevelThickness:.06,bevelSegments:2,curveSegments:12});
+  add(g,barrel,nickel,0,0,-7.48);
+  box(g,black,0,0,-6.98,8.31,2.78,.8,.38);
+  box(g,socket,0,0,-3.93,5.98,.68,5.36,.31);
+  for(let i=0;i<12;i++){
+    for(const side of [-1,1])box(g,gold,(i-5.5)*.467,side*.341,-3.9,.195,.05,4.17,.021);
+  }
+  for(const x of [-4.17,4.17])for(const z of [-6.12,-1.12]){
+    box(g,steel,x,-1.28,z,.61,1.05,.99,.16);
+  }
+}
+
 function tray(g) {
-  const outer=rect(74.6,45.1,2.3), inner=rect(71.84,42.8,1.54);
-  outer.holes.push(inner);
-  shell(g,housing,outer,0,25.75,.45);
+  caseWalls(g);
   const floor=rect(74.6,45.1,2.32);
   const port=rect(17.7,17.7,2.22);
-  const path=new T.Path(port.getPoints(40).map(p=>p.add(new T.Vector2(-18.7,-.73))));
+  const path=new T.Path(port.getPoints(40).map(p=>p.add(new T.Vector2(optX,-optZ-boardZ))));
   floor.holes.push(path);
   shell(g,housing,floor,-11.89,1.97,.39);
-  box(g,glass,-18.7,-12.63,.73,17.01,.43,17.01,.21);
+  box(g,glass,optX,-12.63,optZ+boardZ,17.01,.43,17.01,.21);
   for (const [x,z] of outerHoles) {
-    disc(g,housing,x,-10.32,z,2.45,2.72);
-    ring(g,steel,x,-8.95,z,1.36,.19);
+    disc(g,housing,x,-10.32,z+boardZ,2.45,2.72);
+    ring(g,steel,x,-8.95,z+boardZ,1.36,.19);
   }
 }
 
@@ -413,12 +558,19 @@ function strap(g) {
 
 export function buildDevice() {
   const layers = {};
-  for (const [id,make] of Object.entries({band:strap,lid:cover,cpu:computer,imu:inertia,ppg:optics,base:tray})) {
+  for (const [id,make] of Object.entries({band:strap,lid:cover,cpu:computer,imu:inertia,battery:cell,ppg:optics,base:tray,port:charge,switch:powerSwitch})) {
     const obj=new T.Group();
     make(obj);
+    if(id==='battery')for(const item of obj.children){item.scale.z*=.93;item.position.z*=.93;}
     layers[id]=batch(obj);
     obj.name=id;
     obj.children.forEach(child=>child.userData.layer=id);
   }
+  const slider=new T.Group();
+  thumb(slider);
+  batch(slider);
+  slider.name='thumb';
+  slider.children.forEach(mesh=>mesh.userData.layer='switch');
+  layers.switch.add(slider);
   return layers;
 }
