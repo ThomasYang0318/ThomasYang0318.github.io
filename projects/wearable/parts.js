@@ -2,7 +2,7 @@
 // Product links identify the hardware documented in the study.
 export const overview = {
   category:'Inside the prototype', name:'Strength training wristband',
-  description:'One strap holds two stacked boards against the wrist. Select a part to see how it fits, what it does and which components we used.'
+  description:'Select a part to see how it fits, what it does and which components we used.'
 };
 export const parts = {
   band:{
@@ -36,7 +36,7 @@ export const parts = {
   },
   ppg:{
     category:'Optical sensing', name:'Five-wavelength PPG',
-    inspect:'Inspect optical module', back:'View full board',
+    inspect:'Optical specifications', back:'Board description',
     description:'Our double-sided board carries the IMU on top and the optical module and voltage regulator underneath. Four photodiodes collect light reflected from the wrist. The ADPD4101 drives the emitters in sequence, then amplifies, filters and digitizes the signals.',
     closeup:'U3 combines red light at 670 nm with near-infrared light at 770, 810, 850 and 950 nm. Each of the four photodiodes D1–D4 sits about 6.5 mm from the source, measured center to center.',
     sources:[

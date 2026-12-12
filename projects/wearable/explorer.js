@@ -1,4 +1,4 @@
-import { overview, parts, projections } from './parts.js';
+import { overview, parts, projections } from './parts.js?v=20261213-1';
 
 const studio=document.querySelector('#device .studio');
 const find=selector=>studio.querySelector(selector);
@@ -9,6 +9,7 @@ const previous=find('[data-previous]');
 const back=find('.return-all');
 const power=find('[data-power]');
 const inspectButton=find('[data-inspect]');
+const description=find('[data-description]');
 const sources=find('.sources');
 const views=Object.keys(projections);
 const order=Object.keys(parts);
@@ -64,13 +65,20 @@ function select(name,manual=false){
     renderSources(entry.sources);
     find('[data-category]').textContent=entry.category;
     find('[data-name]').textContent=entry.name;
-    find('[data-description]').textContent=wrapped?entry.closeup:entry.description;
+    if(name==='ppg'){
+      const captions=[entry.description,entry.closeup].map((text,index)=>{
+        const span=document.createElement('span');
+        span.textContent=text;
+        span.setAttribute('aria-hidden',String(index!==0));
+        return span;
+      });
+      description.replaceChildren(...captions);
+    }else description.textContent=wrapped?entry.closeup:entry.description;
     const list=projection?views:order;
     find('[data-order]').textContent=all?'': '0'+(list.indexOf(name)+1)+' / 0'+list.length;
     previous.hidden=back.hidden=all;
     power.hidden=name!=='base';
     inspectButton.hidden=!component?.inspect;
-    inspectButton.classList.toggle('needs-gl',!detailStills[name]);
     inspectButton.setAttribute('aria-pressed',String(wrapped));
     inspectButton.querySelector('span').textContent=wrapped?entry.back:component?.inspect || '';
     previous.setAttribute('aria-label',projection?'Previous view':'Previous part');
@@ -94,10 +102,15 @@ power.addEventListener('click',event=>{
 inspectButton.addEventListener('click',()=>{
   const part=parts[current];
   const inspect=inspectButton.getAttribute('aria-pressed')!=='true';
-  if(current==='band'||current==='base')setSlider(inspect?0:100);
   inspectButton.setAttribute('aria-pressed',String(inspect));
   inspectButton.querySelector('span').textContent=inspect?part.back:part.inspect;
-  find('[data-description]').textContent=inspect?part.closeup:part.description;
+  if(current==='ppg'){
+    description.children[0].setAttribute('aria-hidden',String(inspect));
+    description.children[1].setAttribute('aria-hidden',String(!inspect));
+    return;
+  }
+  description.textContent=inspect?part.closeup:part.description;
+  setSlider(inspect?0:100);
   if(viewer)viewer.show(current,false,null,inspect);
   else showStill();
 });
@@ -114,21 +127,17 @@ previous.addEventListener('click',()=>step(-1));
 next.addEventListener('click',()=>step(1));
 slider.addEventListener('input',()=>select(+slider.value===0?'assembled':'exploded',true));
 find('[data-home]').addEventListener('click',()=>select('exploded'));
-for(const button of studio.querySelectorAll('[data-scale]')){
-  button.addEventListener('click',()=>viewer?.scale(1.18**Number(button.dataset.scale)));
-}
 studio.classList.add('enhanced');
 
 function fallback(){
   viewer=null;
   studio.classList.remove('ready');
   studio.classList.add('static');
-  if(!detailVisible() && parts[current]?.inspect)find('[data-description]').textContent=parts[current].description;
   showStill();
 }
 async function start(){
   try{
-    const module=await import('./viewer.js');
+    const module=await import('./viewer.js?v=20261213-1');
     viewer=module.setupViewer(studio,select,fallback,flip);
     studio.classList.add('ready');
     if(current!=='exploded')viewer.show(current,true,null,detailVisible());
