@@ -21,11 +21,11 @@ export const exhibits = [
   { id: 'two-dices', category: 'Games', label: 'Digital logic', name: 'Electronic dice',
     intro: 'Two dice, a handful of logic chips and no software. A circuit rolls the numbers and lights up the result.' },
   { id: 'blender-match-move', category: '3D & film', label: 'Visual effects', name: 'Matching the camera',
-    intro: 'I tracked a moving camera so a 3D character could walk through a real scene without sliding across the ground.' },
+    intro: 'I matched a virtual camera to a real one so a 3D character stays in place as the shot moves.' },
   { id: 'nebula', category: 'Apps & tools', label: 'Product prototype',
     intro: 'What if you could resell an app license? I built the interface for a team prototype that tracks who owns each copy.' },
   { id: 'mini-photoshop', category: 'Apps & tools', label: 'Image processing',
     intro: 'I wrote a small photo editor in C++ to see how changing the math behind a filter changes the picture.' },
   { id: 'stock-assistant', category: 'Apps & tools', label: 'LINE Bot',
-    intro: 'Ask about two stocks in LINE and the bot brings a price comparison chart right into the conversation.' }
+    intro: 'Ask the LINE bot to compare two stocks or draw a price chart without leaving the conversation.' }
 ];
