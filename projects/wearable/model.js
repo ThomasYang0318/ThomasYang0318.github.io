@@ -29,7 +29,6 @@ const chip = mat(0x27272e, .14, .42);
 const green = mat(0x0e5541, .21, .39);
 const red = mat(0xb01722, .16, .38);
 const charcoal = mat(0x232327, .13, .45);
-const glass = mat(0x10242d, .44, .14);
 const lidIvory = mat(0xbbbcc1, .03, .43);
 const housing = mat(0x202025, .16, .37);
 
@@ -527,6 +526,32 @@ function eyelets(g){
   }
 }
 
+// A bevel and a faint diagonal reflection keep the clear cover visible
+// both against the empty cut-out and above the dark photodiodes.
+function opticalWindow(parent){
+  const reflection=texture(256,256,(ctx,w,h)=>{
+    const gloss=ctx.createLinearGradient(0,0,w,h*.64);
+    for(const [stop,alpha] of [[0,.55],[.22,.27],[.24,.91],[.31,.38],
+      [.34,.69],[.35,.32],[.6,.21],[.87,.32],[1,.76]]){
+      gloss.addColorStop(stop,'rgba(255,255,255,'+alpha+')');
+    }
+    ctx.fillStyle=gloss;
+    ctx.fillRect(0,0,w,h);
+  });
+  const glass=mat(0xd3f0ff,.025,.115,{
+    map:reflection,transparent:true,opacity:.32,depthWrite:false,envMapIntensity:1.3
+  });
+  const pane=shell(parent,glass,rect(17.17,17.17,1.99),-12.63,.43,.115);
+  const {position,uv}=pane.geometry.attributes;
+  for(let i=0;i<position.count;i++){
+    uv.setXY(i,.5+position.getX(i)/17.4,.5+position.getZ(i)/17.4);
+  }
+  pane.name='ppg-window';
+  pane.position.x=optX;
+  pane.position.z=optZ+boardZ;
+  pane.renderOrder=2;
+}
+
 function tray(g) {
   caseWalls(g);
   eyelets(g);
@@ -535,7 +560,6 @@ function tray(g) {
   const path=new T.Path(port.getPoints(40).map(p=>p.add(new T.Vector2(optX,-optZ-boardZ))));
   floor.holes.push(path);
   shell(g,housing,floor,-11.89,1.97,.39);
-  box(g,glass,optX,-12.63,optZ+boardZ,17.01,.43,17.01,.21);
   for (const [x,z] of outerHoles) {
     disc(g,housing,x,-10.32,z+boardZ,2.45,2.72);
     ring(g,steel,x,-8.95,z+boardZ,1.36,.19);
@@ -730,6 +754,7 @@ export function buildDevice() {
 
   // These fittings belong to their parent assemblies, including during
   // picking, detail views, and transitions. Only the rocker itself pivots.
+  opticalWindow(layers.base);
   const socketBody=new T.Group();
   receptacle(socketBody);
   batch(socketBody);

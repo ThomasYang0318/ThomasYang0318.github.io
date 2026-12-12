@@ -125,7 +125,11 @@ export function setupViewer(root,select,fail,flip) {
   // Isolate the material opacity per layer. Scaling a PCB would sweep the
   // header sideways through the IMU when changing to an individual part.
   for(const layer of Object.values(model)){
-    layer.traverse(child=>{ if(child.isMesh)child.material=child.material.clone(); });
+    layer.traverse(child=>{
+      if(!child.isMesh)return;
+      child.material=child.material.clone();
+      child.userData.surfaceOpacity=child.material.opacity;
+    });
     scene.add(layer);
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -178,8 +182,10 @@ export function setupViewer(root,select,fail,flip) {
       layer.userData.opacity=opacity;
       layer.traverse(child=>{
         if(!child.isMesh)return;
-        const m=child.material, fade=opacity<.999;
-        m.opacity=opacity;
+        const m=child.material;
+        // Keep the clear window clear after each assembly or detail transition.
+        m.opacity=child.userData.surfaceOpacity*opacity;
+        const fade=m.opacity<.999;
         if(m.transparent!==fade){m.transparent=fade;m.needsUpdate=true;}
       });
     }
@@ -257,7 +263,7 @@ export function setupViewer(root,select,fail,flip) {
       positionDevice(model,next.spread);
       const loc=model[name].position;
       next.x=loc.x; next.y=loc.y+(part.y||0); next.z=loc.z+(part.z||0);
-      if(name==='base' && fitted)Object.assign(next,{yaw:0,pitch:pi/2,width:97,height:77});
+      if(name==='base' && fitted)Object.assign(next,{yaw:-.12,pitch:-1.49,width:94,height:76});
       if(name==='band')Object.assign(next,strapFrame(next.spread));
       if(name==='ppg' && inspect){
         next.x+=optX; next.y-=1.78; next.z+=optZ;
@@ -316,7 +322,9 @@ export function setupViewer(root,select,fail,flip) {
     const bounds=canvas.getBoundingClientRect();
     cursor.set((x-bounds.left)/bounds.width*2-1,1-(y-bounds.top)/bounds.height*2);
     ray.setFromCamera(cursor,camera);
-    return ray.intersectObjects(Object.values(model).filter(layer=>layer.visible),true)[0];
+    // Let a visitor select the optical board through its clear cover.
+    const hits=ray.intersectObjects(Object.values(model).filter(layer=>layer.visible),true);
+    return hits.find(hit=>hit.object.name!=='ppg-window')||hits[0];
   }
 
   let drag=null, pinch=0;

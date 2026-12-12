@@ -40,11 +40,12 @@ function renderSources(products=[]){
   sources.hidden=!links.length;
 }
 
-function loopVisible(){
-  return current==='band' && inspectButton.getAttribute('aria-pressed')==='true';
+const detailStills={band:'band-loop',base:'base-window'};
+function detailVisible(){
+  return !!detailStills[current] && inspectButton.getAttribute('aria-pressed')==='true';
 }
 function showStill(){
-  const pose=loopVisible()?'band-loop':current;
+  const pose=detailVisible()?detailStills[current]:current;
   for(const img of stills)img.hidden=img.dataset.still!==pose;
   studio.dataset.view=current;
 }
@@ -70,7 +71,7 @@ function select(name,manual=false){
     previous.hidden=back.hidden=all;
     power.hidden=name!=='base';
     inspectButton.hidden=!component?.inspect;
-    inspectButton.classList.toggle('needs-gl',name!=='band');
+    inspectButton.classList.toggle('needs-gl',!detailStills[name]);
     inspectButton.setAttribute('aria-pressed',String(wrapped));
     inspectButton.querySelector('span').textContent=wrapped?entry.back:component?.inspect || '';
     previous.setAttribute('aria-label',projection?'Previous view':'Previous part');
@@ -123,7 +124,7 @@ function fallback(){
   viewer=null;
   studio.classList.remove('ready');
   studio.classList.add('static');
-  if(!loopVisible() && parts[current]?.inspect)find('[data-description]').textContent=parts[current].description;
+  if(!detailVisible() && parts[current]?.inspect)find('[data-description]').textContent=parts[current].description;
   showStill();
 }
 async function start(){
@@ -131,7 +132,7 @@ async function start(){
     const module=await import('./viewer.js');
     viewer=module.setupViewer(studio,select,fallback,flip);
     studio.classList.add('ready');
-    if(current!=='exploded')viewer.show(current,true,null,loopVisible());
+    if(current!=='exploded')viewer.show(current,true,null,detailVisible());
   }catch{fallback();}
 }
 

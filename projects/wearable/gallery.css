@@ -275,26 +275,27 @@ html[data-theme="dark"] .card-actions .primary{background:#f1f4ff;color:#0f131b}
 .intro-device.animated{aspect-ratio:auto}
 .intro-device.animated img{display:none}
 .rep-player{
-  border-radius:clamp(16px,1.7vw,26px);overflow:hidden;background:#0e192c;color:#fff8ea;
+  position:relative;border-radius:clamp(16px,1.7vw,26px);overflow:hidden;background:#121519;color:#f8fafb;
   box-shadow:0 20px 44px -26px rgba(11,22,39,.52);
 }
-.rep-player canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;cursor:pointer;touch-action:manipulation}
+.rep-player video{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:3/2;object-fit:cover;pointer-events:none}
+.rep-player canvas{position:relative;display:block;width:100%;height:auto;aspect-ratio:3/2;cursor:pointer;touch-action:manipulation}
 .rep-controls{display:flex;gap:10px;align-items:center;padding:2px 19px 2px 7px}
 .rep-controls button{
   display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;
   color:inherit;border:0;cursor:pointer;touch-action:manipulation;
 }
-.rep-controls button:hover{color:#69f0d4}
+.rep-controls button:hover{color:#90f3cd}
 .rep-controls path{display:none}
 .rep-player[data-action="pause"] .pause,.rep-player[data-action="play"] .play,
 .rep-player[data-action="replay"] .replay{display:block}
 .rep-controls input{
   appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:44px;cursor:pointer;margin:0;
-  background:linear-gradient(to right,#69f0d4 var(--elapsed),#496079 var(--elapsed)) center/100% 4px no-repeat;
+  background:linear-gradient(to right,#90f3cd var(--elapsed),#475053 var(--elapsed)) center/100% 4px no-repeat;
 }
 .rep-controls input::-webkit-slider-thumb{
-  appearance:none;-webkit-appearance:none;border:0;border-radius:50%;background:#69f0d4;width:14px;height:14px;
+  appearance:none;-webkit-appearance:none;border:0;border-radius:50%;background:#90f3cd;width:14px;height:14px;
 }
-.rep-controls input::-moz-range-thumb{border:0;border-radius:50%;background:#69f0d4;width:14px;height:14px}
+.rep-controls input::-moz-range-thumb{border:0;border-radius:50%;background:#90f3cd;width:14px;height:14px}
 .rep-controls span{font:600 12px/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#d1dae8}
-.rep-controls :focus-visible{outline:2px solid #69f0d4;outline-offset:-2px;border-radius:8px}
+.rep-controls :focus-visible{outline:2px solid #90f3cd;outline-offset:-2px;border-radius:8px}

@@ -20,6 +20,7 @@ Object.assign(zhTW,{
   'Strap':'織帶', 'Lid':'上蓋', 'Processor':'運算主板', 'Case':'底殼', 'Battery':'鋰電池',
   'Switch off':'模擬電源關閉', 'Switch on':'模擬電源開啟',
   'Inspect optical module':'放大光學模組', 'View full board':'查看整片電路板',
+  'Light source and four photodiodes behind the clear underside window':'透過底殼透明窗可見中央光源與四顆光電二極體',
   'Fit the sensor board':'裝入感測板', 'Remove the board':'取出感測板',
   'Woven strap formed into a loop':'黑色織帶穿過小扣環後反折',
   'Fasten the buckle':'扣上織帶', 'Unfasten the strap':'解開織帶',
@@ -47,7 +48,7 @@ Object.assign(zhTW,{
   [parts.battery.description]:'鋰電池放在紅色 IMU 旁的空位，與它共用兩層電路板之間的空間。這樣就能把貼近手腕的底面留給光學感測。',
   [parts.ppg.description]:'我們設計的雙面電路板上側裝有 IMU，下側是光學模組和穩壓電路。四顆光電二極體接收手腕反射的光，ADPD4101 依序驅動光源，將接收到的訊號放大、濾波並轉成數位資料。',
   [parts.ppg.closeup]:'中央的 U3 整合了 670 nm 紅光和 770、810、850、950 nm 四種近紅外光。周圍的 D1 到 D4 是光電二極體，每顆中心距離光源中心約 6.5 mm。',
-  [parts.base.description]:'底殼兩側各有一個翼形穿帶環。0／1 翹板開關固定在靠近 IMU 的短邊中央，拆開時會留在殼上。底部開窗對準光學模組。',
-  [parts.base.closeup]:'整片綠色電路板置中落在四個支柱上，黑色排座連接上方主板。底部的開窗偏向一側，正好對準背面的光源與四顆光電二極體。',
+  [parts.base.description]:'底殼兩側各有一個翼形穿帶環。0／1 翹板開關固定在靠近 IMU 的短邊中央，拆開時會留在殼上。底部的透明視窗對準光學模組。',
+  [parts.base.closeup]:'綠色電路板置中架在四個支柱上。透過底部的透明窗，可以看到中央光源和四周的光電二極體。',
   [projections.side.description]:'紅色 IMU 和銀色鋰電池並排放在中間，上方是黑色運算主板，下方是綠色感測板，光學元件朝向手腕。'
 });

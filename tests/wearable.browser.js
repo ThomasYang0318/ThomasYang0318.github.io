@@ -24,10 +24,19 @@ export async function runWearableChecks(browser, baseURL) {
     const play = player.locator('button');
     const seek = player.locator('input');
     await player.waitFor();
+    const film = player.locator('video');
+    await page.waitForFunction(() => document.querySelector('.rep-player video').readyState >= 1);
+    const properties = await film.evaluate(video => [video.duration, video.muted, video.playsInline, video.paused]);
+    assert.deepEqual(properties, [12, true, true, true]);
     assert.equal(await player.getAttribute('data-action'), 'play');
     assert.equal(await seek.inputValue(), '0');
     assert.equal(await play.getAttribute('aria-label'), '播放動畫');
     if (width > 600 && gpu) {
+      await seek.fill('7.1');
+      await page.waitForFunction(() => {
+        const v = document.querySelector('.rep-player video');
+        return !v.seeking && Math.abs(v.currentTime - 7.1) < .05;
+      });
       await seek.press('End');
       assert.equal(await seek.inputValue(), '12');
       assert.equal(await player.getAttribute('data-action'), 'replay');
@@ -60,7 +69,7 @@ export async function runWearableChecks(browser, baseURL) {
     assert.equal(await page.locator('.assembly-routes, .device-stage [stroke-dasharray]').count(), 0);
     // Measure the generated solids independently of the camera and labels.
     const fit = await page.evaluate(async () => {
-      const { buildDevice, mount } = await import('./wearable/model.js');
+      const { buildDevice, mount, optX, optZ, boardZ } = await import('./wearable/model.js');
       const { positionDevice } = await import('./wearable/viewer.js');
       const model = buildDevice();
       function boxes(group) {
@@ -86,6 +95,10 @@ export async function runWearableChecks(browser, baseURL) {
         }
         return inside && outside && through;
       };
+      const pane = model.base.getObjectByName('ppg-window');
+      const clear = pane.parent === model.base && pane.material.transparent &&
+        !pane.material.depthWrite && pane.material.opacity > 0 && pane.material.opacity < .5 &&
+        pane.position.x === optX && pane.position.z === optZ + boardZ;
       const control = model.base.getObjectByName('switch');
       const fixed = control.position.clone();
       const positions = strap.attributes.position;
@@ -132,7 +145,7 @@ export async function runWearableChecks(browser, baseURL) {
         gap = Math.min(gap, imuBack - header.max.z);
       }
       const board = boxes(model.ppg).find(b => b.max.x - b.min.x > 67);
-      return { gap, x: board.min.x + board.max.x, z: board.min.z + board.max.z,
+      return { gap, clear, x: board.min.x + board.max.x, z: board.min.z + board.max.z,
         switchZ: mount.switch.z, travel, attached: control.parent === model.base,
         continuous: model.band.children.filter(n => n.isMesh).length === 1 && !!strap.index,
         buckle: buckle.parent === model.band && fastened && looseBuckle,
@@ -140,6 +153,7 @@ export async function runWearableChecks(browser, baseURL) {
         relaxed, unfolded, closed: endGaps[0], open: endGaps.at(-1), length: lengths[0],
         layers: Object.keys(model).sort() };
     });
+    assert.ok(fit.clear, 'Window must be clear and align with the emitters');
     assert.ok(fit.gap > 0, 'IMU intersects the main header');
     assert.ok(Math.abs(fit.x) < .001 && Math.abs(fit.z) < .001, 'PCB is off centre');
     assert.equal(fit.switchZ, 0);
@@ -333,7 +347,7 @@ export async function runWearableChecks(browser, baseURL) {
         return rgba.filter((v,i) => i % 4 === 3 && v > 0).length;
       }));
     });
-    assert.equal(posters.length,13);
+    assert.equal(posters.length,14);
     await still.locator('[data-select=assembled]').click();
     await still.locator('[data-next]').click();
     assert.match(await still.locator('.still:visible').getAttribute('src'), /band-loop.webp$/);
@@ -341,11 +355,18 @@ export async function runWearableChecks(browser, baseURL) {
     assert.match(await still.locator('.still:visible').getAttribute('src'), /band.webp$/);
     await still.locator('[data-inspect]').click();
     assert.match(await still.locator('.still:visible').getAttribute('src'), /band-loop.webp$/);
+    await still.locator('[data-previous]').click();
+    assert.equal(await still.locator('.studio').getAttribute('data-view'), 'base');
+    await still.locator('[data-inspect]').click();
+    assert.match(await still.locator('.still:visible').getAttribute('src'), /base-window.webp$/);
+    assert.match(await still.locator('[data-description]').innerText(), /透明窗/);
+    await still.locator('[data-inspect]').click();
+    assert.match(await still.locator('.still:visible').getAttribute('src'), /base.webp$/);
     await still.locator('[data-select=bottom]').click();
     assert.equal(await still.locator('.sources a').count(), 3);
     assert.ok(posters.every(count => count > 50), 'Blank static preview');
     assert.ok(await still.locator('#research').isVisible());
   } finally { await still.context().close(); }
   assert.deepEqual(errors, []);
-  return 'Curl animation, seven parts, threaded strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 13 static renders passed.';
+  return 'Curl animation, seven parts, threaded strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 14 static renders passed.';
 }

@@ -48,8 +48,8 @@ export const parts = {
   base:{
     category:'Enclosure', name:'Lower housing',
     inspect:'Fit the sensor board', back:'Remove the board',
-    description:'Two wing-shaped loops guide the strap along the long sides. The 0/1 rocker stays fixed in the middle of the short wall nearest the IMU. The opening in the floor lines up with the optical module.',
-    closeup:'The green board sits centrally on four supports. The black header connects to the processor above. The optical window is offset to match the light source and four photodiodes below.'
+    description:'Two wing-shaped loops guide the strap along the long sides. The 0/1 rocker stays fixed in the middle of the short wall nearest the IMU. A clear window covers the optical module.',
+    closeup:'The board rests on four supports at the centre of the case. Through the clear window you can see the light source and the four photodiodes around it.'
   }
 };
 export const projections = {
