@@ -6,16 +6,17 @@ export async function runTypographyChecks(browser, baseURL) {
   const page = await context.newPage();
   const cases = [
     { route: '/', phrases: ['從構想到實作', '打造智慧產品'] },
-    { route: '/projects/wearable.html', phrases: ['智慧穿戴式', '阻力訓練系統'] },
+    { route: '/projects/wearable.html', phrases: ['智慧重訓手環'] },
+    { route: '/projects/wearable.html', selector: '.research-heading', phrases: ['智慧穿戴式', '阻力訓練系統'] },
     { route: '/projects/sign-language.html', phrases: ['手語影像辨識'] },
     { route: '/projects/project.html?id=mijing', phrases: ['深度旅行探索'] }
   ];
   for (const width of [320, 375, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const { route, phrases } of cases) {
+    for (const { route, phrases, selector = 'h1' } of cases) {
       await page.goto(`${baseURL}${route}`);
       await page.locator('[data-language-toggle]').waitFor();
-      const result = await page.locator('h1').evaluate((heading, phrases) => {
+      const result = await page.locator(selector).evaluate((heading, phrases) => {
         const chars = [];
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
         let node;
@@ -37,11 +38,11 @@ export async function runTypographyChecks(browser, baseURL) {
       }, phrases);
       assert.ok(result.every(item => item.found && item.lines === 1), `Broken phrase at ${width}px on ${route}: ${JSON.stringify(result)}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow at ${width}px on ${route}`);
-      const chinese = await page.locator('h1').innerText();
+      const chinese = await page.locator(selector).innerText();
       await page.locator('[data-language-toggle]').click();
-      assert.ok(!(await page.locator('h1').innerText()).includes('\u2060'), 'English should not contain Chinese layout hints');
+      assert.ok(!(await page.locator(selector).innerText()).includes('\u2060'), 'English should not contain Chinese layout hints');
       await page.locator('[data-language-toggle]').click();
-      assert.equal(await page.locator('h1').innerText(), chinese);
+      assert.equal(await page.locator(selector).innerText(), chinese);
     }
   }
   await context.close();
