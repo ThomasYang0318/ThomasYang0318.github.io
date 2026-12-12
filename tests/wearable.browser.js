@@ -55,21 +55,37 @@ export async function runWearableChecks(browser, baseURL) {
       const control = model.base.getObjectByName('switch');
       const fixed = control.position.clone();
       const positions = strap.attributes.position;
-      const endGaps = [], lengths = [];
-      let gap = Infinity, travel = 0;
-      for (let i = 0; i <= 100; i++) {
-        positionDevice(model, i / 100);
-        // Opposite corners of each ring give the centre of the moving ribbon.
-        let previous, first, length = 0;
+      const lengths = [];
+      function trace() {
+        let previous, first, angle, length = 0, turn = 0;
+        // Opposite corners of each cross section give the centreline.
         for (let j = 0; j < positions.count; j += 9) {
-          const point = [positions.getX, positions.getY, positions.getZ].map(read =>
+          const point = [positions.getY, positions.getZ].map(read =>
             (read.call(positions, j) + read.call(positions, j + 4)) / 2);
-          if (previous) length += Math.hypot(...point.map((x, k) => x - previous[k]));
-          else first = point;
+          if (previous) {
+            const dy = point[0] - previous[0], dz = point[1] - previous[1];
+            length += Math.hypot(dy, dz);
+            const tangent = Math.atan2(dy, dz);
+            if (angle !== undefined) turn = Math.max(turn, Math.acos(Math.cos(tangent - angle)));
+            angle = tangent;
+          } else first = point;
           previous = point;
         }
         lengths.push(length);
-        endGaps.push(Math.hypot(...previous.map((x, k) => x - first[k])));
+        return { gap: Math.hypot(previous[0] - first[0], previous[1] - first[1]), turn };
+      }
+      let relaxed, unfolded;
+      for (let i = 0; i <= 100; i++) {
+        positionDevice(model, i / 100, true);
+        const shape = trace();
+        if (i === 0) relaxed = shape;
+        if (i === 100) unfolded = shape;
+      }
+      const endGaps = [];
+      let gap = Infinity, travel = 0;
+      for (let i = 0; i <= 100; i++) {
+        positionDevice(model, i / 100);
+        endGaps.push(trace().gap);
         travel = Math.max(travel, control.position.distanceTo(fixed));
         model.ppg.updateMatrixWorld(true);
         model.imu.updateMatrixWorld(true);
@@ -85,7 +101,7 @@ export async function runWearableChecks(browser, baseURL) {
         switchZ: mount.switch.z, travel, attached: control.parent === model.base,
         continuous: model.band.children.length === 1 && !!strap.index,
         lengthChange: Math.max(...lengths) - Math.min(...lengths),
-        closed: endGaps[0], open: endGaps.at(-1), length: lengths[0],
+        relaxed, unfolded, closed: endGaps[0], open: endGaps.at(-1), length: lengths[0],
         layers: Object.keys(model).sort() };
     });
     assert.ok(fit.gap > 0, 'IMU intersects the main header');
@@ -94,6 +110,8 @@ export async function runWearableChecks(browser, baseURL) {
     assert.ok(fit.attached && fit.travel === 0, 'Rocker separated from the case');
     assert.deepEqual(fit.layers, ['band','base','battery','cpu','imu','lid','ppg']);
     assert.ok(fit.continuous && fit.lengthChange < .01, 'Strap changed length');
+    assert.ok(fit.relaxed.gap < .01 && fit.relaxed.turn < .05, 'Free loop has an open seam or sharp fold');
+    assert.ok(Math.abs(fit.unfolded.gap - fit.length) < .01, 'Free strap did not straighten');
     assert.ok(fit.closed < .01 && Math.abs(fit.open - fit.length) < .01, 'Loop did not straighten');
     assert.equal(await label(), '智慧重訓手環');
     await click('assembled');
@@ -278,12 +296,19 @@ export async function runWearableChecks(browser, baseURL) {
         return rgba.filter((v,i) => i % 4 === 3 && v > 0).length;
       }));
     });
-    assert.equal(posters.length,12);
+    assert.equal(posters.length,13);
+    await still.locator('[data-select=assembled]').click();
+    await still.locator('[data-next]').click();
+    assert.match(await still.locator('.still:visible').getAttribute('src'), /band-loop.webp$/);
+    await still.locator('[data-inspect]').click();
+    assert.match(await still.locator('.still:visible').getAttribute('src'), /band.webp$/);
+    await still.locator('[data-inspect]').click();
+    assert.match(await still.locator('.still:visible').getAttribute('src'), /band-loop.webp$/);
     await still.locator('[data-select=bottom]').click();
     assert.equal(await still.locator('.sources a').count(), 3);
     assert.ok(posters.every(count => count > 50), 'Blank static preview');
     assert.ok(await still.locator('#research').isVisible());
   } finally { await still.context().close(); }
   assert.deepEqual(errors, []);
-  return 'Seven parts, continuous strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 12 static renders passed.';
+  return 'Seven parts, continuous strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 13 static renders passed.';
 }

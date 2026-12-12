@@ -542,44 +542,68 @@ function tray(g) {
   }
 }
 
-// The bottom of the wrist is the join between two free ends of one ribbon.
-// Sample half the closed strap by arc length. Changing tangent angles preserves
-// each interval's length and the UVs while the ends unfasten and straighten.
+// A fine, continuous weave. The denser borders turn over the rounded edges.
+// A short repeating tile keeps the threads at the same scale as the strap bends.
+function blackWebbing() {
+  const cloth=texture(512,256,(ctx,w,h)=>{
+    const pixels=ctx.createImageData(w,h);
+    let seed=1743;
+    for(let x=0;x<w;x++){
+      const edge=Math.min(x,w-1-x);
+      const border=edge<16;
+      const warp=2*pi*x/(border?6:10.5);
+      const ridge=Math.sin(warp);
+      const binding=border?5.8:-7*Math.exp(-((edge-18)**2)/12);
+      for(let y=0;y<h;y++){
+        const pick=2*pi*y/8;
+        const fill=Math.cos(pick);
+        const over=.5+.5*Math.sin(warp/2)*Math.sin(pick/2);
+        const yarn=border?ridge*.8+fill*.2:ridge*(.4+.48*over)+fill*(.55-.42*over);
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        const tone=22+binding+12*yarn+12*(seed/4294967296-.5);
+        const i=4*(y*w+x);
+        pixels.data[i]=tone; pixels.data[i+1]=tone; pixels.data[i+2]=tone+1;
+        pixels.data[i+3]=255;
+      }
+    }
+    ctx.putImageData(pixels,0,0);
+  });
+  cloth.wrapT=T.RepeatWrapping;
+  cloth.repeat.y=18;
+  return mat(0xffffff,0,.83,{map:cloth,bumpMap:cloth,bumpScale:.13,
+    envMapIntensity:.39,side:T.DoubleSide});
+}
+
+// Sample both sides of the fitted loop together so the tangent at the
+// underside join is horizontal. Only the eyelets constrain the wrist arc.
 function strap(g) {
-  const side=[[0,0],[15,0],[20.4,-.08],[23.6,-.98],[25.1,-4.18],
-    [strapZ,-11.18],[strapZ,-18.18],[strapZ,-23.18],[29.1,-34.18],
-    [30,-47.18],[25,-60.18],[13,-68.18],[0,-70.98]];
-  const curve=new T.CatmullRomCurve3(side.map(([z,y])=>new T.Vector3(0,y,z)));
-  const half=104, steps=2*half;
-  const rest=curve.getSpacedPoints(half);
+  const side=[[0,0],[11,-.025],[17.5,-.075],[20.7,-.12],[23.05,-.455],
+    [24.48,-1.76],[25.23,-4.62],[strapZ,-9.4],[strapZ,-18.22],
+    [26.5,-23.9],[30.7,-32.45],[32.8,-40.2],[31.2,-49.1],[25.8,-56.4],
+    [17.8,-61.65],[9.25,-64.44],[0,-65.35]];
+  const full=[...side,...side.slice(1,-1).reverse().map(([z,y])=>[-z,y])];
+  const curve=new T.CatmullRomCurve3(full.map(([z,y])=>new T.Vector3(0,y,z)),true);
+  const half=144, steps=2*half;
+  curve.arcLengthDivisions=steps*4;
+  const rest=curve.getSpacedPoints(steps).slice(0,half+1);
   const bends=rest.slice(1).map((point,i)=>{
     const delta=point.clone().sub(rest[i]);
-    let angle=Math.atan2(delta.y,delta.z);
-    if(angle>Math.PI/2)angle-=2*Math.PI;
-    return {length:delta.length(),angle,belowSlot:point.y<-22};
+    return {length:delta.length(),run:delta.z,belowSlot:point.y<-19};
   });
-  const surface=texture(256,2048,(ctx,w,h)=>{
-    ctx.fillStyle='#15161b';ctx.fillRect(0,0,w,h);
-    const pattern=['#25262b','#303136','#36373d','#292a2f'];
-    for(let x=0;x<w;x+=6)for(let y=-6;y<h;y+=6){
-      ctx.fillStyle=pattern[((x+y)/6+4)%4];
-      ctx.fillRect(x,y+((x/6)%2)*3,5,5);
-    }
-    // Flat stitched hems, without assuming a particular buckle or brand.
-    ctx.strokeStyle='#53545b';ctx.lineWidth=1.6;
-    for(const y of [12,h-288]){
-      ctx.fillStyle='#0d0e155c';ctx.fillRect(11,y,234,276);
-      ctx.strokeRect(11,y,234,276);
-      ctx.beginPath();ctx.moveTo(11,y);ctx.lineTo(245,y+276);
-      ctx.moveTo(245,y);ctx.lineTo(11,y+276);ctx.stroke();
-    }
-    for(const x of [6,8,248,250]){
-      ctx.fillStyle=x%4?'#141519':'#494a50';ctx.fillRect(x,0,2,h);
-    }
-  });
-  const material=mat(0xffffff,.05,.74,{map:surface,bumpMap:surface,bumpScale:.042,side:T.DoubleSide});
-  const cross=[[-11.95,-.72],[-12.28,-.43],[-12.28,.43],[-11.95,.72],
-    [11.95,.72],[12.28,.43],[12.28,-.43],[11.95,-.72],[-11.95,-.72]];
+  // The free loop rounds out once lifted off the case. Blend the horizontal
+  // distances first so the two ends meet throughout the change of shape.
+  const length=bends.reduce((sum,b)=>sum+b.length,0);
+  let distance=0,previous=0;
+  for(const bend of bends){
+    distance+=bend.length;
+    const s=Math.sin(pi*distance/length);
+    const z=length/pi*(s+.075*s*s*s);
+    bend.relaxed=z-previous;
+    previous=z;
+  }
+  const material=blackWebbing();
+  const cross=[[-11.91,-.58],[-12.28,-.26],[-12.28,.26],[-11.91,.58],
+    [11.91,.58],[12.28,.26],[12.28,-.26],[11.91,-.58],[-11.91,-.58]];
   const stride=cross.length;
   const geometry=new T.BufferGeometry(),indices=[],uv=[];
   const position=new T.Float32BufferAttribute(new Float32Array((steps+1)*stride*3),3);
@@ -600,18 +624,29 @@ function strap(g) {
   geometry.setAttribute('position',position);
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   add(g,geometry,material,0,0,0);
-  let lastOpen, lastFlat;
-  g.userData.unfold=(open,flat)=>{
-    if(open===lastOpen && flat===lastFlat)return;
-    lastOpen=open; lastFlat=flat;
+  let lastOpen, lastFlat, lastLoose;
+  const angles=new Float64Array(half);
+  g.userData.unfold=(open,flat,loose=0)=>{
+    if(open===lastOpen && flat===lastFlat && loose===lastLoose)return;
+    lastOpen=open; lastFlat=flat; lastLoose=loose;
+    for(let i=0;i<half;i++){
+      const bend=bends[i];
+      const run=bend.run+(bend.relaxed-bend.run)*loose;
+      const angle=-Math.acos(Math.max(-1,Math.min(1,run/bend.length)));
+      const release=bend.belowSlot?open*(1-loose):0;
+      angles[i]=(angle+(-pi/2-angle)*release)*(1-flat);
+    }
     let y=0,z=0;
     for(let i=0;i<=half;i++){
-      const angle=i===0?0:bends[i-1].angle;
-      const hanging=i>0 && bends[i-1].belowSlot;
-      const theta=(hanging ? angle+(-Math.PI/2-angle)*open : angle)*(1-flat);
+      if(i>0){
+        y+=Math.sin(angles[i-1])*bends[i-1].length;
+        z+=Math.cos(angles[i-1])*bends[i-1].length;
+      }
+      const theta=i===0?0:(angles[i-1]+(angles[i]??angles[i-1]))/2;
       const dy=Math.sin(theta), dz=Math.cos(theta);
-      if(i>0){ y+=dy*bends[i-1].length; z+=dz*bends[i-1].length; }
-      const inset=i===half?1.8:i===half-1?.42:0;
+      const radius=.38+3.2*Math.max(open,flat);
+      const atTip=Math.max(0,radius-(half-i)*length/half);
+      const inset=radius-Math.sqrt(radius*radius-atTip*atTip);
       for(const sign of [-1,1]){
         const start=(half+sign*i)*stride;
         cross.forEach(([x,offset],j)=>{

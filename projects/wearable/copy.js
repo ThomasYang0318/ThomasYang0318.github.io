@@ -18,6 +18,7 @@ Object.assign(zhTW,{
   'Switch off':'模擬電源關閉', 'Switch on':'模擬電源開啟',
   'Inspect optical module':'放大光學模組', 'View full board':'查看整片電路板',
   'Fit the sensor board':'裝入感測板', 'Remove the board':'取出感測板',
+  'Woven strap formed into a loop':'繞成橢圓的黑色織帶',
   'Wrap into a loop':'繞成環狀', 'Unfasten the strap':'解開織帶',
   'Product sources':'產品來源', 'Previous part':'上一個零件', 'Previous view':'上一個視角',
   'Power supply':'供電', 'Lithium-ion battery':'鋰電池',

@@ -7,7 +7,7 @@ The research introduction uses a still of the assembled device. The interactive 
 - `model.js` uses millimetres. X follows the long edge, +Y points to the white lid and +Z faces the opening in the black wall. The device envelope is 75.5 × 46.0 × 29.7 mm. The side loops, switch, battery, strap closure and internal clearances are illustrative.
 - The seven selectable parts are the strap, lid, computer, IMU, battery, sensor board and lower enclosure. The socket stays on the computer. The 0/1 rocker pivots within the wall nearest the IMU. Its position remains fixed relative to the case.
 - The custom PCB is centred on four supports. Its optical window follows the offset emitter. The IMU header aligns with J2. The battery shares the space between boards with the IMU. The skin-facing side carries the light source, four photodiodes, analog front end and voltage regulator.
-- The strap is one indexed mesh with fixed distances between samples along its centreline. `positionDevice()` opens both ends, draws them out through the slots, moves the strap away from the box and lays it flat. The slider reverses the same path. In isolation the fabric can wrap or unfold without moving past the box.
+- The strap is one indexed mesh with fixed distances between samples along its centreline. `positionDevice()` opens both ends, draws them out through the slots, moves the strap away from the box and lays it flat. The slider reverses the same path. In isolation the fabric relaxes into an oval before unrolling. A repeating weave texture and a narrow selvedge follow the fabric throughout the transition.
 - The lower enclosure view can seat the board and operate the rocker. The optical view can zoom in on U3 and D1–D4. The three board projections hide the enclosure, lid and strap.
 - `parts.js` pairs each component with the applicable manufacturer or module documentation. Only list verified models. Keep the dictionary import in `copy.js` aligned with `components/i18n.js`.
 
@@ -15,7 +15,7 @@ The research introduction uses a still of the assembled device. The interactive 
 
 Serve the repository root over HTTP and open `/projects/wearable.html#device`. Call `runWearableChecks(browser, baseURL)` in `tests/wearable.browser.js` with a WebGL 2 capable Playwright browser. The checks include the geometry, transitions, picking, product links, translations, touch layouts and static fallback.
 
-The 12 transparent WebP renders keep the seven parts, three board views, assembly and teardown available when WebGL is unavailable. Names match `data-still`, except for `exploded` which maps to `assembly.webp`.
+The 13 transparent WebP renders keep the seven parts, both strap shapes, three board views, assembly and teardown available when WebGL is unavailable. Names match `data-still`, except for `exploded` which maps to `assembly.webp`.
 
 ## Renderer dependency
 

@@ -35,8 +35,7 @@ function strapMotion(t,isolated=false){
   if(isolated){
     // With the box hidden the ends can open directly, without a trip
     // through the eyelets or a pause before the fabric straightens.
-    const flat=phase(t,.22,1);
-    return {open:phase(t,0,.33),rise:flat,slide:flat,flat};
+    return {open:0,rise:t,slide:t,flat:t};
   }
   return {
     open:phase(t,0,.11),
@@ -45,13 +44,13 @@ function strapMotion(t,isolated=false){
     flat:phase(t,.485,.715)
   };
 }
-export function positionDevice(model,spread,isolated=false) {
+export function positionDevice(model,spread,isolated=false,loose=Number(isolated)) {
   const {open,rise,slide,flat}=strapMotion(spread,isolated);
   const lift=phase(spread,.46,.84), lower=phase(spread,.48,.96);
   const apart=phase(spread,.63,1), middle=-5.24+3.1*apart;
   // The ends separate under the wrist. Keep both vertical in the slots,
   // then ease the full length out of the case before laying it flat.
-  model.band.userData.unfold(open,flat);
+  model.band.userData.unfold(open,flat,loose);
   model.band.position.set(-94*slide,16.18+87*rise-123*flat,2*flat);
   model.band.rotation.set(.30*flat,.36*flat,0,'YXZ');
   model.lid.userData.strapShadow.offset.x=rise*1.05;
@@ -94,11 +93,11 @@ const detailViews = {
 };
 
 function strapFrame(spread){
-  const {open,flat}=strapMotion(spread,true);
+  const {flat}=strapMotion(spread,true);
   return {
-    x:-94*flat,y:mix(-18-8*open,-19.82,flat),z:2*flat,
+    x:-94*flat,y:mix(-15,-19.82,flat)-43*flat*(1-flat),z:2*flat,
     yaw:mix(1.10,detailViews.band.yaw,flat),pitch:mix(.37,detailViews.band.pitch,flat),
-    width:104+142*flat+146*flat*(1-flat),height:116+18*flat+126*flat*(1-flat)
+    width:108+138*flat+125*flat*(1-flat),height:103+31*flat+134*flat*(1-flat)
   };
 }
 
@@ -129,7 +128,7 @@ export function setupViewer(root,select,fail,flip) {
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let width=1,height=1, mode='exploded', zoom=1, frame, path, dirty=true, off=false;
-  let position={...whole(),...Object.fromEntries(parts.map(id=>[id,1]))};
+  let position={...whole(),loose:0,...Object.fromEntries(parts.map(id=>[id,1]))};
   const labelButtons = [...root.querySelectorAll('[data-point]')];
   const anchors={
     lid:[25,1,1],band:[4,0,53],cpu:[27,1,-4],imu:[-10,.5,0],
@@ -169,7 +168,7 @@ export function setupViewer(root,select,fail,flip) {
   }
   function render() {
     const p=position;
-    positionDevice(model,p.spread,path?.followStrap);
+    positionDevice(model,p.spread,path?.followStrap,p.loose);
     for (const id of parts) {
       const layer=model[id], opacity=p[id];
       layer.visible=opacity>.001;
@@ -201,9 +200,15 @@ export function setupViewer(root,select,fail,flip) {
       // When leaving a detail, first reveal the rest of the stationary
       // assembly. Both directions then use exactly the slider's camera path.
       const focus=path.restore?phase(f,0,.3):ease(f);
+      // The loop relaxes only after the case fades. Seat the fabric
+      // again before showing the case on the way back.
+      const seat=path.from.loose>path.to.loose && path.from.spread===0;
       for(const k of Object.keys(position)){
-        const fadeOut=parts.includes(k) && !path.to[k];
-        position[k]=mix(path.from[k],path.to[k],fadeOut?phase(f,0,.3):focus);
+        let t=focus;
+        if(k==='loose')t=seat?phase(f,0,path.restore ? .15 : .45):phase(f,.3,1);
+        if(parts.includes(k) && !path.to[k])t=phase(f,0,.3);
+        if(seat && k!=='band' && parts.includes(k))t=phase(f,path.restore ? .15 : .45,path.restore ? .3 : 1);
+        position[k]=mix(path.from[k],path.to[k],t);
       }
       if(path.assembling){
         const movement=path.restore?phase(f,.3,1):ease(f);
@@ -243,7 +248,7 @@ export function setupViewer(root,select,fail,flip) {
   }
   function target(name,inspect) {
     const part=detailViews[name];
-    const next={...whole(0), ...views[name], ...part};
+    const next={...whole(0), ...views[name], ...part, loose:Number(name==='band')};
     const fitted=inspect && (name==='base'||name==='band');
     if(part) {
       next.spread=fitted?0:1;

@@ -39,10 +39,19 @@ function renderSources(products=[]){
   sources.hidden=!links.length;
 }
 
+function loopVisible(){
+  return current==='band' && inspectButton.getAttribute('aria-pressed')==='true';
+}
+function showStill(){
+  const pose=loopVisible()?'band-loop':current;
+  for(const img of stills)img.hidden=img.dataset.still!==pose;
+  studio.dataset.view=current;
+}
+
 function select(name,manual=false){
   const component=parts[name], projection=projections[name];
   const entry=component||projection||overview;
-  const wrapped=!!viewer && name==='band' && current==='assembled';
+  const wrapped=name==='band' && current==='assembled';
   if(!manual)setSlider(name==='assembled'||projection||wrapped ? 0 : 100);
   for(const button of buttons){
     const active=button.dataset.select===name && (!manual||+slider.value===100||+slider.value===0);
@@ -60,6 +69,7 @@ function select(name,manual=false){
     previous.hidden=back.hidden=all;
     power.hidden=name!=='base';
     inspectButton.hidden=!component?.inspect;
+    inspectButton.classList.toggle('needs-gl',name!=='band');
     inspectButton.setAttribute('aria-pressed',String(wrapped));
     inspectButton.querySelector('span').textContent=wrapped?entry.back:component?.inspect || '';
     previous.setAttribute('aria-label',projection?'Previous view':'Previous part');
@@ -67,10 +77,7 @@ function select(name,manual=false){
       name===order.at(-1)?'Reassemble':'Next part';
   }
   if(viewer)viewer.show(name,manual,manual?+slider.value/100:null,wrapped);
-  else {
-    for(const img of stills)img.hidden=img.dataset.still!==name;
-    studio.dataset.view=name;
-  }
+  else showStill();
 }
 function flip(on=!powered){
   powered=on;
@@ -90,7 +97,8 @@ inspectButton.addEventListener('click',()=>{
   inspectButton.setAttribute('aria-pressed',String(inspect));
   inspectButton.querySelector('span').textContent=inspect?part.back:part.inspect;
   find('[data-description]').textContent=inspect?part.closeup:part.description;
-  viewer?.show(current,false,null,inspect);
+  if(viewer)viewer.show(current,false,null,inspect);
+  else showStill();
 });
 for(const button of buttons) button.addEventListener('click',()=>{
   select(button.dataset.select);
@@ -114,15 +122,15 @@ function fallback(){
   viewer=null;
   studio.classList.remove('ready');
   studio.classList.add('static');
-  if(parts[current]?.inspect)find('[data-description]').textContent=parts[current].description;
-  select(current);
+  if(!loopVisible() && parts[current]?.inspect)find('[data-description]').textContent=parts[current].description;
+  showStill();
 }
 async function start(){
   try{
     const module=await import('./viewer.js');
     viewer=module.setupViewer(studio,select,fallback,flip);
     studio.classList.add('ready');
-    if(current!=='exploded')viewer.show(current,true);
+    if(current!=='exploded')viewer.show(current,true,null,loopVisible());
   }catch{fallback();}
 }
 
