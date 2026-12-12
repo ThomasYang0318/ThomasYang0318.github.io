@@ -1,4 +1,4 @@
-import { zhTW } from '../data/zh-tw.js?v=20261208-island';
+import { zhTW } from '../data/zh-tw.js?v=motion1';
 
 export const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 const ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
@@ -75,9 +75,9 @@ export function initLanguageSwitcher(root = document, host = window) {
   function apply() {
     observer.disconnect();
     root.documentElement.lang = language;
-    toggle.textContent = language === 'zh-TW' ? 'English' : '繁中';
+    toggle.textContent = language === 'zh-TW' ? 'EN' : '繁中';
     toggle.lang = language === 'zh-TW' ? 'en' : 'zh-TW';
-    toggle.setAttribute('aria-label', language === 'zh-TW' ? 'Switch to English' : '切換為繁體中文');
+    toggle.setAttribute('aria-label', language === 'zh-TW' ? 'EN · Switch to English' : '繁中 · 切換為繁體中文');
     toggle.title = toggle.getAttribute('aria-label');
 
     const walker = root.createTreeWalker(root.documentElement, 4 /* SHOW_TEXT */);

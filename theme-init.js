@@ -5,7 +5,7 @@
       document.documentElement.dataset.theme = theme;
     }
   } catch {
-    // System color preference remains the fallback when storage is unavailable.
+    // Keep the default dark theme when storage is unavailable.
   }
   let language;
   try { language = window.localStorage.getItem('portfolio-language'); } catch { /* Optional preference. */ }

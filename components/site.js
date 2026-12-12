@@ -9,16 +9,12 @@ function getStoredTheme() {
   }
 }
 
-function getSystemTheme() {
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 function applyTheme(theme, root = document) {
   root.documentElement.dataset.theme = theme;
 }
 
 export function initThemeToggle(root = document) {
-  const initialTheme = getStoredTheme() || getSystemTheme();
+  const initialTheme = getStoredTheme() || 'dark';
   applyTheme(initialTheme, root);
 
   const navToggle = root.querySelector('.nav-toggle');
@@ -28,7 +24,9 @@ export function initThemeToggle(root = document) {
   button.className = 'theme-toggle';
   button.type = 'button';
   button.dataset.themeToggle = '';
-  button.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true"></span>';
+  button.innerHTML = `
+    <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3 9.1 9.1 0 1 0 21 14Z"/></svg>`;
   navToggle.before(button);
 
   const updateButton = theme => {
@@ -50,14 +48,6 @@ export function initThemeToggle(root = document) {
       // The theme still works for the current page when storage is unavailable.
     }
   });
-
-  const colorScheme = window.matchMedia?.('(prefers-color-scheme: dark)');
-  colorScheme?.addEventListener?.('change', event => {
-    if (getStoredTheme()) return;
-    const nextTheme = event.matches ? 'dark' : 'light';
-    applyTheme(nextTheme, root);
-    updateButton(nextTheme);
-  });
 }
 
 export function initNavigation(root = document) {
@@ -75,7 +65,9 @@ export function initNavigation(root = document) {
   };
 
   toggle.addEventListener('click', () => {
-    setOpen(!nav.classList.contains('open'));
+    const opening = !nav.classList.contains('open');
+    setOpen(opening);
+    if (opening) nav.querySelector('a')?.focus();
   });
 
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
@@ -93,38 +85,15 @@ export function initNavigation(root = document) {
     toggle.focus();
   });
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 840) setOpen(false);
+  root.addEventListener('focusin', event => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && event.target !== toggle) setOpen(false);
   });
-}
-
-export function initRevealAnimations(root = document) {
-  const elements = root.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    elements.forEach(element => element.classList.add('visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  elements.forEach(element => observer.observe(element));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) setOpen(false);
+  });
 }
 
 export function updateCopyrightYear(root = document) {
   const year = root.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-}
-
-export function restoreHashTarget(root = document) {
-  if (!window.location.hash.startsWith('#project-')) return;
-  window.requestAnimationFrame(() => {
-    root.querySelector(window.location.hash)?.scrollIntoView();
-  });
 }

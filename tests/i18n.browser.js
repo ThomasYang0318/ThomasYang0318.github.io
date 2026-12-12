@@ -9,7 +9,7 @@ export async function runI18nChecks(browser, baseURL) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
-  const routes = ['/', '/projects/nebula.html', '/projects/opengl.html', '/projects/sign-language.html', '/projects/wearable.html',
+  const routes = ['/', '/projects/evacuation-72h.html', '/projects/island-resilience.html', '/projects/nebula.html', '/projects/opengl.html', '/projects/sign-language.html', '/projects/wearable.html',
     ...['mijing', 'local-ai-chatbot', 'stock-assistant', 'two-dices', 'mini-photoshop', 'blender-vfx-movie', 'blender-match-move', 'missing'].map(id => `/projects/project.html?id=${id}`)];
   const snapshot = () => page.evaluate(() => {
     const output = [];

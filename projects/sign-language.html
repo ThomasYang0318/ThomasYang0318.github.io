@@ -5,31 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="ASL fingerspelling recognition with CNN and spatial self-attention in MATLAB - Yang Chi Hung portfolio project." />
   <title>Sign Language Recognition - Yang Chi Hung</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <script src="../theme-init.js?v=20261008-10"></script>
-  <link rel="stylesheet" href="../styles.css?v=20261008-14" />
+  <link rel="icon" href="../assets/favicon.svg?v=motion1" type="image/svg+xml" />
+  <script src="../theme-init.js?v=motion1"></script>
+  <link rel="stylesheet" href="../styles.css?v=motion1">
+  <link rel="stylesheet" href="../assets/article.css?v=motion1">
 </head>
-<body class="project-page">
+<body class="project-page" id="top">
+  <a class="skip" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <div class="wrap nav-wrap">
-      <a class="brand" href="../index.html">Yang Chi Hung</a>
+    <div class="nav-wrap wrap">
+      <a class="brand" href="../index.html" aria-label="Yang Chi Hung home">
+        <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 7h8l7.4 10.7-4 5.6L2 7Zm27 0h8L18.8 33h-8L29 7Z"/><circle cx="30" cy="29" r="3.8"/></svg>
+        <span data-no-translate>Yang Chi Hung</span>
+      </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="../index.html#expertise">Expertise</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV &#8599;</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#expertise">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="nav-cv" href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
       </nav>
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <a class="header-cv" href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" data-project-id="sign-language-recognition">
     <section class="project-hero wrap reveal">
-      <a class="back-link" href="../index.html#project-sign-language-recognition">&#8592; Back to project card</a>
+      <a class="back-link" href="../index.html#project-sign-language-recognition">← Back to projects</a>
       <p class="eyebrow">Computer Vision &middot; Image Classification</p>
       <h1>Sign Language Recognition</h1>
       <div class="project-summary">
         <div class="tags"><span>MATLAB</span><span>CNN</span><span>Self-Attention</span><span>ASL</span></div>
-        <p>A 36-class image-classification prototype for recognizing static ASL fingerspelling gestures across the letters A-Z and digits 0-9.</p>
+        <p>A photo goes in and a letter or digit comes out. I tested how well a model can recognize 36 static hand shapes.</p>
       </div>
     </section>
 
@@ -143,8 +151,8 @@
       </div>
     </section>
   </main>
+  <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="#top">Back to top ↑</a></footer>
 
-  <footer class="footer wrap"><span>&copy; <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home &#8599;</a></footer>
-  <script type="module" src="../script.js?v=20261008-14"></script>
+  <script type="module" src="../script.js?v=motion1"></script>
 </body>
 </html>

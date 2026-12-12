@@ -5,31 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Smart Wearable Resistance Training System — Yang Chi Hung portfolio project." />
   <title>Smart Wearable Resistance Training System — Yang Chi Hung</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <script src="../theme-init.js?v=20261008-10"></script>
-  <link rel="stylesheet" href="../styles.css?v=20261008-14" />
+  <link rel="icon" href="../assets/favicon.svg?v=motion1" type="image/svg+xml" />
+  <script src="../theme-init.js?v=motion1"></script>
+  <link rel="stylesheet" href="../styles.css?v=motion1">
+  <link rel="stylesheet" href="../assets/article.css?v=motion1">
 </head>
-<body class="project-page">
+<body class="project-page" id="top">
+  <a class="skip" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <div class="wrap nav-wrap">
-      <a class="brand" href="../index.html">Yang Chi Hung</a>
+    <div class="nav-wrap wrap">
+      <a class="brand" href="../index.html" aria-label="Yang Chi Hung home">
+        <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 7h8l7.4 10.7-4 5.6L2 7Zm27 0h8L18.8 33h-8L29 7Z"/><circle cx="30" cy="29" r="3.8"/></svg>
+        <span data-no-translate>Yang Chi Hung</span>
+      </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="../index.html#expertise">Expertise</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#expertise">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="nav-cv" href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
       </nav>
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <a class="header-cv" href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" data-project-id="wearable">
     <section class="project-hero wrap reveal">
-      <a class="back-link" href="../index.html#projects">← Back to projects</a>
+      <a class="back-link" href="../index.html#project-wearable">← Back to projects</a>
       <p class="eyebrow">Embedded AI · Wearable System</p>
       <h1>Smart Wearable Resistance Training System</h1>
       <div class="project-summary">
         <div class="tags"><span>IMU</span><span>Multiwavelength PPG</span><span>Causal CNN</span><span>Edge AI</span><span>Flutter</span></div>
-        <p>A wrist-worn research system combining IMU and five-wavelength PPG to recognize eight resistance-training exercises, analyze movement tempo, and estimate perceived exertion, with on-device inference and mobile feedback.</p>
+        <p>Can a wristband tell how hard a set felt? Our prototype recognizes eight exercises, measures tempo and estimates effort.</p>
       </div>
       <div class="project-hero-image project-carousel project-detail-carousel" data-project-gallery="wearable" aria-label="Wearable system project gallery"><img src="../assets/images/projects/embedded/wearable/system-architecture.png" alt="Wearable sensing architecture connecting optical sensors and an IMU to a Luckfox Pico Zero and smartphone" /></div>
     </section>
@@ -39,8 +47,24 @@
         <h2>Overview</h2>
         <div class="case-content">
           <p>Resistance-training logs often capture weight, sets, and repetitions but miss how each repetition is performed and how demanding it feels. This team research project combines motion analysis and perceived-load estimation in a single wrist-worn device.</p>
-          <p>Research manuscript: IMU and Multispectral PPG-Based Wearable System for Motion and Physiological Load Assessment in Resistance Training. The methods, figures, and results below follow the supplied manuscript; Chi-Hung Yang is a co-author.</p>
+          <p>I co-authored the study “IMU and Multispectral PPG-Based Wearable System for Motion and Physiological Load Assessment in Resistance Training” with the team.</p>
           <div class="link-row"><a class="button button-dark" href="https://youtu.be/DJ7WR7n6QPM" target="_blank" rel="noreferrer">Watch demo ↗</a><a class="button button-light" href="https://canva.link/i5gf08p3kfrgf98" target="_blank" rel="noreferrer">Presentation ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wrap reveal">
+      <div class="case-grid">
+        <h2>My contribution</h2>
+        <div class="case-content">
+          <p>My role covered both product thinking and implementation, helping connect the product concept, sensing hardware, AI analysis, and user experience into one system.</p>
+          <div class="role-grid">
+            <div><h3>Product</h3><p>Topic ideation, product concept, and user-requirement analysis.</p></div>
+            <div><h3>UX / App</h3><p>User-flow planning, interface design, and feature interaction planning.</p></div>
+            <div><h3>Hardware</h3><p>Sensor-module soldering and hardware testing.</p></div>
+            <div><h3>AI</h3><p>Programming for motion segmentation and exercise recognition.</p></div>
+            <div><h3>Integration</h3><p>Supported end-to-end integration from sensing to AI analysis.</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -126,28 +150,13 @@
 
     <section class="case-section wrap reveal">
       <div class="case-grid">
-        <h2>My contribution</h2>
-        <div class="case-content">
-          <p>My role covered both product thinking and implementation, helping connect the product concept, sensing hardware, AI analysis, and user experience into one system.</p>
-          <div class="role-grid">
-            <div><h3>Product</h3><p>Topic ideation, product concept, and user-requirement analysis.</p></div>
-            <div><h3>UX / App</h3><p>User-flow planning, interface design, and feature interaction planning.</p></div>
-            <div><h3>Hardware</h3><p>Sensor-module soldering and hardware testing.</p></div>
-            <div><h3>AI</h3><p>Programming for motion segmentation and exercise recognition.</p></div>
-            <div><h3>Integration</h3><p>Supported end-to-end integration from sensing to AI analysis.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section wrap reveal">
-      <div class="case-grid">
         <h2>Project video</h2>
         <div class="case-content" data-project-videos="wearable"><p>Watch the wearable system demo through the link above.</p></div>
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
-  <script type="module" src="../script.js?v=20261008-14"></script>
+  <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="#top">Back to top ↑</a></footer>
+
+  <script type="module" src="../script.js?v=motion1"></script>
 </body>
 </html>
