@@ -7,9 +7,9 @@ export const overview = {
 export const parts = {
   band:{
     category:'Wear', name:'Woven strap',
-    inspect:'Wrap into a loop', back:'Unfasten the strap',
-    description:'One continuous strip of black webbing passes through both side loops and across the white lid. The ends meet under the wrist.',
-    closeup:'The loop holds the optical window against the back of the wrist as you lift. Unfasten the ends to see the full length of the strap.'
+    inspect:'Fasten the buckle', back:'Unfasten the strap',
+    description:'A single black strap crosses the white lid and passes through the two side loops. A small buckle stays on one end.',
+    closeup:'The free end threads through the buckle and folds back. Tightening the strap keeps the optical window against the wrist.'
   },
   lid:{
     category:'Enclosure', name:'Top cover',

@@ -31,13 +31,27 @@
         <div class="intro-copy">
           <p class="eyebrow">Embedded AI · Wearable System</p>
           <h1 class="research-heading" id="research-heading">Smart Wearable Resistance Training System</h1>
-          <p class="research-summary">How did the last rep compare with the first? Our wristband recognizes eight strength exercises, counts reps and tracks the tempo and estimated effort of each one.</p>
+          <p class="research-summary">The wristband recognizes eight strength exercises, times each lift and descent, and estimates how hard each rep feels.</p>
           <div class="link-row">
             <a class="button button-dark" href="#device">Explore the wristband ↓</a>
             <a class="button button-light" href="https://youtu.be/DJ7WR7n6QPM" target="_blank" rel="noopener noreferrer">Watch demo ↗</a>
           </div>
         </div>
         <div class="intro-device">
+          <div class="rep-player" hidden>
+            <canvas width="1200" height="800" role="img" aria-label="One curl takes 1.5 seconds up and 2.5 down. The wristband captures motion and optical signals. The phone shows one rep and an estimated effort of 4 out of 10. Illustrative data."></canvas>
+            <div class="rep-controls">
+              <button type="button" aria-label="Play animation">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+                  <path class="play" d="M6 3 21 12 6 21Z"/>
+                  <path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+                  <path class="replay" d="M4 10a8 8 0 1 1 1 6M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <input type="range" min="0" max="12" step="0.1" value="0" aria-label="Animation time in seconds">
+              <span aria-hidden="true" data-no-translate></span>
+            </div>
+          </div>
           <img class="wristband" src="./wearable/assembled.webp" alt="Assembled wristband with a black strap and white lid" width="1480" height="1249" fetchpriority="high">
           <img class="phone" src="../assets/images/projects/embedded/wearable/app-live.jpg" alt="Live training screen with exercise, repetitions, tempo, RPE, and estimated VO2" width="297" height="609">
         </div>

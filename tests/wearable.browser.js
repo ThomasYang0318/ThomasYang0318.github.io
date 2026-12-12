@@ -20,6 +20,24 @@ export async function runWearableChecks(browser, baseURL) {
     await page.goto(baseURL + '/projects/wearable.html');
     assert.equal(await page.locator('#research .studio').count(), 0);
     assert.equal(await page.locator('#device .studio').count(), 1);
+    const player = page.locator('.rep-player');
+    const play = player.locator('button');
+    const seek = player.locator('input');
+    await player.waitFor();
+    assert.equal(await player.getAttribute('data-action'), 'play');
+    assert.equal(await seek.inputValue(), '0');
+    assert.equal(await play.getAttribute('aria-label'), '播放動畫');
+    if (width > 600 && gpu) {
+      await seek.press('End');
+      assert.equal(await seek.inputValue(), '12');
+      assert.equal(await player.getAttribute('data-action'), 'replay');
+      await play.press('Space');
+      await page.waitForFunction(() => +document.querySelector('.rep-controls input').value >= .1);
+      await play.press('Space');
+      assert.equal(await player.getAttribute('data-action'), 'play');
+      await seek.press('Home');
+      assert.equal(await seek.inputValue(), '0');
+    }
     await page.locator('#research [href="#device"]').click();
     assert.equal(new URL(page.url()).hash, '#device');
     await page.locator('#device').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
@@ -51,7 +69,23 @@ export async function runWearableChecks(browser, baseURL) {
           return n.geometry.boundingBox.clone().applyMatrix4(n.matrixWorld);
         });
       }
-      const strap = model.band.children[0].geometry;
+      const strap = model.band.getObjectByName('webbing').geometry;
+      const buckle = model.band.getObjectByName('buckle');
+      const threaded = () => {
+        // In the closed pose the webbing crosses the outer bar twice,
+        // on opposite faces, with a return bend inside the opening.
+        let inside = false, outside = false, through = false;
+        for (let i = 0; i < positions.count; i += 9) {
+          const y = (positions.getY(i) + positions.getY(i + 4)) / 2 - buckle.position.y;
+          const z = (positions.getZ(i) + positions.getZ(i + 4)) / 2 - buckle.position.z;
+          if (z > 9 && z < 10.5) {
+            inside ||= y > 1.4;
+            outside ||= y < -1.4;
+          }
+          if (z > 1 && z < 8.8 && Math.abs(y) < .25) through = true;
+        }
+        return inside && outside && through;
+      };
       const control = model.base.getObjectByName('switch');
       const fixed = control.position.clone();
       const positions = strap.attributes.position;
@@ -74,11 +108,11 @@ export async function runWearableChecks(browser, baseURL) {
         lengths.push(length);
         return { gap: Math.hypot(previous[0] - first[0], previous[1] - first[1]), turn };
       }
-      let relaxed, unfolded;
+      let relaxed, unfolded, fastened, looseBuckle;
       for (let i = 0; i <= 100; i++) {
         positionDevice(model, i / 100, true);
         const shape = trace();
-        if (i === 0) relaxed = shape;
+        if (i === 0) { relaxed = shape; looseBuckle = threaded(); }
         if (i === 100) unfolded = shape;
       }
       const endGaps = [];
@@ -86,6 +120,7 @@ export async function runWearableChecks(browser, baseURL) {
       for (let i = 0; i <= 100; i++) {
         positionDevice(model, i / 100);
         endGaps.push(trace().gap);
+        if (i === 0) fastened = threaded();
         travel = Math.max(travel, control.position.distanceTo(fixed));
         model.ppg.updateMatrixWorld(true);
         model.imu.updateMatrixWorld(true);
@@ -99,7 +134,8 @@ export async function runWearableChecks(browser, baseURL) {
       const board = boxes(model.ppg).find(b => b.max.x - b.min.x > 67);
       return { gap, x: board.min.x + board.max.x, z: board.min.z + board.max.z,
         switchZ: mount.switch.z, travel, attached: control.parent === model.base,
-        continuous: model.band.children.length === 1 && !!strap.index,
+        continuous: model.band.children.filter(n => n.isMesh).length === 1 && !!strap.index,
+        buckle: buckle.parent === model.band && fastened && looseBuckle,
         lengthChange: Math.max(...lengths) - Math.min(...lengths),
         relaxed, unfolded, closed: endGaps[0], open: endGaps.at(-1), length: lengths[0],
         layers: Object.keys(model).sort() };
@@ -110,9 +146,10 @@ export async function runWearableChecks(browser, baseURL) {
     assert.ok(fit.attached && fit.travel === 0, 'Rocker separated from the case');
     assert.deepEqual(fit.layers, ['band','base','battery','cpu','imu','lid','ppg']);
     assert.ok(fit.continuous && fit.lengthChange < .01, 'Strap changed length');
-    assert.ok(fit.relaxed.gap < .01 && fit.relaxed.turn < .05, 'Free loop has an open seam or sharp fold');
+    assert.ok(fit.buckle, 'Strap did not pass through the buckle and fold back');
+    assert.ok(fit.relaxed.gap > 10 && fit.relaxed.turn < .16, 'Strap ends joined or folded too sharply');
     assert.ok(Math.abs(fit.unfolded.gap - fit.length) < .01, 'Free strap did not straighten');
-    assert.ok(fit.closed < .01 && Math.abs(fit.open - fit.length) < .01, 'Loop did not straighten');
+    assert.ok(fit.closed > 10 && Math.abs(fit.open - fit.length) < .01, 'Loop did not straighten');
     assert.equal(await label(), '智慧重訓手環');
     await click('assembled');
     assert.equal(await state(), 'assembled');
@@ -154,7 +191,7 @@ export async function runWearableChecks(browser, baseURL) {
         await inspect.click();
         assert.equal(await inspect.getAttribute('aria-pressed'), 'true');
         assert.equal(await slider.inputValue(), '0');
-        assert.match(await page.locator('[data-description]').innerText(), name === 'band' ? /一圈/ : /支柱/);
+        assert.match(await page.locator('[data-description]').innerText(), name === 'band' ? /小扣環後反折/ : /支柱/);
         await inspect.click();
         assert.equal(await slider.inputValue(), '100');
       }
@@ -310,5 +347,5 @@ export async function runWearableChecks(browser, baseURL) {
     assert.ok(await still.locator('#research').isVisible());
   } finally { await still.context().close(); }
   assert.deepEqual(errors, []);
-  return 'Seven parts, continuous strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 13 static renders passed.';
+  return 'Curl animation, seven parts, threaded strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 13 static renders passed.';
 }

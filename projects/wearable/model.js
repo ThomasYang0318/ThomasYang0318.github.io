@@ -574,8 +574,23 @@ function blackWebbing() {
     envMapIntensity:.39,side:T.DoubleSide});
 }
 
-// Sample both sides of the fitted loop together so the tangent at the
-// underside join is horizontal. Only the eyelets constrain the wrist arc.
+// The buckle stays on the short end. Its clear opening accepts the wide
+// webbing, while the outside of the frame fits through a case eyelet.
+function makeBuckle(parent) {
+  const buckle=new T.Group();
+  buckle.name='buckle';
+  const frame=rect(27.6,11.1,1.57);
+  frame.holes.push(rect(25.63,8.55,.84));
+  const finish=mat(0x2b2e33,.47,.32);
+  shell(buckle,finish,frame,0,1.65,.18).position.z=4.77;
+  box(buckle,finish,0,0,-.68,25.35,2.15,3.16,.48);
+  batch(buckle);
+  parent.add(buckle);
+  return buckle;
+}
+
+// Sample a reference wrist from the lid down, then trim different lengths
+// on each side for the buckle and for the free end that wraps its outer bar.
 function strap(g) {
   const side=[[0,0],[11,-.025],[17.5,-.075],[20.7,-.12],[23.05,-.455],
     [24.48,-1.76],[25.23,-4.62],[strapZ,-9.4],[strapZ,-18.22],
@@ -583,15 +598,15 @@ function strap(g) {
     [17.8,-61.65],[9.25,-64.44],[0,-65.35]];
   const full=[...side,...side.slice(1,-1).reverse().map(([z,y])=>[-z,y])];
   const curve=new T.CatmullRomCurve3(full.map(([z,y])=>new T.Vector3(0,y,z)),true);
-  const half=144, steps=2*half;
-  curve.arcLengthDivisions=steps*4;
-  const rest=curve.getSpacedPoints(steps).slice(0,half+1);
+  const half=144, fixed=half-9, free=half-19;
+  const tailSteps=160, ds=.23, steps=fixed+free+tailSteps;
+  curve.arcLengthDivisions=half*8;
+  const rest=curve.getSpacedPoints(2*half).slice(0,half+1);
   const bends=rest.slice(1).map((point,i)=>{
     const delta=point.clone().sub(rest[i]);
     return {length:delta.length(),run:delta.z,belowSlot:point.y<-19};
   });
-  // The free loop rounds out once lifted off the case. Blend the horizontal
-  // distances first so the two ends meet throughout the change of shape.
+  // The free loop rounds out once lifted off the case.
   const length=bends.reduce((sum,b)=>sum+b.length,0);
   let distance=0,previous=0;
   for(const bend of bends){
@@ -601,15 +616,20 @@ function strap(g) {
     bend.relaxed=z-previous;
     previous=z;
   }
+  const fixedLength=bends.slice(0,fixed).reduce((sum,b)=>sum+b.length,0);
+  const freeLength=bends.slice(0,free).reduce((sum,b)=>sum+b.length,0);
+  const total=fixedLength+freeLength+tailSteps*ds;
   const material=blackWebbing();
   const cross=[[-11.91,-.58],[-12.28,-.26],[-12.28,.26],[-11.91,.58],
     [11.91,.58],[12.28,.26],[12.28,-.26],[11.91,-.58],[-11.91,-.58]];
   const stride=cross.length;
   const geometry=new T.BufferGeometry(),indices=[],uv=[];
   const position=new T.Float32BufferAttribute(new Float32Array((steps+1)*stride*3),3);
+  let along=0;
   for(let i=0;i<=steps;i++){
+    if(i)along+=i<=fixed?bends[fixed-i].length:i<=fixed+free?bends[i-fixed-1].length:ds;
     cross.forEach(([x],j)=>{
-      uv.push((x+12.28)/24.56,i/steps);
+      uv.push((x+12.28)/24.56,along/total);
       if(i<steps && j<stride-1) {
         const a=i*stride+j,b=a+stride;
         indices.push(a,b,b+1,a,b+1,a+1);
@@ -623,36 +643,73 @@ function strap(g) {
   geometry.setIndex(indices);
   geometry.setAttribute('position',position);
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-  add(g,geometry,material,0,0,0);
+  const fabric=add(g,geometry,material,0,0,0);
+  fabric.name='webbing';
+  const buckle=makeBuckle(g);
+  const angles=new Float64Array(fixed);
+  function section(row,y,z,theta,inset=0){
+    const dy=Math.sin(theta), dz=Math.cos(theta);
+    for(let j=0;j<stride;j++){
+      const [x,offset]=cross[j];
+      position.setXYZ(row*stride+j,x-Math.sign(x)*inset,y+dz*offset,z-dy*offset);
+    }
+  }
+  const smooth=(s,lo,hi)=>{
+    const t=Math.min(1,Math.max(0,(s-lo)/(hi-lo)));
+    return t*t*(3-2*t);
+  };
   let lastOpen, lastFlat, lastLoose;
-  const angles=new Float64Array(half);
   g.userData.unfold=(open,flat,loose=0)=>{
     if(open===lastOpen && flat===lastFlat && loose===lastLoose)return;
     lastOpen=open; lastFlat=flat; lastLoose=loose;
-    for(let i=0;i<half;i++){
+    // First draw the free end through the frame. Only after the rounded
+    // tip clears the bar can the two sides swing apart and straighten.
+    const release=open*(1-loose)+flat*loose;
+    const pull=smooth(release,0,.49);
+    const swing=smooth(release,.49,1);
+    const straighten=flat*(1-loose)+swing*loose;
+    for(let i=0;i<fixed;i++){
       const bend=bends[i];
       const run=bend.run+(bend.relaxed-bend.run)*loose;
-      const angle=-Math.acos(Math.max(-1,Math.min(1,run/bend.length)));
-      const release=bend.belowSlot?open*(1-loose):0;
-      angles[i]=(angle+(-pi/2-angle)*release)*(1-flat);
+      let a=-Math.acos(Math.max(-1,Math.min(1,run/bend.length)));
+      if(bend.belowSlot){
+        if(i>54 && i<free)a+=.59*pull*Math.sin(pi*(i-54)/(free-54));
+        a+=(-pi/2-a)*swing*(1-loose);
+      }
+      angles[i]=a*(1-straighten);
     }
-    let y=0,z=0;
-    for(let i=0;i<=half;i++){
+    let y=0,z=0,tailY=0,tailZ=0;
+    for(let i=0;i<=fixed;i++){
       if(i>0){
         y+=Math.sin(angles[i-1])*bends[i-1].length;
         z+=Math.cos(angles[i-1])*bends[i-1].length;
       }
       const theta=i===0?0:(angles[i-1]+(angles[i]??angles[i-1]))/2;
-      const dy=Math.sin(theta), dz=Math.cos(theta);
-      const radius=.38+3.2*Math.max(open,flat);
-      const atTip=Math.max(0,radius-(half-i)*length/half);
-      const inset=radius-Math.sqrt(radius*radius-atTip*atTip);
-      for(const sign of [-1,1]){
-        const start=(half+sign*i)*stride;
-        cross.forEach(([x,offset],j)=>{
-          position.setXYZ(start+j,x-Math.sign(x)*inset,y+dz*offset,sign*(z-dy*offset));
-        });
-      }
+      section(fixed-i,y,-z,-theta);
+      if(i<=free)section(fixed+i,y,z,theta);
+      if(i===free){tailY=y;tailZ=z;}
+    }
+    const shift=(fixedLength+10.65-freeLength-tailSteps*ds)*.5*straighten;
+    fabric.position.z=shift;
+    buckle.position.set(0,y,-z+shift);
+    buckle.rotation.x=(pi+angles[fixed-1])*smooth(release,.45,.6);
+
+    // Integrate in fabric length, with denser sampling around the return.
+    // As the gap grows, the bend travels towards the tip, keeping the
+    // fabric on opposite sides of the bar without stretching the weave.
+    const run=z+tailZ-9.69, radius=1.84;
+    const turn=run+pi*radius;
+    for(let i=1;i<=tailSteps;i++){
+      const s=(i-.5)*ds;
+      const u=Math.min(1,s/6);
+      const approach=.31*(1-u)*(1-3*u);
+      const bend=Math.min(pi,Math.max(0,(s-run)/radius));
+      const wrap=-pi+approach+bend+.029*Math.max(0,s-turn)*(1-pull)**5;
+      const theta=(wrap+(-pi/2-wrap)*swing*(1-loose))*(1-straighten);
+      tailY+=ds*Math.sin(theta);
+      tailZ+=ds*Math.cos(theta);
+      const r=3.45, cut=Math.max(0,r-(tailSteps-i)*ds);
+      section(fixed+free+i,tailY,tailZ,theta,r-Math.sqrt(r*r-cut*cut));
     }
     position.needsUpdate=true;
     geometry.computeVertexNormals();

@@ -33,15 +33,14 @@ function studio() {
 const phase=(spread,lo,hi)=>ease(clamp((spread-lo)/(hi-lo),0,1));
 function strapMotion(t,isolated=false){
   if(isolated){
-    // With the box hidden the ends can open directly, without a trip
-    // through the eyelets or a pause before the fabric straightens.
+    // The loose strap needs no clearance above the housing.
     return {open:0,rise:t,slide:t,flat:t};
   }
   return {
-    open:phase(t,0,.11),
-    rise:phase(t,.095,.325),
-    slide:phase(t,.315,.505),
-    flat:phase(t,.485,.715)
+    open:phase(t,0,.165),
+    rise:phase(t,.16,.36),
+    slide:phase(t,.35,.53),
+    flat:phase(t,.52,.745)
   };
 }
 export function positionDevice(model,spread,isolated=false,loose=Number(isolated)) {
@@ -51,7 +50,7 @@ export function positionDevice(model,spread,isolated=false,loose=Number(isolated
   // The ends separate under the wrist. Keep both vertical in the slots,
   // then ease the full length out of the case before laying it flat.
   model.band.userData.unfold(open,flat,loose);
-  model.band.position.set(-94*slide,16.18+87*rise-123*flat,2*flat);
+  model.band.position.set(-94*slide,16.18+111*rise-147*flat,2*flat);
   model.band.rotation.set(.30*flat,.36*flat,0,'YXZ');
   model.lid.userData.strapShadow.offset.x=rise*1.05;
   model.lid.position.y=12.875+42.8*lift;
@@ -66,9 +65,9 @@ function framing(spread) {
   const {open,rise,slide,flat}=strapMotion(spread);
   return {
     x:mix(-40,-25,flat)*slide,
-    y:-11-8*open+58*rise-44*flat,
-    width:116+84*slide,
-    height:110+25*open+41*rise+8*flat+20*slide*(1-flat)
+    y:-11-17*open+82*rise-59*flat,
+    width:116+87*slide,
+    height:110+48*open+64*rise-30*flat+12*slide*(1-flat)
   };
 }
 const whole=(spread=1)=>({
@@ -94,10 +93,13 @@ const detailViews = {
 
 function strapFrame(spread){
   const {flat}=strapMotion(spread,true);
+  // Stay below the loop until the tip has passed through the buckle.
+  const reveal=phase(flat,.24,.92);
+  const dip=phase(flat,.4,.74)*(1-phase(flat,.74,1));
   return {
-    x:-94*flat,y:mix(-15,-19.82,flat)-43*flat*(1-flat),z:2*flat,
-    yaw:mix(1.10,detailViews.band.yaw,flat),pitch:mix(.37,detailViews.band.pitch,flat),
-    width:108+138*flat+125*flat*(1-flat),height:103+31*flat+134*flat*(1-flat)
+    x:-94*flat,y:mix(-15,-19.82,flat)-43*flat*(1-flat)-28*dip,z:2*flat,
+    yaw:mix(1.06,detailViews.band.yaw,reveal),pitch:mix(-.57,detailViews.band.pitch,phase(flat,.32,1)),
+    width:108+158*reveal+125*reveal*(1-reveal),height:103+31*reveal+134*reveal*(1-reveal)
   };
 }
 

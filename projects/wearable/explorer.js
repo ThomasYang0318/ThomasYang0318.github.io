@@ -1,3 +1,4 @@
+import './rep.js';
 import { overview, parts, projections } from './parts.js';
 
 const studio=document.querySelector('.studio');
