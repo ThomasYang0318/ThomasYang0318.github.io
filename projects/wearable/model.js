@@ -209,7 +209,6 @@ function computer(g) {
   box(g,red,-23,.88,13.23,3.66,.42,1.35);
   printing(g,0,.731,0,64,29.6,(c,t,line)=>{
     t('Luckfox Pico Zero',5.58,-6.46,1.61,pi);
-    t('USB & Power',20.7,7.19,.94,pi);
     t('ANT',-14.7,9.4,.89,pi);
     t('BOOT',3.3,10,.86,pi); t('USER',9.56,10,.86,pi);
     t('CAMERA',26.24,.18,.9,pi/2);
@@ -543,76 +542,121 @@ function tray(g) {
   }
 }
 
+// The bottom of the wrist is the join between two free ends of one ribbon.
+// Sample half the closed strap by arc length. Changing tangent angles preserves
+// each interval's length and the UVs while the ends unfasten and straighten.
 function strap(g) {
-  // Begin at the underside so both ends can withdraw through the slots.
-  const side=[[0,-54.8],[13,-52],[25,-44],[30,-31],[29.1,-18],
-    [strapZ,-7],[strapZ,-2],[strapZ,5],[25.1,12],[23.6,15.2],[20.4,16.1],[15,16.18]];
-  const coords=[...side.map(([z,y])=>[-z,y]),[0,16.18],...side.slice(1).reverse()];
-  const curve=new T.CatmullRomCurve3(coords.map(([z,y])=>new T.Vector3(0,y,z)),true);
-  const fabricMap=texture(128,128,(c,w,h)=>{
-    c.fillStyle='#1c1c21';c.fillRect(0,0,w,h);
-    for(let i=-1;i<17;i++)for(let j=0;j<16;j++){
-      const x=j*8, y=i*8+4*(j%2);
-      const gradient=c.createLinearGradient(x,y,x+7,y+1);
-      gradient.addColorStop(0,'#101116');gradient.addColorStop(.4,'#393b40');gradient.addColorStop(1,'#1d1d20');
-      c.fillStyle=gradient;c.fillRect(x,y,7,7);
+  const side=[[0,0],[15,0],[20.4,-.08],[23.6,-.98],[25.1,-4.18],
+    [strapZ,-11.18],[strapZ,-18.18],[strapZ,-23.18],[29.1,-34.18],
+    [30,-47.18],[25,-60.18],[13,-68.18],[0,-70.98]];
+  const curve=new T.CatmullRomCurve3(side.map(([z,y])=>new T.Vector3(0,y,z)));
+  const half=104, steps=2*half;
+  const rest=curve.getSpacedPoints(half);
+  const bends=rest.slice(1).map((point,i)=>{
+    const delta=point.clone().sub(rest[i]);
+    let angle=Math.atan2(delta.y,delta.z);
+    if(angle>Math.PI/2)angle-=2*Math.PI;
+    return {length:delta.length(),angle,belowSlot:point.y<-22};
+  });
+  const surface=texture(256,2048,(ctx,w,h)=>{
+    ctx.fillStyle='#15161b';ctx.fillRect(0,0,w,h);
+    const pattern=['#25262b','#303136','#36373d','#292a2f'];
+    for(let x=0;x<w;x+=6)for(let y=-6;y<h;y+=6){
+      ctx.fillStyle=pattern[((x+y)/6+4)%4];
+      ctx.fillRect(x,y+((x/6)%2)*3,5,5);
+    }
+    // Flat stitched hems, without assuming a particular buckle or brand.
+    ctx.strokeStyle='#53545b';ctx.lineWidth=1.6;
+    for(const y of [12,h-288]){
+      ctx.fillStyle='#0d0e155c';ctx.fillRect(11,y,234,276);
+      ctx.strokeRect(11,y,234,276);
+      ctx.beginPath();ctx.moveTo(11,y);ctx.lineTo(245,y+276);
+      ctx.moveTo(245,y);ctx.lineTo(11,y+276);ctx.stroke();
+    }
+    for(const x of [6,8,248,250]){
+      ctx.fillStyle=x%4?'#141519':'#494a50';ctx.fillRect(x,0,2,h);
     }
   });
-  fabricMap.wrapS=fabricMap.wrapT=T.RepeatWrapping;
-  fabricMap.repeat.set(3,23);
-  const woven=mat(0xffffff,.08,.76,{map:fabricMap,bumpMap:fabricMap,bumpScale:.052,side:T.DoubleSide});
-  const pos=[],uv=[],indices=[],steps=256;
-  const cross=[[-11.95,-.72],[-12.28,-.43],[-12.28,.43],[-11.95,.72],[11.95,.72],[12.28,.43],[12.28,-.43],[11.95,-.72],[-11.95,-.72]];
-  const paths=[[],[]];
+  const material=mat(0xffffff,.05,.74,{map:surface,bumpMap:surface,bumpScale:.042,side:T.DoubleSide});
+  const cross=[[-11.95,-.72],[-12.28,-.43],[-12.28,.43],[-11.95,.72],
+    [11.95,.72],[12.28,.43],[12.28,-.43],[11.95,-.72],[-11.95,-.72]];
+  const stride=cross.length;
+  const geometry=new T.BufferGeometry(),indices=[],uv=[];
+  const position=new T.Float32BufferAttribute(new Float32Array((steps+1)*stride*3),3);
   for(let i=0;i<=steps;i++){
-    const t=i/steps, p=curve.getPointAt(t), d=curve.getTangentAt(t);
-    cross.forEach(([x,offset],j)=>{
-      pos.push(x,p.y+d.z*offset,p.z-d.y*offset);
-      uv.push((x+12.28)/24.56,t);
-      if(i<steps&&j<cross.length-1) {
-        const a=i*cross.length+j, b=a+cross.length;
+    cross.forEach(([x],j)=>{
+      uv.push((x+12.28)/24.56,i/steps);
+      if(i<steps && j<stride-1) {
+        const a=i*stride+j,b=a+stride;
         indices.push(a,b,b+1,a,b+1,a+1);
       }
     });
-    if (i<steps) for(let j=0;j<2;j++) paths[j].push(new T.Vector3(j?11.55:-11.55,p.y+d.z*.76,p.z-d.y*.76));
   }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
-  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-  geo.setIndex(indices);geo.computeVertexNormals();
-  add(g,geo,woven,0,0,0);
-  for(const seam of paths){
-    const thread=new T.TubeGeometry(new T.CatmullRomCurve3(seam,true),steps,.24,6,true);
-    add(g,thread,mat(0x303139,.02,.66),0,0,0);
+  for(const start of [0,steps*stride]){
+    indices.push(start,start+1,start+6,start,start+6,start+7,start+1,start+2,start+5,
+      start+1,start+5,start+6,start+2,start+3,start+4,start+2,start+4,start+5);
   }
-  // Each strip is stored in path order, even after batching. Only expose the
-  // portion above the slots until the centre of the strap is clear of the lid.
-  let cut=0;
-  while (cut<steps/2 && curve.getPointAt(cut/steps).y<7) cut++;
-  g.userData.retract = amount => {
-    const start=Math.round(cut*amount);
-    for(const mesh of g.children){
-      const stride=mesh.geometry.attributes.position.count/steps;
-      mesh.geometry.setDrawRange(stride*start,stride*(steps-2*start));
+  geometry.setIndex(indices);
+  geometry.setAttribute('position',position);
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  add(g,geometry,material,0,0,0);
+  let lastOpen, lastFlat;
+  g.userData.unfold=(open,flat)=>{
+    if(open===lastOpen && flat===lastFlat)return;
+    lastOpen=open; lastFlat=flat;
+    let y=0,z=0;
+    for(let i=0;i<=half;i++){
+      const angle=i===0?0:bends[i-1].angle;
+      const hanging=i>0 && bends[i-1].belowSlot;
+      const theta=(hanging ? angle+(-Math.PI/2-angle)*open : angle)*(1-flat);
+      const dy=Math.sin(theta), dz=Math.cos(theta);
+      if(i>0){ y+=dy*bends[i-1].length; z+=dz*bends[i-1].length; }
+      const inset=i===half?1.8:i===half-1?.42:0;
+      for(const sign of [-1,1]){
+        const start=(half+sign*i)*stride;
+        cross.forEach(([x,offset],j)=>{
+          position.setXYZ(start+j,x-Math.sign(x)*inset,y+dz*offset,sign*(z-dy*offset));
+        });
+      }
     }
+    position.needsUpdate=true;
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
   };
+  g.userData.unfold(0,0);
 }
 
 export function buildDevice() {
-  const layers = {};
-  for (const [id,make] of Object.entries({band:strap,lid:cover,cpu:computer,imu:inertia,battery:cell,ppg:optics,base:tray,port:receptacle,switch:powerSwitch})) {
+  const layers={};
+  for(const [id,make] of Object.entries({band:strap,lid:cover,cpu:computer,imu:inertia,battery:cell,ppg:optics,base:tray})){
     const obj=new T.Group();
     make(obj);
     if(id==='battery')for(const item of obj.children){item.scale.z*=.93;item.position.z*=.93;}
-    layers[id]=batch(obj);
+    layers[id]=id==='band'?obj:batch(obj);
     obj.name=id;
-    obj.children.forEach(child=>child.userData.layer=id);
   }
-  const key=new T.Group();
-  rocker(key);
-  batch(key);
+
+  // These fittings belong to their parent assemblies, including during
+  // picking, detail views, and transitions. Only the rocker itself pivots.
+  const socketBody=new T.Group();
+  receptacle(socketBody);
+  batch(socketBody);
+  socketBody.position.set(mount.port.x,2.24,16.18);
+  layers.cpu.add(socketBody);
+
+  const control=new T.Group(), key=new T.Group();
+  powerSwitch(control);batch(control);
+  rocker(key);batch(key);
   key.name='rocker';
-  key.children.forEach(mesh=>mesh.userData.layer='switch');
-  layers.switch.add(key);
+  control.add(key);
+  control.name='switch';
+  const sw=mount.switch;
+  control.position.set(sw.x,sw.y-baseY,sw.z);
+  control.rotation.y=sw.yaw;
+  layers.base.add(control);
+
+  for(const [id,layer] of Object.entries(layers)){
+    layer.traverse(node=>{if(node.isMesh)node.userData.layer=id;});
+  }
   return layers;
 }

@@ -18,7 +18,12 @@ export async function runWearableChecks(browser, baseURL) {
       };
     });
     await page.goto(baseURL + '/projects/wearable.html');
-    await page.locator(gpu ? '.studio.ready' : '.studio.static').waitFor({ timeout: 15000 });
+    assert.equal(await page.locator('#research .studio').count(), 0);
+    assert.equal(await page.locator('#device .studio').count(), 1);
+    await page.locator('#research [href="#device"]').click();
+    assert.equal(new URL(page.url()).hash, '#device');
+    await page.locator('#device').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await page.locator(gpu ? '.studio.ready' : '.studio.static').waitFor({ timeout: 30000 });
     return page;
   }
 
@@ -30,7 +35,9 @@ export async function runWearableChecks(browser, baseURL) {
   const click = name => page.locator('[data-select="' + name + '"]:visible').first().click();
   try {
     await page.waitForSelector('.studio.labeled');
-    assert.equal(await pins.count(), 9);
+    assert.equal(await pins.count(), 7);
+    assert.equal(await page.locator('[data-select=port], [data-select=switch]').count(), 0);
+    assert.doesNotMatch(await page.locator('#device').innerText(), /USB-C/);
     assert.equal(await page.locator('img[src$="hardware.jpg"], .reference').count(), 0);
     assert.equal(await page.locator('.assembly-routes, .device-stage [stroke-dasharray]').count(), 0);
     // Measure the generated solids independently of the camera and labels.
@@ -44,9 +51,26 @@ export async function runWearableChecks(browser, baseURL) {
           return n.geometry.boundingBox.clone().applyMatrix4(n.matrixWorld);
         });
       }
-      let gap = Infinity;
+      const strap = model.band.children[0].geometry;
+      const control = model.base.getObjectByName('switch');
+      const fixed = control.position.clone();
+      const positions = strap.attributes.position;
+      const endGaps = [], lengths = [];
+      let gap = Infinity, travel = 0;
       for (let i = 0; i <= 100; i++) {
         positionDevice(model, i / 100);
+        // Opposite corners of each ring give the centre of the moving ribbon.
+        let previous, first, length = 0;
+        for (let j = 0; j < positions.count; j += 9) {
+          const point = [positions.getX, positions.getY, positions.getZ].map(read =>
+            (read.call(positions, j) + read.call(positions, j + 4)) / 2);
+          if (previous) length += Math.hypot(...point.map((x, k) => x - previous[k]));
+          else first = point;
+          previous = point;
+        }
+        lengths.push(length);
+        endGaps.push(Math.hypot(...previous.map((x, k) => x - first[k])));
+        travel = Math.max(travel, control.position.distanceTo(fixed));
         model.ppg.updateMatrixWorld(true);
         model.imu.updateMatrixWorld(true);
         // Each metal finish is one batch, including pads on both faces.
@@ -58,11 +82,19 @@ export async function runWearableChecks(browser, baseURL) {
       }
       const board = boxes(model.ppg).find(b => b.max.x - b.min.x > 67);
       return { gap, x: board.min.x + board.max.x, z: board.min.z + board.max.z,
-        switchZ: mount.switch.z };
+        switchZ: mount.switch.z, travel, attached: control.parent === model.base,
+        continuous: model.band.children.length === 1 && !!strap.index,
+        lengthChange: Math.max(...lengths) - Math.min(...lengths),
+        closed: endGaps[0], open: endGaps.at(-1), length: lengths[0],
+        layers: Object.keys(model).sort() };
     });
     assert.ok(fit.gap > 0, 'IMU intersects the main header');
     assert.ok(Math.abs(fit.x) < .001 && Math.abs(fit.z) < .001, 'PCB is off centre');
     assert.equal(fit.switchZ, 0);
+    assert.ok(fit.attached && fit.travel === 0, 'Rocker separated from the case');
+    assert.deepEqual(fit.layers, ['band','base','battery','cpu','imu','lid','ppg']);
+    assert.ok(fit.continuous && fit.lengthChange < .01, 'Strap changed length');
+    assert.ok(fit.closed < .01 && Math.abs(fit.open - fit.length) < .01, 'Loop did not straighten');
     assert.equal(await label(), '智慧重訓手環');
     await click('assembled');
     assert.equal(await state(), 'assembled');
@@ -77,56 +109,62 @@ export async function runWearableChecks(browser, baseURL) {
     await page.waitForSelector('.studio:not(.labeled)');
     await canvas.press('Home');
     await page.waitForSelector('.studio.labeled');
-    await click('cpu');
-    for (const [name, title] of [
-      ['cpu','Luckfox Pico Zero'], ['imu','LSM9DS0 · IMU'], ['ppg','五波長 PPG'],
-      ['battery','鋰電池'], ['port','USB-C 供電與資料'], ['switch','0／1 翹板開關'],
-      ['lid','白色上蓋'], ['base','黑色底殼'], ['band','黑色織帶']
+    await click('band');
+    const sources = page.locator('.sources a');
+    for (const [name, title, makers] of [
+      ['band','黑色織帶',[]], ['lid','白色上蓋',[]], ['cpu','Luckfox Pico Zero',['www.luckfox.com']],
+      ['imu','九軸 IMU',['learn.sparkfun.com','www.st.com']], ['battery','鋰電池',[]],
+      ['ppg','五波長 PPG',['specs.marktechopto.com','www.vishay.com','www.analog.com']],
+      ['base','黑色底殼',[]]
     ]) {
       assert.equal(await state(), name);
       assert.equal(await label(), title);
-      assert.equal(await page.locator('[data-order]').innerText().then(text => text.slice(-2)), '09');
+      assert.equal(await page.locator('[data-order]').innerText().then(text => text.slice(-2)), '07');
+      assert.equal(await page.locator('[data-power]').isVisible(), name === 'base');
+      assert.deepEqual(await sources.evaluateAll(links => links.map(a => a.hostname)), makers);
+      assert.ok(await sources.evaluateAll(links => links.every(a =>
+        a.protocol === 'https:' && a.target === '_blank' && a.relList.contains('noopener'))));
       if (name === 'battery') {
         assert.match(await page.locator('[data-description]').innerText(), /IMU/);
         await page.locator('[data-previous]').click();
-        assert.equal(await state(), 'ppg');
+        assert.equal(await state(), 'imu');
         await page.locator('[data-next]').click();
         assert.equal(await state(), 'battery');
       }
-      if (name === 'port') {
-        const text = await page.locator('[data-description]').innerText();
-        assert.match(text, /Luckfox Pico Zero/);
-        assert.match(text, /獨立的充電管理電路/);
-      }
-      if (name === 'port' || name === 'base') {
+      if (name === 'band' || name === 'base') {
         const inspect = page.locator('[data-inspect]');
         await inspect.click();
         assert.equal(await inspect.getAttribute('aria-pressed'), 'true');
         assert.equal(await slider.inputValue(), '0');
-        assert.match(await page.locator('[data-description]').innerText(), name === 'port' ? /凹槽/ : /支柱/);
+        assert.match(await page.locator('[data-description]').innerText(), name === 'band' ? /一圈/ : /支柱/);
         await inspect.click();
         assert.equal(await slider.inputValue(), '100');
       }
-      if (name === 'switch') {
+      if (name === 'base') {
         const toggle = page.locator('[data-power]');
         assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
-        await canvas.click();
-        assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
         await toggle.click();
-        assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+        assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+        // Project both ends of the actual rocker into the lower housing view.
+        await canvas.scrollIntoViewIfNeeded();
+        await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const box = await canvas.boundingBox();
-        for (const fraction of [.63, .63, .37, .37]) {
-          await page.mouse.click(box.x+box.width*fraction,box.y+box.height/2);
-          assert.equal(await toggle.getAttribute('aria-pressed'), String(fraction > .5));
+        const scale = Math.min(box.width / 105, box.height / 86);
+        for (const z of [-3,-3,3,3]) {
+          const x = -39*Math.cos(.91)+z*Math.sin(.91);
+          const y = .2*Math.cos(.58)+(39*Math.sin(.91)+z*Math.cos(.91))*Math.sin(.58);
+          await page.mouse.click(box.x+box.width/2+x*scale, box.y+box.height/2+y*scale);
+          assert.equal(await toggle.getAttribute('aria-pressed'), String(z > 0));
         }
       }
       if (name === 'ppg') {
         const optics = page.locator('[data-inspect]');
         await optics.click();
         assert.equal(await optics.getAttribute('aria-pressed'), 'true');
-        assert.match(await page.locator('[data-description]').innerText(), /MTMD6788594SMT6/);
+        assert.match(await page.locator('[data-description]').innerText(), /670.*770.*810.*850.*950.*6.5 mm/);
+        assert.match(await sources.first().innerText(), /MTMD6788594SMT6/);
         await optics.click();
-        assert.match(await page.locator('[data-description]').innerText(), /VEMD8082/);
+        assert.match(await sources.nth(1).innerText(), /VEMD8082/);
         await page.locator('[data-language-toggle]').click();
         assert.equal(await label(), 'Five-wavelength PPG');
         await page.locator('[data-language-toggle]').click();
@@ -143,6 +181,7 @@ export async function runWearableChecks(browser, baseURL) {
     }
     await page.locator('[data-home]').click();
     await page.waitForSelector('.studio.labeled');
+    await page.locator('#device').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
     const box = await canvas.boundingBox();
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
     await page.mouse.move(x,y);
@@ -161,10 +200,14 @@ export async function runWearableChecks(browser, baseURL) {
     await page.mouse.click(...spot);
     assert.equal(await state(), 'cpu');
     await page.locator('.return-all').click();
-    await page.locator('.research-link').click();
-    assert.equal(new URL(page.url()).hash, '#research');
-    await page.locator('[data-board=bottom]').click();
-    assert.equal(await state(), 'bottom');
+    await click('assembled');
+    await page.locator('[data-next]').click();
+    assert.equal(await state(), 'band');
+    assert.equal(await page.locator('[data-inspect]').getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-inspect]').click();
+    assert.equal(await slider.inputValue(), '100');
+    await click('bottom');
+    assert.equal(await sources.count(), 3);
     assert.equal(new URL(page.url()).hash, '#device');
   } finally { await page.context().close(); }
 
@@ -172,11 +215,12 @@ export async function runWearableChecks(browser, baseURL) {
   try {
     for (const width of [320, 375, 390, 430, 768, 1024]) {
       await mobile.setViewportSize({width, height: 844});
+      await mobile.locator('#device').evaluate(el => el.scrollIntoView({behavior:'instant'}));
       await mobile.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.ok(await mobile.evaluate(() => {
         const labels = [...document.querySelectorAll('[data-point]')].map(el => el.getBoundingClientRect());
         return document.documentElement.scrollWidth <= innerWidth &&
-          labels.length === 9 && labels.every(box => box.width > 0 && box.left >= 0 && box.right <= innerWidth) &&
+          labels.length === 7 && labels.every(box => box.width > 0 && box.left >= 0 && box.right <= innerWidth) &&
           [...document.querySelectorAll('[data-point]')].every(el => {
             const r = el.getBoundingClientRect();
             return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2) === el;
@@ -184,6 +228,8 @@ export async function runWearableChecks(browser, baseURL) {
       }), 'Labels outside the viewport at ' + width);
     }
     await mobile.setViewportSize({width: 390, height: 844});
+    await mobile.locator('#device').evaluate(el => el.scrollIntoView({behavior:'instant'}));
+    await mobile.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const imu = await mobile.locator('[data-point=imu]').boundingBox();
     await mobile.mouse.move(imu.x + imu.width/2, imu.y + imu.height/2);
     await mobile.mouse.down();
@@ -193,7 +239,7 @@ export async function runWearableChecks(browser, baseURL) {
     assert.equal(await mobile.locator('.studio').getAttribute('data-view'), 'exploded');
     await mobile.locator('[data-home]').tap();
     await mobile.waitForSelector('.studio.labeled');
-    for (const id of ['port', 'switch', 'battery']) {
+    for (const id of ['band', 'base', 'battery']) {
       await mobile.locator('[data-point='+id+']').tap();
       assert.equal(await mobile.locator('.studio').getAttribute('data-view'), id);
       await mobile.locator('[data-home]').tap();
@@ -232,10 +278,12 @@ export async function runWearableChecks(browser, baseURL) {
         return rgba.filter((v,i) => i % 4 === 3 && v > 0).length;
       }));
     });
-    assert.equal(posters.length,14);
+    assert.equal(posters.length,12);
+    await still.locator('[data-select=bottom]').click();
+    assert.equal(await still.locator('.sources a').count(), 3);
     assert.ok(posters.every(count => count > 50), 'Blank static preview');
     assert.ok(await still.locator('#research').isVisible());
   } finally { await still.context().close(); }
   assert.deepEqual(errors, []);
-  return 'Nine parts, three board views, optical close-up, rocker switch, mesh picking, zoom, keyboard, mobile touch targets, language, article links and 14 fallback renders passed.';
+  return 'Seven parts, continuous strap, attached rocker, sources, three views, optics, mesh picking, keyboard, touch, language, article links and 12 static renders passed.';
 }

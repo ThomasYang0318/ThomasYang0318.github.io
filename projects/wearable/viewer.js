@@ -1,12 +1,12 @@
 import * as T from './vendor/three.min.js';
-import { buildDevice, mount, imuX, imuZ, boardZ, baseY, optX, optZ } from './model.js';
+import { buildDevice, imuX, imuZ, boardZ, baseY, optX, optZ } from './model.js';
 
 const pi = Math.PI;
 const clamp = (n,lo,hi) => Math.max(lo,Math.min(hi,n));
 const mix = (a,b,t) => a+(b-a)*t;
 const ease = t => t*t*(3-2*t);
-const parts = ['band','lid','cpu','imu','battery','ppg','base','port','switch'];
-const shellParts = new Set(['band','lid','base','switch']);
+const parts = ['band','lid','cpu','imu','battery','ppg','base'];
+const shellParts = new Set(['band','lid','base']);
 
 // A compact procedural studio reflection map keeps the board, glass and contacts
 // legible without a downloaded HDR image or a background animation loop.
@@ -31,42 +31,50 @@ function studio() {
 }
 
 const phase=(spread,lo,hi)=>ease(clamp((spread-lo)/(hi-lo),0,1));
-const strapProgress = spread => phase(spread,.14,.4);
-export function positionDevice(model,spread) {
-  const slide=strapProgress(spread), turn=phase(slide,.61,1);
-  const free=phase(spread,.21,.43), lift=phase(spread,.36,.83);
-  const lower=phase(spread,.42,.93), apart=phase(spread,.59,1);
-  const middle=-5.24+3.1*apart;
-
-  // Withdraw the two free ends before moving sideways. Only open the strap
-  // again when the switch has cleared it. Reversing the slider retraces the path.
-  model.band.userData.retract(phase(spread,0,.14)-phase(spread,.43,.59));
-  model.band.position.set(-93*slide,14*phase(spread,.08,.17)+3*turn,9*turn);
-  model.band.rotation.y=-.59*turn;
-  model.band.rotation.z=-.1*turn;
-  model.lid.userData.strapShadow.offset.x=-model.band.position.x/73.81;
+function strapMotion(t,isolated=false){
+  if(isolated){
+    // With the box hidden the ends can open directly, without a trip
+    // through the eyelets or a pause before the fabric straightens.
+    const flat=phase(t,.22,1);
+    return {open:phase(t,0,.33),rise:flat,slide:flat,flat};
+  }
+  return {
+    open:phase(t,0,.11),
+    rise:phase(t,.095,.325),
+    slide:phase(t,.315,.505),
+    flat:phase(t,.485,.715)
+  };
+}
+export function positionDevice(model,spread,isolated=false) {
+  const {open,rise,slide,flat}=strapMotion(spread,isolated);
+  const lift=phase(spread,.46,.84), lower=phase(spread,.48,.96);
+  const apart=phase(spread,.63,1), middle=-5.24+3.1*apart;
+  // The ends separate under the wrist. Keep both vertical in the slots,
+  // then ease the full length out of the case before laying it flat.
+  model.band.userData.unfold(open,flat);
+  model.band.position.set(-94*slide,16.18+87*rise-123*flat,2*flat);
+  model.band.rotation.set(.30*flat,.36*flat,0,'YXZ');
+  model.lid.userData.strapShadow.offset.x=rise*1.05;
   model.lid.position.y=12.875+42.8*lift;
   model.cpu.position.set(0,2.25+26.1*apart,boardZ);
   model.imu.position.set(imuX,middle,boardZ+imuZ);
   model.battery.position.set(16.36+9.1*apart,middle,boardZ+2.79);
   model.ppg.position.set(0,-10.25-22.5*apart,boardZ);
   model.base.position.y=baseY-59.5*lower;
-
-  const sw=mount.switch;
-  model.switch.position.set(mix(sw.x,-79,free),mix(sw.y,-62,phase(free,.24,1)),mix(sw.z,7,phase(free,.24,1)));
-  model.switch.rotation.y=mix(sw.yaw,.28,phase(free,.45,1));
-  // The socket stays with the computer in each of the three board views.
-  model.port.position.set(mount.port.x,model.cpu.position.y+2.24,boardZ+16.18);
 }
-// Allow room for the loop as soon as it slides sideways, even on a narrow phone.
+
 function framing(spread) {
-  const slide=strapProgress(spread);
-  const pan=mix(-35,-25,phase(spread,.6,1));
-  return {x:pan*slide, width:116+80*slide, height:110+24*slide+46*spread};
+  const {open,rise,slide,flat}=strapMotion(spread);
+  return {
+    x:mix(-40,-25,flat)*slide,
+    y:-11-8*open+58*rise-44*flat,
+    width:116+84*slide,
+    height:110+25*open+41*rise+8*flat+20*slide*(1-flat)
+  };
 }
 const whole=(spread=1)=>({
-  yaw:mix(-.48,.54,spread), pitch:mix(.34,.434,spread), spread,
-  y:mix(-11,-5,spread), z:1, ...framing(spread)
+  yaw:mix(-.48,.54,phase(spread,.12,.54)), pitch:mix(.34,.434,spread), spread,
+  z:1, ...framing(spread)
 });
 const views={
   assembled:whole(0),
@@ -76,16 +84,23 @@ const views={
   bottom:{yaw:pi,pitch:-pi/2,x:0,y:0,z:boardZ,width:88,height:55}
 };
 const detailViews = {
-  band:{yaw:1.12,pitch:.36,y:-18,width:86,height:99},
+  band:{yaw:1.76,pitch:.84},
   battery:{yaw:.35,pitch:.84,width:42,height:33},
-  switch:{yaw:.58,pitch:.28,width:23,height:17,z:.12},
-  port:{yaw:.22,pitch:.32,width:27,height:20,z:-2.35},
   lid:{yaw:.49,pitch:.66,width:99,height:72},
   cpu:{yaw:.28,pitch:1.07,width:89,height:58},
   imu:{yaw:.18,pitch:1.11,width:44,height:31},
   ppg:{yaw:pi-.18,pitch:-1.19,width:87,height:57},
-  base:{yaw:0,pitch:pi/2,width:97,height:77}
+  base:{yaw:-.91,pitch:.58,width:105,height:86}
 };
+
+function strapFrame(spread){
+  const {open,flat}=strapMotion(spread,true);
+  return {
+    x:-94*flat,y:mix(-18-8*open,-19.82,flat),z:2*flat,
+    yaw:mix(1.10,detailViews.band.yaw,flat),pitch:mix(.37,detailViews.band.pitch,flat),
+    width:104+142*flat+146*flat*(1-flat),height:116+18*flat+126*flat*(1-flat)
+  };
+}
 
 export function setupViewer(root,select,fail,flip) {
   const canvas=root.querySelector('canvas');
@@ -117,11 +132,10 @@ export function setupViewer(root,select,fail,flip) {
   let position={...whole(),...Object.fromEntries(parts.map(id=>[id,1]))};
   const labelButtons = [...root.querySelectorAll('[data-point]')];
   const anchors={
-    lid:[-30,1,2],band:[-7,14,16],cpu:[27,1,-4],imu:[-10,.5,0],
-    battery:[10,2.9,-2],ppg:[29,.4,1],base:[34,5,5],switch:[-4,0,0],port:[0,0,0]
+    lid:[25,1,1],band:[4,0,53],cpu:[27,1,-4],imu:[-10,.5,0],
+    battery:[10,2.9,-2],ppg:[29,.4,1],base:[34,5,5]
   };
   const screenPoint=new T.Vector3();
-  const leftSide=new Set(['band','lid','switch','port','imu']);
   function project(layer,local){
     const s=screenPoint.set(...local).applyMatrix4(model[layer].matrixWorld).project(camera);
     return [(s.x+1)*width*.5,(1-s.y)*height*.5];
@@ -133,33 +147,18 @@ export function setupViewer(root,select,fail,flip) {
     for(const el of labelButtons){
       el.hidden=!face;
       if(!face)continue;
-      const id=el.dataset.point, left=leftSide.has(id);
+      const id=el.dataset.point, left=el.classList.contains('left-label');
       const [x,y]=project(id,anchors[id]);
-      const vertical=id==='band' && x < el.offsetWidth+68;
-      el.toggleAttribute('data-vertical',vertical);
-      if(vertical){
-        const top=clamp(y-45,23,height-22);
-        el.style.left=clamp(x-el.offsetWidth*.5,4,width-el.offsetWidth-4)+'px';
-        el.style.top=top+'px';
-        el.style.setProperty('--reach',(y-top)+'px');
-        continue;
-      }
-      const distance={base:1.23,battery:1.2,switch:.66,imu:.55,port:.52}[id]||1;
+      const distance={base:1.23,battery:1.07,imu:.55,band:.84}[id]||1;
       const clearance=Math.max(25,Math.min(55,width*.079))*distance;
       const start=left?Math.max(4,x-clearance-el.offsetWidth):Math.min(width-el.offsetWidth-4,x+clearance);
       el.style.left=start+'px';
-      const drop=id==='port'?clamp(width*.021,7,17):0;
-      el.style.top=clamp(y+drop,23,height-22)+'px';
-      if(drop){
-        const dx=Math.max(4,x-start-el.offsetWidth);
-        el.style.setProperty('--rise',-drop+'px');
-        el.style.setProperty('--length',Math.hypot(drop,dx)+'px');
-        el.style.setProperty('--angle',-Math.atan2(drop,dx)+'rad');
-      }
+      el.style.top=clamp(y,23,height-22)+'px';
       el.style.setProperty('--reach',Math.max(4,left?x-start-el.offsetWidth:start-x)+'px');
     }
   }
-  const actuator=model.switch.getObjectByName('rocker');
+  const control=model.base.getObjectByName('switch');
+  const actuator=control.getObjectByName('rocker');
   let switchMotion=null;
   actuator.rotation.y=-.19;
   function setPower(on){
@@ -170,7 +169,7 @@ export function setupViewer(root,select,fail,flip) {
   }
   function render() {
     const p=position;
-    positionDevice(model,p.spread);
+    positionDevice(model,p.spread,path?.followStrap);
     for (const id of parts) {
       const layer=model[id], opacity=p[id];
       layer.visible=opacity>.001;
@@ -199,10 +198,26 @@ export function setupViewer(root,select,fail,flip) {
     if(off)return;
     if(path) {
       const f=clamp((now-path.start)/path.duration,0,1);
-      for(const k of Object.keys(position)) {
-        position[k]=mix(path.from[k],path.to[k],ease(f));
+      // When leaving a detail, first reveal the rest of the stationary
+      // assembly. Both directions then use exactly the slider's camera path.
+      const focus=path.restore?phase(f,0,.3):ease(f);
+      for(const k of Object.keys(position)){
+        const fadeOut=parts.includes(k) && !path.to[k];
+        position[k]=mix(path.from[k],path.to[k],fadeOut?phase(f,0,.3):focus);
       }
-      if(path.assembling) Object.assign(position,framing(position.spread));
+      if(path.assembling){
+        const movement=path.restore?phase(f,.3,1):ease(f);
+        const framed=whole(mix(path.from.spread,path.to.spread,movement));
+        for(const key of Object.keys(framed)){
+          position[key]=mix(path.from[key],framed[key],path.restore?focus:1);
+        }
+        if(!path.restore){
+          const start=whole(path.from.spread);
+          position.yaw+=(path.from.yaw-start.yaw)*(1-movement);
+          position.pitch+=(path.from.pitch-start.pitch)*(1-movement);
+        }
+      }
+      if(path.followStrap)Object.assign(position,strapFrame(position.spread));
       if(f===1)path=null;
       dirty=true;
     }
@@ -229,28 +244,28 @@ export function setupViewer(root,select,fail,flip) {
   function target(name,inspect) {
     const part=detailViews[name];
     const next={...whole(0), ...views[name], ...part};
-    const fitted=inspect && (name==='base'||name==='port');
+    const fitted=inspect && (name==='base'||name==='band');
     if(part) {
       next.spread=fitted?0:1;
       positionDevice(model,next.spread);
       const loc=model[name].position;
       next.x=loc.x; next.y=loc.y+(part.y||0); next.z=loc.z+(part.z||0);
-      if(name==='port' && fitted)Object.assign(next,{yaw:0,pitch:0,width:36,height:28,z:mount.port.z});
-      if(name==='band')next.yaw+=model.band.rotation.y;
+      if(name==='base' && fitted)Object.assign(next,{yaw:0,pitch:pi/2,width:97,height:77});
+      if(name==='band')Object.assign(next,strapFrame(next.spread));
       if(name==='ppg' && inspect){
         next.x+=optX; next.y-=1.78; next.z+=optZ;
         next.yaw=pi-.055; next.pitch=-1.405; next.width=38; next.height=38;
       }
     }
     for(const id of parts) {
-      if(fitted)next[id]=+(name==='port'||id==='ppg'||id==='base');
-      else if(part)next[id]=+(id===name || (name==='cpu' && id==='port') || (name==='port' && id==='cpu'));
+      if(part)next[id]=+(id===name || (fitted && name==='base' && id==='ppg'));
       else next[id]=+(!shellParts.has(id)||name==='assembled'||name==='exploded');
     }
     return next;
   }
   function show(name,immediate=false,spread=null,inspect=false) {
     const wholeBefore=(mode==='assembled'||mode==='exploded')&&!path;
+    const followStrap=name==='band'&&mode==='band';
     mode=name;
     if(spread===null||!wholeBefore)zoom=1;
     const next=target(name,inspect);
@@ -268,8 +283,10 @@ export function setupViewer(root,select,fail,flip) {
       const from={...position};
       from.yaw=next.yaw+Math.atan2(Math.sin(from.yaw-next.yaw),Math.cos(from.yaw-next.yaw));
       const fullView=name==='assembled'||name==='exploded';
-      const assembling=fullView && parts.every(id=>from[id]===1);
-      path={from,to:next,start:performance.now(),duration:fullView?930:720,assembling};
+      const assembling=fullView && from.spread!==next.spread;
+      const restore=assembling && parts.some(id=>from[id]<1);
+      const duration=restore?2450:assembling?1750:followStrap?1400:760;
+      path={from,to:next,start:performance.now(),duration,assembling,restore,followStrap};
     }
     root.dataset.view=name;
     schedule();
@@ -335,8 +352,8 @@ export function setupViewer(root,select,fail,flip) {
       }else{
         const picked=hit(e.clientX,e.clientY);
         const part=picked?.object.userData.layer;
-        if(part==='switch' && mode==='switch'){
-          const x=model.switch.worldToLocal(picked.point).x;
+        if(mode==='base' && (picked?.object.parent===actuator||picked?.object.parent===control)){
+          const x=control.worldToLocal(picked.point).x;
           flip?.(Math.abs(x)<1.25 ? undefined : x>0);
         }else if(part&&part!==mode)select(part);
       }

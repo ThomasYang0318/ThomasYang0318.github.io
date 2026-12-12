@@ -1,54 +1,60 @@
+// The order follows the teardown from the strap to the skin-facing enclosure.
+// Product links identify the hardware documented in the study.
 export const overview = {
-  category:'Wearable sensing', name:'Strength training wristband',
-  description:'How hard was that last rep? This wristband uses motion and optical signals to count repetitions, measure tempo and estimate effort.'
+  category:'Inside the prototype', name:'Strength training wristband',
+  description:'One strap holds two stacked boards against the wrist. Select a part to see how it fits, what it does and which components we used.'
 };
 export const parts = {
+  band:{
+    category:'Wear', name:'Woven strap',
+    inspect:'Wrap into a loop', back:'Unfasten the strap',
+    description:'One continuous strip of black webbing passes through both side loops and across the white lid. The ends meet under the wrist.',
+    closeup:'The loop holds the optical window against the back of the wrist as you lift. Unfasten the ends to see the full length of the strap.'
+  },
+  lid:{
+    category:'Enclosure', name:'Top cover',
+    description:'The white lid closes the 3D-printed case over the processor. The assembled device measures 75.5 × 46.0 × 29.7 mm and sits on the back of the wrist.'
+  },
   cpu:{
     category:'On-device AI', name:'Luckfox Pico Zero',
-    description:'This tiny computer runs the movement model on your wrist. It identifies the exercise and sends the results to the phone over Bluetooth.'
+    description:'The top board runs Linux. It processes synchronized motion and optical signals, extracts features and runs the models locally. It sends the results to a phone over Bluetooth.',
+    sources:[
+      ['Luckfox Technology','Pico Zero','https://www.luckfox.com/luckfox-pico-zero']
+    ]
   },
   imu:{
-    category:'Movement', name:'LSM9DS0 · IMU',
-    description:'The red SparkFun SEN-12636 sits beside the battery. It measures acceleration and angular velocity to help identify when a lift starts, reverses and ends.'
+    category:'Movement', name:'Nine-axis IMU',
+    description:'The red SparkFun module sits on the upper face of the custom board, beside the battery. Its LSM9DS0 measures acceleration, angular velocity and magnetic field on three axes each. The motion model uses the first six channels to track each lift and return.',
+    sources:[
+      ['SparkFun Electronics','SEN-12636','https://learn.sparkfun.com/tutorials/lsm9ds0-hookup-guide/all.pdf#page=2'],
+      ['STMicroelectronics','LSM9DS0','https://www.st.com/en/mems-and-sensors/lsm9ds0.html']
+    ]
+  },
+  battery:{
+    category:'Power supply', name:'Lithium-ion battery',
+    description:'The cell fits beside the red IMU in the gap between the processor and the custom board. Sharing this space keeps the battery inside the board stack and leaves the underside clear for optical sensing.'
   },
   ppg:{
     category:'Optical sensing', name:'Five-wavelength PPG',
     inspect:'Inspect optical module', back:'View full board',
-    closeup:'U3 is a Marktech MTMD6788594SMT6. One package holds five emitters at 670, 770, 810, 850 and 950 nm. D1 to D4 are the four photodiodes around it.',
-    description:'The central emitter sends five wavelengths of light toward the wrist. Four VEMD8082 photodiodes collect the reflections. The ADPD4101 reads their signals for effort estimation.'
-  },
-  battery:{
-    category:'Power supply', name:'Lithium-ion battery',
-    description:'The lithium-ion cell shares a layer with the IMU, filling the space between the custom PCB and the Luckfox board. Both boards draw power from the same cell.'
-  },
-  port:{
-    category:'Connection', name:'USB-C power and data',
-    inspect:'Check case opening', back:'View board connector',
-    closeup:'Look through the opening to see the recessed USB-C socket. The plug body fits into the opening between the lid and the strap loop.',
-    description:'This USB-C port supplies power to the Luckfox Pico Zero and transfers data. Charging the battery would require a separate charging circuit.'
-  },
-  switch:{
-    category:'Power control', name:'0/1 rocker switch',
-    description:'The rocker sits in the middle of the case wall next to the IMU. Press 1 on the model to turn it on or 0 to turn it off.'
-  },
-  lid:{
-    category:'Enclosure', name:'Top cover',
-    description:'The strap crosses the light-colored lid. Together, the lid and the 3D-printed enclosure measure 75.5 × 46.0 × 29.7 mm.'
+    description:'Our double-sided board carries the IMU on top and the optical module and voltage regulator underneath. Four photodiodes collect light reflected from the wrist. The ADPD4101 drives the emitters in sequence, then amplifies, filters and digitizes the signals.',
+    closeup:'U3 combines red light at 670 nm with near-infrared light at 770, 810, 850 and 950 nm. Each of the four photodiodes D1–D4 sits about 6.5 mm from the source, measured center to center.',
+    sources:[
+      ['Marktech Optoelectronics','MTMD6788594SMT6','https://specs.marktechopto.com/pdf/products/datasheet/MTMD6788594SMT6.pdf'],
+      ['Vishay','VEMD8082 × 4','https://www.vishay.com/en/product/80381/'],
+      ['Analog Devices','ADPD4101','https://www.analog.com/en/products/adpd4101.html']
+    ]
   },
   base:{
     category:'Enclosure', name:'Lower housing',
     inspect:'Fit the sensor board', back:'Remove the board',
-    closeup:'The board sits on four posts with equal gaps on opposite sides. The long black socket connects to the Luckfox board. The sensors face down toward the wrist.',
-    description:'The green sensor board sits in the centre of the case. The optical window lines up with the emitter and four photodiodes. A loop on each side holds the strap.'
-  },
-  band:{
-    category:'Wear', name:'Woven strap',
-    description:'The black strap passes through both side loops and across the white lid to keep the optical sensors against the wrist during exercise.'
+    description:'Two wing-shaped loops guide the strap along the long sides. The 0/1 rocker stays fixed in the middle of the short wall nearest the IMU. The opening in the floor lines up with the optical module.',
+    closeup:'The green board sits centrally on four supports. The black header connects to the processor above. The optical window is offset to match the light source and four photodiodes below.'
   }
 };
 export const projections = {
   top:{...parts.cpu,category:'Board view · Top'},
   side:{category:'Board view · Side',name:'Board stack',
-    description:'The red IMU and silver battery sit side by side between the black Luckfox board and the green sensor PCB. The optical components face the wrist.'},
+    description:'The red IMU and silver battery sit side by side between the black processor board and the green sensor board. The optical components face the wrist.'},
   bottom:{...parts.ppg,category:'Board view · Bottom'}
 };
