@@ -8,6 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <script src="../theme-init.js?v=20261008-10"></script>
   <link rel="stylesheet" href="../styles.css?v=20261008-14" />
+  <link rel="stylesheet" href="./wearable/gallery.css">
 </head>
 <body class="project-page">
   <header class="site-header">
@@ -51,7 +52,93 @@
         <div class="case-content">
           <p>The 75.5 × 46.0 × 29.7 mm prototype integrates a custom PCB, a 3D-printed enclosure, a lithium-ion battery, and a Luckfox Pico Zero. Its LSM9DS0 nine-axis IMU supplies three-axis acceleration and three-axis angular velocity to the motion model.</p>
           <p>The reflectance PPG module uses 670, 770, 810, 850, and 950 nm light, four photodiodes, and an ADPD4101 analog front end. Synchronized IMU and optical signals are processed on the device, and results are sent to the smartphone via Bluetooth.</p>
-          <figure class="case-image manuscript-figure"><img src="../assets/images/projects/embedded/wearable/hardware.jpg" width="623" height="556" loading="lazy" alt="Top, side, and bottom views of the wearable hardware" /><figcaption>Hardware configuration from manuscript Fig. 2(b).</figcaption></figure>
+        </div>
+      </div>
+      <div id="device">
+        <div class="studio" role="group" aria-label="Interactive wearable" data-view="exploded">
+          <div class="device-stage">
+            <div class="device-shadow"></div>
+            <img class="still" data-still="exploded" alt="Exploded view with a single unfolded strap, cover, boards, battery and case" src="./wearable/assembly.webp">
+            <img class="still" data-still="assembled" hidden alt="Assembled wristband with a black strap and white lid" src="./wearable/assembled.webp" loading="lazy">
+            <img class="still" data-still="cpu" src="./wearable/cpu.webp" alt="Luckfox Pico Zero" loading="lazy" hidden>
+            <img class="still" data-still="imu" src="./wearable/imu.webp" alt="Nine-axis IMU" loading="lazy" hidden>
+            <img class="still" data-still="ppg" src="./wearable/ppg.webp" alt="Five-wavelength PPG" loading="lazy" hidden>
+            <img class="still" data-still="battery" src="./wearable/battery.webp" alt="Lithium-ion battery" loading="lazy" hidden>
+            <img class="still" data-still="lid" src="./wearable/lid.webp" alt="Top cover" loading="lazy" hidden>
+            <img class="still" data-still="base" src="./wearable/base.webp" alt="Lower housing" loading="lazy" hidden>
+            <img class="still" data-still="base-window" src="./wearable/base-window.webp" alt="Light source and four photodiodes behind the clear underside window" loading="lazy" hidden>
+            <img class="still" data-still="band" src="./wearable/band.webp" alt="Woven strap" loading="lazy" hidden>
+            <img class="still" data-still="band-loop" src="./wearable/band-loop.webp" alt="Woven strap formed into a loop" loading="lazy" hidden>
+            <img class="still" data-still="top" src="./wearable/top.webp" alt="Board view · Top" loading="lazy" hidden>
+            <img class="still" data-still="side" src="./wearable/side.webp" alt="Board view · Side" loading="lazy" hidden>
+            <img class="still" data-still="bottom" src="./wearable/bottom.webp" alt="Board view · Bottom" loading="lazy" hidden>
+            <canvas class="device-render" tabindex="0" role="group" aria-label="3D wristband. Drag or press the arrow keys to rotate. Use plus and minus to zoom. Home resets the view." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - Home"></canvas>
+            <div class="annotations">
+              <button type="button" data-point="band" data-select="band" hidden>Strap</button>
+              <button type="button" data-point="lid" data-select="lid" hidden>Lid</button>
+              <button type="button" data-point="battery" data-select="battery" hidden>Battery</button>
+              <button type="button" data-point="cpu" data-select="cpu" hidden>Processor</button>
+              <button type="button" data-point="imu" data-select="imu" class="left-label" data-no-translate hidden>IMU</button>
+              <button type="button" data-point="ppg" data-select="ppg" data-no-translate hidden>PPG</button>
+              <button type="button" data-point="base" data-select="base" hidden>Case</button>
+            </div>
+          </div>
+          <div class="desk">
+            <div class="glass-card" aria-live="polite" aria-atomic="true">
+              <div class="details">
+                <div class="card-meta"><i aria-hidden="true"></i><span data-category>Inside the prototype</span><small data-order></small></div>
+                <h3 data-name>Strength training wristband</h3>
+                <p data-description>One strap holds two stacked boards against the wrist. Select a part to see how it fits, what it does and which components we used.</p>
+                <button class="inspect-control needs-gl" type="button" data-inspect aria-pressed="false" hidden>
+                  <svg class="band-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 0 4M4 5v5h5"/></svg>
+                  <svg class="inspect-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+                  <span>Inspect optical module</span>
+                </button>
+                <button class="power-control needs-gl" type="button" data-power aria-pressed="false" hidden>
+                  <i aria-hidden="true"></i><span>Switch off</span>
+                </button>
+                <div class="sources" hidden>
+                  <h4>Product sources</h4>
+                  <ul data-no-translate></ul>
+                </div>
+                <div class="card-actions">
+                  <button class="previous" type="button" aria-label="Previous part" data-previous hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+                  </button>
+                  <button class="primary needs-script" type="button" data-next>Explore the parts</button>
+                  <button class="return-all" type="button" data-select="exploded" hidden>All parts</button>
+                </div>
+              </div>
+            </div>
+            <p class="reconstruction">Model based on the prototype. Strap fastening, internal clearances and some dimensions are approximate.</p>
+          </div>
+          <div class="controls" role="group" aria-label="Model controls">
+            <div class="model-tools needs-script">
+              <div class="separation">
+                <button type="button" data-select="assembled" aria-pressed="false">Assembled</button>
+                <input class="needs-gl" type="range" min="0" max="100" value="100" step="1" aria-label="Explode the assembly">
+                <button type="button" data-select="exploded" aria-pressed="true">Exploded</button>
+              </div>
+              <div class="utilities needs-gl">
+                <button type="button" data-scale="-1" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <button type="button" data-scale="1" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+                <button type="button" data-home aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.5 8.5 0 1 1 1.9 7.5M3.5 4.5V10H9"/></svg></button>
+              </div>
+            </div>
+            <p class="interaction-hint needs-gl">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5v-4a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v5-3a1.5 1.5 0 0 1 3 0v5A6.5 6.5 0 0 1 13.5 22h-1A7 7 0 0 1 7 19L3 13.5c-1.5-2.5 1.5-3.5 3-2L8 14Z"/></svg>
+              <span>Drag to rotate · Select a part</span>
+            </p>
+            <p class="no-gl">Static view · Choose a component or viewing angle.</p>
+          </div>
+          <div class="view-options needs-script" role="group" aria-label="Circuit board views">
+            <span>Board views</span>
+            <div>
+              <button type="button" data-select="top" aria-pressed="false">Top</button>
+              <button type="button" data-select="side" aria-pressed="false">Side</button>
+              <button type="button" data-select="bottom" aria-pressed="false">Bottom</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -148,6 +235,8 @@
     </section>
   </main>
   <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
+  <script type="module" src="./wearable/copy.js"></script>
   <script type="module" src="../script.js?v=20261008-14"></script>
+  <script type="module" src="./wearable/explorer.js"></script>
 </body>
 </html>
