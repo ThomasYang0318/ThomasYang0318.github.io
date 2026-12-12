@@ -10,8 +10,9 @@ function localVideoMarkup(video, pathPrefix) {
 }
 
 function youtubeVideoMarkup(video) {
-  const autoplayParams = video.autoplay ? ['autoplay=1', 'playsinline=1'] : [];
-  if (video.autoplay && video.muted) autoplayParams.push('mute=1');
+  const play = video.autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoplayParams = play ? ['autoplay=1', 'playsinline=1'] : [];
+  if (play && video.muted) autoplayParams.push('mute=1');
   autoplayParams.push('rel=0');
   const embedUrl = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?${autoplayParams.join('&')}`;
 
@@ -19,7 +20,7 @@ function youtubeVideoMarkup(video) {
     <iframe
       src="${embedUrl}"
       title="${video.title}"
-      loading="${video.autoplay ? 'eager' : 'lazy'}"
+      loading="lazy"
       referrerpolicy="strict-origin-when-cross-origin"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen

@@ -1,6 +1,6 @@
 export function carouselMarkup(images, { href = '', pathPrefix = '' } = {}) {
   const slides = images.map((image, index) => {
-    const imageMarkup = `<img src="${pathPrefix}${image.src}" alt="${image.alt}" />`;
+    const imageMarkup = `<img loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" src="${pathPrefix}${image.src}" alt="${image.alt}" />`;
     const content = href ? `<a href="${pathPrefix}${href}">${imageMarkup}</a>` : imageMarkup;
     return `<div class="carousel-slide${index === 0 ? ' is-active' : ''}">${content}</div>`;
   }).join('');
@@ -57,6 +57,18 @@ export function initCarousels(root = document) {
         event.preventDefault();
         showSlide(current + 1);
       }
+    });
+    let origin;
+    carousel.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && event.isPrimary) origin = event;
+    });
+    carousel.addEventListener('pointercancel', () => { origin = null; });
+    carousel.addEventListener('pointerup', event => {
+      if (!origin || origin.pointerId !== event.pointerId) return;
+      const dx = event.clientX - origin.clientX;
+      const dy = event.clientY - origin.clientY;
+      if (Math.abs(dx) > Math.max(38, 1.4 * Math.abs(dy))) showSlide(current + Math.sign(-dx));
+      origin = null;
     });
     showSlide(current);
   });

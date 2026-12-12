@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Evacuation Countdown: 72 Hours — gameplay screenshots, step-by-step instructions and educational design goals for an interactive disaster-preparedness browser game." />
   <title>Evacuation Countdown: 72 Hours — Yang Chi Hung</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <script src="../theme-init.js?v=20261008-10"></script>
-  <link rel="stylesheet" href="../styles.css?v=20261207-evac" />
+  <link rel="icon" href="../assets/favicon.svg?v=motion1" type="image/svg+xml" />
+  <script src="../theme-init.js?v=motion1"></script>
+  <link rel="stylesheet" href="../styles.css?v=motion1">
+  <link rel="stylesheet" href="../assets/article.css?v=motion1">
+
   <style>
 /* Scoped additions to the main engineering portfolio design system. */
 .evac-case{--ev-green:#84a897;--ev-gold:#cfb47e;}
@@ -108,26 +110,34 @@
 @media(prefers-reduced-motion:reduce){.ev-step-visual img{transition:none}}
 </style>
 </head>
-<body class="project-page evac-case">
+<body class="project-page evac-case" id="top">
+  <a class="skip" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <div class="wrap nav-wrap">
-      <a class="brand" href="../index.html">Yang Chi Hung</a>
+    <div class="nav-wrap wrap">
+      <a class="brand" href="../index.html" aria-label="Yang Chi Hung home">
+        <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 7h8l7.4 10.7-4 5.6L2 7Zm27 0h8L18.8 33h-8L29 7Z"/><circle cx="30" cy="29" r="3.8"/></svg>
+        <span data-no-translate>Yang Chi Hung</span>
+      </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="../index.html#expertise">Expertise</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#expertise">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="nav-cv" href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
       </nav>
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <a class="header-cv" href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </div>
   </header>
-  <main class="ev-page">
-    <section class="wrap ev-hero" id="top">
+
+  <main id="main-content" data-project-id="evacuation-72h" class="ev-page">
+    <section class="wrap ev-hero">
       <a href="../index.html#project-evacuation-72h" class="ev-back">← Back to projects</a>
       <div class="ev-hero-grid">
         <div class="ev-hero-copy">
           <p class="eyebrow">Interactive National Defense · Browser Game</p>
           <h1>Evacuation Countdown: 72 Hours</h1>
-          <p class="ev-lead">Learn to make decisions under pressure—not by watching a lesson, but by stepping into one. Pack wisely, choose a safer route, meet your neighbors and see what happens next.</p>
+          <p class="ev-lead">You have 60 seconds to pack. The weight of your bag and the people you help change the next three days.</p>
           <div class="ev-actions">
             <a class="button button-dark" href="../evacuation-72h/" target="_blank" rel="noreferrer">Play the game ↗</a>
             <a class="button button-light" href="#how-to-play">How to play ↓</a>
@@ -149,9 +159,9 @@
         <p class="eyebrow">Gameplay walkthrough</p>
         <div><h2>From the apartment to the shelter.</h2><p>Four steps to start playing. These screenshots show the actual game interface rather than concept art.</p></div>
       </div>
-      
+
   <article class="ev-step ">
-    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/opening.webp" target="_blank" rel="noreferrer" aria-label="Open screenshot: Pack an emergency bag in 60 seconds">
+    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/opening.webp" target="_blank" rel="noreferrer">
       <img src="../assets/images/projects/software/evacuation-72h/opening.webp" alt="Real game screenshot of the opening evacuation preparation instructions." loading="lazy" width="540" height="960" />
       <span class="ev-image-hint">View screenshot ↗</span>
     </a>
@@ -164,7 +174,7 @@
   </article>
 
   <article class="ev-step ev-step-reverse">
-    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/hall.webp" target="_blank" rel="noreferrer" aria-label="Open screenshot: Navigate by map and follow the safer route">
+    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/hall.webp" target="_blank" rel="noreferrer">
       <img src="../assets/images/projects/software/evacuation-72h/hall.webp" alt="Real game screenshot in the apartment hallway with the manager and route indicators." loading="lazy" width="540" height="960" />
       <span class="ev-image-hint">View screenshot ↗</span>
     </a>
@@ -177,7 +187,7 @@
   </article>
 
   <article class="ev-step ">
-    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/conversation.webp" target="_blank" rel="noreferrer" aria-label="Open screenshot: Meet residents and make meaningful choices">
+    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/conversation.webp" target="_blank" rel="noreferrer">
       <img src="../assets/images/projects/software/evacuation-72h/conversation.webp" alt="Real game screenshot of an exchange with an older resident and dialogue choices." loading="lazy" width="540" height="960" />
       <span class="ev-image-hint">View screenshot ↗</span>
     </a>
@@ -190,7 +200,7 @@
   </article>
 
   <article class="ev-step ev-step-reverse">
-    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/shelter.webp" target="_blank" rel="noreferrer" aria-label="Open screenshot: Manage resources and explore different outcomes">
+    <a class="ev-step-visual" href="../assets/images/projects/software/evacuation-72h/shelter.webp" target="_blank" rel="noreferrer">
       <img src="../assets/images/projects/software/evacuation-72h/shelter.webp" alt="Real game screenshot showing the underground shelter, resource status and mini-map." loading="lazy" width="540" height="960" />
       <span class="ev-image-hint">View screenshot ↗</span>
     </a>
@@ -240,7 +250,8 @@
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
-  <script type="module" src="../script.js?v=20261207-evac"></script>
+  <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="#top">Back to top ↑</a></footer>
+
+  <script type="module" src="../script.js?v=motion1"></script>
 </body>
 </html>

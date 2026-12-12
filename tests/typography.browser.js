@@ -5,7 +5,7 @@ export async function runTypographyChecks(browser, baseURL) {
   await context.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
   const page = await context.newPage();
   const cases = [
-    { route: '/', phrases: ['從構想到實作', '打造智慧產品'] },
+    { route: '/', phrases: ['楊啟宏'] },
     { route: '/projects/wearable.html', phrases: ['智慧穿戴式', '阻力訓練系統'] },
     { route: '/projects/sign-language.html', phrases: ['手語影像辨識'] },
     { route: '/projects/project.html?id=mijing', phrases: ['深度旅行探索'] }

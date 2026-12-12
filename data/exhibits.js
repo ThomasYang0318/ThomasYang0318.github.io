@@ -1,0 +1,31 @@
+// Curate by what visitors can explore. Titles, detail URLs and galleries still
+// come from projects.js. The same order drives the next-project links.
+export const exhibits = [
+  { id: 'wearable', category: 'Motion & AI', label: 'Wearable sensing', name: 'A workout on your wrist',
+    intro: 'Can a wristband tell how hard a set felt? Our prototype recognizes eight exercises, measures tempo and estimates effort.' },
+  { id: 'island-resilience', category: 'Games', label: 'Strategy game',
+    intro: 'Three countries depend on shared services. Negotiate a trade and see who benefits when supplies run low.' },
+  { id: 'opengl', category: '3D & film', label: 'Computer graphics', name: 'Rendering with OpenGL',
+    intro: 'A scene starts as a list of points. I built a renderer to turn those points into objects with texture, light and shadow.',
+    cover: 2 },
+  { id: 'mijing', category: 'Apps & tools', label: 'Interaction design', name: 'Mijing',
+    intro: 'What made a place memorable? I designed a map where you can pin a feeling and discover stories other travelers left behind.' },
+  { id: 'evacuation-72h', category: 'Games', label: 'Browser RPG',
+    intro: 'You have 60 seconds to pack. The weight of your bag and the people you help change the next three days.' },
+  { id: 'sign-language-recognition', category: 'Motion & AI', label: 'Computer vision', name: 'Reading hand shapes',
+    intro: 'A photo goes in and a letter or digit comes out. I tested how well a model can recognize 36 static hand shapes.' },
+  { id: 'blender-vfx-movie', category: '3D & film', label: 'Short film', name: '404',
+    intro: 'A dark hallway, one strange figure. I combined live footage with Blender effects to make an ordinary scene feel unsettling.' },
+  { id: 'local-ai-chatbot', category: 'Apps & tools', label: 'Local AI',
+    intro: 'A chat app on my phone talks to a language model running on my own computer over the local network.' },
+  { id: 'two-dices', category: 'Games', label: 'Digital logic', name: 'Electronic dice',
+    intro: 'Two dice, a handful of logic chips and no software. A circuit rolls the numbers and lights up the result.' },
+  { id: 'blender-match-move', category: '3D & film', label: 'Visual effects', name: 'Matching the camera',
+    intro: 'I tracked a moving camera so a 3D character could walk through a real scene without sliding across the ground.' },
+  { id: 'nebula', category: 'Apps & tools', label: 'Product prototype',
+    intro: 'What if you could resell an app license? I built the interface for a team prototype that tracks who owns each copy.' },
+  { id: 'mini-photoshop', category: 'Apps & tools', label: 'Image processing',
+    intro: 'I wrote a small photo editor in C++ to see how changing the math behind a filter changes the picture.' },
+  { id: 'stock-assistant', category: 'Apps & tools', label: 'LINE Bot',
+    intro: 'Ask about two stocks in LINE and the bot brings a price comparison chart right into the conversation.' }
+];

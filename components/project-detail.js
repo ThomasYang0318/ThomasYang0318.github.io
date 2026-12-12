@@ -1,3 +1,5 @@
+import { exhibits } from '../data/exhibits.js?v=motion1';
+
 function tagsMarkup(tags = []) {
   return `<div class="tags">${tags.map(tag => `<span>${tag}</span>`).join('')}</div>`;
 }
@@ -21,7 +23,7 @@ export function renderGenericProjectDetail(projects, { root = document } = {}) {
   if (!container) return;
 
   const projectId = new URLSearchParams(window.location.search).get('id');
-  const project = projects[projectId];
+  const project = Object.hasOwn(projects, projectId) ? projects[projectId] : null;
 
   if (!project) {
     root.title = 'Project not found — Yang Chi Hung';
@@ -35,9 +37,11 @@ export function renderGenericProjectDetail(projects, { root = document } = {}) {
     return;
   }
 
+  const exhibit = exhibits.find(item => item.id === projectId);
+  const introduction = exhibit?.intro || project.description;
   root.title = `${project.title} — Yang Chi Hung`;
   const description = root.querySelector('meta[name="description"]');
-  description?.setAttribute('content', `${project.title} — ${project.description}`);
+  description?.setAttribute('content', `${project.title} — ${introduction}`);
 
   const detailParagraphs = (project.details || [project.description])
     .map(paragraph => `<p>${paragraph}</p>`)
@@ -60,14 +64,14 @@ export function renderGenericProjectDetail(projects, { root = document } = {}) {
 
   container.innerHTML = `
     <section class="project-hero wrap reveal">
-      <a class="back-link" href="../index.html#project-${projectId}">← Back to project card</a>
-      <p class="eyebrow">${project.discipline} · ${project.type || project.meta}</p>
+      <a class="back-link" href="../index.html#project-${projectId}">← Back to projects</a>
+      <p class="eyebrow">${exhibit?.label || project.discipline}</p>
       <h1>${project.title}</h1>
       <div class="project-summary">
         ${tagsMarkup(project.tags)}
-        <p>${project.description}</p>
+        <p>${introduction}</p>
       </div>
-      <div class="project-hero-image project-carousel project-detail-carousel" data-project-gallery="${projectId}" aria-label="${project.title} project gallery"></div>
+      ${project.images?.length ? `<div class="project-hero-image project-carousel project-detail-carousel" data-project-gallery="${projectId}" aria-label="${project.title} project gallery"></div>` : ''}
     </section>
 
     <section class="case-section wrap reveal">
