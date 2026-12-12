@@ -1,5 +1,5 @@
 import * as T from './vendor/three.min.js';
-import { buildDevice, imuX, imuZ, boardZ, baseY, optX, optZ } from './model.js';
+import { buildDevice, imuX, imuZ, boardZ, baseY } from './model.js';
 
 const pi = Math.PI;
 const clamp = (n,lo,hi) => Math.max(lo,Math.min(hi,n));
@@ -133,7 +133,7 @@ export function setupViewer(root,select,fail,flip) {
     scene.add(layer);
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let width=1,height=1, mode='exploded', zoom=1, frame, path, dirty=true, off=false;
+  let width=1,height=1, mode='exploded', frame, path, dirty=true, off=false;
   let position={...whole(),loose:0,...Object.fromEntries(parts.map(id=>[id,1]))};
   const labelButtons = [...root.querySelectorAll('[data-point]')];
   const anchors={
@@ -146,7 +146,7 @@ export function setupViewer(root,select,fail,flip) {
     return [(s.x+1)*width*.5,(1-s.y)*height*.5];
   }
   function labels() {
-    const face=mode==='exploded'&&!path&&zoom<=1.15&&position.spread>.96&&
+    const face=mode==='exploded'&&!path&&position.spread>.96&&
       Math.abs(position.yaw-.54)<.24&&Math.abs(position.pitch-.434)<.14;
     root.classList.toggle('labeled',face);
     for(const el of labelButtons){
@@ -190,7 +190,7 @@ export function setupViewer(root,select,fail,flip) {
       });
     }
     const r=width/height;
-    const size=Math.max(p.height,p.width/r)/zoom;
+    const size=Math.max(p.height,p.width/r);
     camera.left=-size*r/2; camera.right=-camera.left;
     camera.top=size/2; camera.bottom=-camera.top;
     const a=p.yaw, b=clamp(p.pitch,-pi/2+.00001,pi/2-.00001);
@@ -265,10 +265,6 @@ export function setupViewer(root,select,fail,flip) {
       next.x=loc.x; next.y=loc.y+(part.y||0); next.z=loc.z+(part.z||0);
       if(name==='base' && fitted)Object.assign(next,{yaw:-.12,pitch:-1.49,width:94,height:76});
       if(name==='band')Object.assign(next,strapFrame(next.spread));
-      if(name==='ppg' && inspect){
-        next.x+=optX; next.y-=1.78; next.z+=optZ;
-        next.yaw=pi-.055; next.pitch=-1.405; next.width=38; next.height=38;
-      }
     }
     for(const id of parts) {
       if(part)next[id]=+(id===name || (fitted && name==='base' && id==='ppg'));
@@ -280,11 +276,10 @@ export function setupViewer(root,select,fail,flip) {
     const wholeBefore=(mode==='assembled'||mode==='exploded')&&!path;
     const followStrap=name==='band'&&mode==='band';
     mode=name;
-    if(spread===null||!wholeBefore)zoom=1;
     const next=target(name,inspect);
     if(spread!==null){
       Object.assign(next,whole(spread));
-      // Scrubbing keeps the visitor's chosen viewing angle and zoom.
+      // Scrubbing keeps the visitor's chosen viewing angle.
       if(wholeBefore){
         const standard=whole(position.spread);
         next.yaw+=position.yaw-standard.yaw;
@@ -307,11 +302,6 @@ export function setupViewer(root,select,fail,flip) {
   function settle(){
     if(path) {position={...path.to}; path=null;}
   }
-  function scale(factor){
-    settle();
-    zoom=clamp(zoom*factor,.66,2.65);
-    schedule();
-  }
   function rotate(dx,dy) {
     settle();
     position.yaw+=dx;
@@ -327,11 +317,9 @@ export function setupViewer(root,select,fail,flip) {
     return hits.find(hit=>hit.object.name!=='ppg-window')||hits[0];
   }
 
-  let drag=null, pinch=0;
-  const pointers=new Map();
-  const distance=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
-  // A gesture may begin on a callout as well as on the canvas. Capture on
-  // a stable parent so a moving or hidden label cannot interrupt a pinch.
+  // Cancel a drag on a second contact. Neither finger should pick a part.
+  let drag=null;
+  const pointers=new Set();
   const surface=canvas.closest('.device-stage')||canvas;
   surface.addEventListener('pointerdown',event=>{
     if(event.button!==0)return;
@@ -339,27 +327,30 @@ export function setupViewer(root,select,fail,flip) {
     if(!pin && event.target!==canvas)return;
     const capture=pin?surface:canvas;
     capture.setPointerCapture(event.pointerId);
-    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,pin});
-    drag={x:event.clientX,y:event.clientY,moved:pointers.size>1};
-    if(pointers.size===2)pinch=distance();
+    pointers.add(event.pointerId);
+    if(pointers.size>1){
+      drag=null;
+      canvas.classList.remove('holding');
+      return;
+    }
+    drag={x:event.clientX,y:event.clientY,pin,moved:false};
     canvas.classList.add('holding');
   });
   surface.addEventListener('pointermove',event=>{
-    if(!pointers.has(event.pointerId)||!drag)return;
+    if(!drag||!pointers.has(event.pointerId))return;
     const x=event.clientX,y=event.clientY;
-    const previous=pointers.get(event.pointerId);
-    pointers.set(event.pointerId,{x,y,pin:previous.pin});
-    if(pointers.size>1){
-      const range=distance(); if(pinch>0)scale(range/pinch);pinch=range;return;
-    }
     if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<4)return;
+    rotate((drag.x-x)*5.3/width,(y-drag.y)*3.5/height);
+    drag.x=x;
+    drag.y=y;
     drag.moved=true;
-    rotate((previous.x-x)*5.3/width,(y-previous.y)*3.5/height);
   });
   function release(e){
-    const start=pointers.get(e.pointerId);
     if(!pointers.delete(e.pointerId))return;
-    if(drag&&!drag.moved&&e.type==='pointerup'&&!path) {
+    const start=drag;
+    drag=null;
+    canvas.classList.remove('holding');
+    if(start&&!start.moved&&e.type==='pointerup'&&!path) {
       if(start.pin){
         // Capture retargets the native click to the surface. Keyboard
         // activation continues to use the button's own click listener.
@@ -373,18 +364,11 @@ export function setupViewer(root,select,fail,flip) {
         }else if(part&&part!==mode)select(part);
       }
     }
-    if(!pointers.size){drag=null;pinch=0;canvas.classList.remove('holding');}
   }
   for(const type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,release);
-  canvas.addEventListener('wheel',e=>{
-    if(document.activeElement!==canvas||e.ctrlKey||e.metaKey)return;
-    const next=clamp(zoom*Math.exp(-e.deltaY*.0018),.66,2.65);
-    if(next===zoom)return;
-    e.preventDefault();scale(next/zoom);
-  },{passive:false});
   canvas.addEventListener('keydown',e=>{
     const keys={ArrowLeft:()=>rotate(.16,0),ArrowRight:()=>rotate(-.16,0),ArrowUp:()=>rotate(0,.14),
-      ArrowDown:()=>rotate(0,-.14),'+':()=>scale(1.16),'=':()=>scale(1.16),'-':()=>scale(1/1.16),
+      ArrowDown:()=>rotate(0,-.14),
       Home:()=>select('exploded'),Escape:()=>select('exploded')};
     if(e.ctrlKey||e.metaKey||!Object.hasOwn(keys,e.key))return;
     e.preventDefault(); keys[e.key]();
@@ -395,5 +379,5 @@ export function setupViewer(root,select,fail,flip) {
   new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   resize();
   render();
-  return {show,scale,rotate,setPower};
+  return {show,setPower};
 }

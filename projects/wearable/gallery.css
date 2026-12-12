@@ -73,6 +73,10 @@ html[data-theme="dark"] #device{
   border:1px solid var(--border);backdrop-filter:blur(20px);
 }
 #device [data-description]{text-wrap:pretty}
+/* Both descriptions occupy the same space so switching text cannot resize the canvas. */
+#device .studio[data-view=ppg] [data-description]{display:grid}
+#device [data-description] span{grid-area:1/1}
+#device [data-description] span[aria-hidden=true]{visibility:hidden}
 #device .sources{margin-top:14px;border-top:1px solid var(--stroke);padding-top:14px}
 #device .sources h4{margin:0 0 5px;font-size:13px;font-weight:650}
 #device .sources ul{list-style:none;margin:0;padding:0}
@@ -90,7 +94,6 @@ html:lang(zh-TW) #device .studio [data-name]{font-size:clamp(28px,2.45vw,36px);l
 #device .details p{font-size:16px;line-height:1.68;margin:0;color:var(--copy-s)}
 #device .studio .power-control,#device .studio .inspect-control{display:inline-flex;align-items:center;gap:11px;margin-top:10px;font-size:14px;font-weight:600}
 #device .studio .inspect-control{color:var(--primary-s);margin-right:16px}
-#device .studio .inspect-control[aria-pressed=true] .plus,
 #device .studio[data-view=band] .inspect-icon,
 #device .studio:not([data-view=band]) .band-icon{display:none}
 #device .studio .inspect-control[aria-pressed=true] .band-icon{transform:scaleX(-1)}
@@ -110,7 +113,6 @@ html[data-theme="dark"] #device .card-actions .primary{background:#f1f4ff;color:
 #device .card-actions .primary:after{content:"→";font-size:1.24em;font-weight:400}
 #device .card-actions .primary:hover{color:white;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
 #device .card-actions .return-all{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:550}
-#device .reconstruction{font-size:12px;line-height:1.5;color:var(--copy-s);margin:15px 0 0;text-align:center;text-wrap:balance}
 #device .controls,#device .view-options{align-self:center;display:flex;align-items:center;justify-content:center;gap:14px}
 #device .controls{flex-direction:column;gap:11px}
 #device .model-tools,#device .separation,#device .utilities,#device .view-options>div,#device .interaction-hint{display:flex;align-items:center;justify-content:center}
@@ -152,7 +154,6 @@ html[data-theme="dark"] #device .card-actions .primary{background:#f1f4ff;color:
   #device .view-options{grid-row:3;align-items:center}
   #device .desk{grid-row:4;max-width:650px}
   #device .glass-card{padding:24px}
-  #device .reconstruction{margin-top:12px}
   #device .view-options>div{box-shadow:none}
 }
 @media(max-width:640px){
@@ -170,14 +171,12 @@ html[data-theme="dark"] #device .card-actions .primary{background:#f1f4ff;color:
   #device .card-actions{margin-top:12px}
   #device .card-actions .primary{min-height:45px}
   #device .interaction-hint{font-size:12px}
-  #device .reconstruction{font-size:12px;padding:0 7px}
   #device .annotations button{font-size:12px;padding:0 3px;min-width:44px}
   #device .annotations .left-label{padding:0 3px}
   #device .annotations button:after{height:5px;width:5px;border-width:1.5px}
 }
 @media(max-width:389px){
   #device .annotations button[data-point="cpu"]{font-size:11px}
-  #device .utilities button{width:39px}
   #device .sources a{gap:5px}
   #device .sources strong{font-size:12px}
   #device .sources span{font-size:11px}
@@ -188,12 +187,6 @@ html[data-theme="dark"] #device .card-actions .primary{background:#f1f4ff;color:
 @media(max-width:365px) {
   #device .card-actions .primary{padding:0 11px;gap:7px;font-size:14px}
   #device .card-actions .return-all{font-size:13px}
-  #device .utilities button[data-scale]{display:none}
-  #device .utilities button{width:44px}
-}
-@media(max-width:429px){
-  #device .utilities:lang(en) button[data-scale]{display:none}
-  #device .utilities:lang(en) button{width:44px}
 }
 @media(prefers-reduced-motion:reduce){
   #device .studio *{transition:none!important}

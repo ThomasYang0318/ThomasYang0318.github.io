@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <script src="../theme-init.js?v=20261008-10"></script>
   <link rel="stylesheet" href="../styles.css?v=20261008-14" />
-  <link rel="stylesheet" href="./wearable/gallery.css">
+  <link rel="stylesheet" href="./wearable/gallery.css?v=20261213-1">
 </head>
 <body class="project-page">
   <header class="site-header">
@@ -72,7 +72,7 @@
             <img class="still" data-still="top" src="./wearable/top.webp" alt="Board view · Top" loading="lazy" hidden>
             <img class="still" data-still="side" src="./wearable/side.webp" alt="Board view · Side" loading="lazy" hidden>
             <img class="still" data-still="bottom" src="./wearable/bottom.webp" alt="Board view · Bottom" loading="lazy" hidden>
-            <canvas class="device-render" tabindex="0" role="group" aria-label="3D wristband. Drag or press the arrow keys to rotate. Use plus and minus to zoom. Home resets the view." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - Home"></canvas>
+            <canvas class="device-render" tabindex="0" role="group" aria-label="3D wristband. Drag or press the arrow keys to rotate. Home resets the view." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Escape"></canvas>
             <div class="annotations">
               <button type="button" data-point="band" data-select="band" hidden>Strap</button>
               <button type="button" data-point="lid" data-select="lid" hidden>Lid</button>
@@ -88,11 +88,11 @@
               <div class="details">
                 <div class="card-meta"><i aria-hidden="true"></i><span data-category>Inside the prototype</span><small data-order></small></div>
                 <h3 data-name>Strength training wristband</h3>
-                <p data-description>One strap holds two stacked boards against the wrist. Select a part to see how it fits, what it does and which components we used.</p>
-                <button class="inspect-control needs-gl" type="button" data-inspect aria-pressed="false" hidden>
+                <p data-description>Select a part to see how it fits, what it does and which components we used.</p>
+                <button class="inspect-control" type="button" data-inspect aria-pressed="false" hidden>
                   <svg class="band-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 0 4M4 5v5h5"/></svg>
-                  <svg class="inspect-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
-                  <span>Inspect optical module</span>
+                  <svg class="inspect-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+                  <span></span>
                 </button>
                 <button class="power-control needs-gl" type="button" data-power aria-pressed="false" hidden>
                   <i aria-hidden="true"></i><span>Switch off</span>
@@ -110,7 +110,6 @@
                 </div>
               </div>
             </div>
-            <p class="reconstruction">Model based on the prototype. Strap fastening, internal clearances and some dimensions are approximate.</p>
           </div>
           <div class="controls" role="group" aria-label="Model controls">
             <div class="model-tools needs-script">
@@ -120,8 +119,6 @@
                 <button type="button" data-select="exploded" aria-pressed="true">Exploded</button>
               </div>
               <div class="utilities needs-gl">
-                <button type="button" data-scale="-1" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-                <button type="button" data-scale="1" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
                 <button type="button" data-home aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.5 8.5 0 1 1 1.9 7.5M3.5 4.5V10H9"/></svg></button>
               </div>
             </div>
@@ -235,8 +232,8 @@
     </section>
   </main>
   <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
-  <script type="module" src="./wearable/copy.js"></script>
+  <script type="module" src="./wearable/copy.js?v=20261213-1"></script>
   <script type="module" src="../script.js?v=20261008-14"></script>
-  <script type="module" src="./wearable/explorer.js"></script>
+  <script type="module" src="./wearable/explorer.js?v=20261213-1"></script>
 </body>
 </html>
