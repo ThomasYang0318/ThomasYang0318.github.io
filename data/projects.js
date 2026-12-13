@@ -139,71 +139,6 @@ export const projectTracks = [
     otherLabel: 'Other software projects',
     otherProjects: [
       {
-        "id": "island-resilience",
-        "title": "Island Resilience",
-        "type": "Educational game · Strategy cards",
-        "description": "A three-country card game about resource exchange, shared services and cooperation under uncertainty. Negotiate, play a card and explore the knowledge behind each decision.",
-        "href": "projects/island-resilience.html",
-        "linkLabel": "Explore the game",
-        "tags": [
-          "JavaScript",
-          "Game Design",
-          "HCI",
-          "Civic Resilience"
-        ],
-        "image": {
-          "src": "assets/images/projects/software/island-resilience/board.jpg",
-          "alt": "Island Resilience gameplay with the three-country map, shared-service meters and face-up cards"
-        },
-        "images": [],
-        "details": [
-          "Island Resilience is an interactive card game built around the international-affairs theme of national defense education. Players represent a harbor, industrial or commercial country in a fictional archipelago, exchanging supplies, technology and funds while facing shipping delays, communication failures and local blackouts. Each country pursues prosperity, but all three must protect shared livelihoods, communications and trust before comparing their final results. This semi-cooperative structure connects individual interests with collective resilience.",
-          "The game presents information through an island map, a single row of face-up cards and shared-service meters. Each round begins with fixed supplies and a new card, followed by a public crisis whose severity is determined by a dice throw. Players can negotiate a trade, then drag one card to a highlighted site and confirm its effect. Power Overload and Priority Requisition introduce trade-offs alongside the core actions. Each card has a knowledge button in its upper-right corner, opening background explanations and source links. Completed rounds settle automatically, while players who can still trade keep their opportunity to act. Solo AI, shared-device and room-code modes support individual practice and classroom discussion. Card effects and dice probabilities are teaching abstractions, not predictions of real policies or infrastructure.",
-          "The intended outcome is for players to explain why they accepted a trade, prioritized a crisis or invested in a shared service, and how those choices affected others. Replaying and discussing the results can help compare resource accumulation with coordinated contributions to common needs. Round records and reflection questions connect these choices with public services, information verification and international cooperation. Winning is not a learning grade; any improvement in understanding or communication still needs classroom observation, playtesting and feedback."
-        ],
-        "links": [
-          {
-            "label": "Play Island Resilience",
-            "url": "https://thomasyang0318.github.io/island-resilience-play/"
-          }
-        ]
-      },
-      {
-        id: 'evacuation-72h',
-        title: 'Evacuation Countdown: 72 Hours',
-        type: 'Disaster preparedness · Browser RPG',
-        description: 'An interactive evacuation experience that turns emergency preparedness into practical decisions. Pack your emergency bag, reach safety, assist neighbors, and explore the consequences of your choices.',
-        href: 'projects/evacuation-72h.html',
-        linkLabel: 'View gameplay guide →',
-        tags: ['HTML Canvas', 'JavaScript', 'Game Design', 'Emergency Preparedness', 'HCI'],
-        details: [
-          'This original browser game was created as an interactive national defense and disaster-preparedness learning activity. It turns an emergency evacuation scenario into choices players can make and review.',
-          'The story begins in one of nine apartment layouts. Players have 60 seconds to pack a limited-capacity emergency bag and reach the exit. Food, drinking water, lighting, medical supplies, and other objects compete for space; heavier bags consume more stamina as the player moves.',
-          'After the initial alarm, players follow the evacuation route and encounter residents, volunteers, public information and shelter logistics. Conversations, practical tasks, rest, food and water influence later events and multiple possible endings.',
-          'The aim is not to simulate a real emergency perfectly, but to encourage practical readiness, thoughtful information sharing, safe movement and mutual assistance. Actual emergencies require following official guidance.'
-        ],
-        overviewFacts: [
-          { label: 'Format', value: 'Responsive browser game with a pixel-art exploration interface and interactive dialog.' },
-          { label: 'Opening challenge', value: '60 seconds; nine apartment layouts; choose supplies and reach the door.' },
-          { label: 'Interaction', value: 'Tap or click to move, collect items, use the mini-map, talk to residents, and manage stamina.' },
-          { label: 'Learning focus', value: 'Emergency bags, evacuation choices, information checks and community resilience.' }
-        ],
-        links: [
-          { label: 'Play the game ↗', url: 'https://thomasyang0318.github.io/evacuation-72h/' },
-          { label: 'View source on GitHub ↗', url: 'https://github.com/ThomasYang0318/evacuation-72h' }
-        ],
-        images: [
-          { src: 'assets/images/projects/software/evacuation-72h/opening.webp', alt: 'Gameplay screenshot showing the 60-second evacuation preparation briefing' },
-          { src: 'assets/images/projects/software/evacuation-72h/hall.webp', alt: 'Gameplay screenshot showing the hallway, the apartment manager and a safe route' },
-          { src: 'assets/images/projects/software/evacuation-72h/conversation.webp', alt: 'Gameplay screenshot showing a conversation with a resident and response choices' },
-          { src: 'assets/images/projects/software/evacuation-72h/shelter.webp', alt: 'Gameplay screenshot showing the underground shelter and resource management' }
-        ],
-        image: {
-          src: 'assets/images/projects/software/evacuation-72h/cover.webp',
-          alt: 'Three real gameplay screenshots of evacuation preparation, shelter life and navigating the hallway'
-        }
-      },
-      {
         id: 'nebula',
         title: 'Nebula Market',
         type: 'Blockchain product',
@@ -545,6 +480,77 @@ export const projectTracks = [
   }
 ];
 
+export const games = [
+  {
+    "id": "island-resilience",
+    "title": "Island Resilience",
+    "type": "Educational game · Strategy cards",
+    "description": "Trade supplies with two neighboring countries and work together to restore power and communications after a crisis.",
+    "href": "projects/island-resilience.html",
+    "tags": [
+      "JavaScript",
+      "Game Design",
+      "HCI",
+      "Civic Resilience"
+    ],
+    "image": {
+      "src": "assets/images/projects/software/island-resilience/board.jpg",
+      "width": 1363,
+      "height": 936,
+      "alt": "Island Resilience gameplay with the three-country map, shared-service meters and face-up cards"
+    },
+    "images": [],
+    "details": [
+      "Island Resilience is an interactive card game built around the international-affairs theme of national defense education. Players represent a harbor, industrial or commercial country in a fictional archipelago, exchanging supplies, technology and funds while facing shipping delays, communication failures and local blackouts. Each country pursues prosperity, but all three must protect shared livelihoods, communications and trust before comparing their final results. This semi-cooperative structure connects individual interests with collective resilience.",
+      "The game presents information through an island map, a single row of face-up cards and shared-service meters. Each round begins with fixed supplies and a new card, followed by a public crisis whose severity is determined by a dice throw. Players can negotiate a trade, then drag one card to a highlighted site and confirm its effect. Power Overload and Priority Requisition introduce trade-offs alongside the core actions. Each card has a knowledge button in its upper-right corner, opening background explanations and source links. Completed rounds settle automatically, while players who can still trade keep their opportunity to act. Solo AI, shared-device and room-code modes support individual practice and classroom discussion. Card effects and dice probabilities are teaching abstractions, not predictions of real policies or infrastructure.",
+      "The intended outcome is for players to explain why they accepted a trade, prioritized a crisis or invested in a shared service, and how those choices affected others. Replaying and discussing the results can help compare resource accumulation with coordinated contributions to common needs. Round records and reflection questions connect these choices with public services, information verification and international cooperation. Winning is not a learning grade; any improvement in understanding or communication still needs classroom observation, playtesting and feedback."
+    ],
+    "links": [
+      {
+        "play": true,
+        "label": "Play Island Resilience",
+        "url": "https://thomasyang0318.github.io/island-resilience-play/"
+      }
+    ]
+  },
+  {
+    id: 'evacuation-72h',
+    title: 'Evacuation Countdown: 72 Hours',
+    type: 'Disaster preparedness · Browser RPG',
+    description: 'You have 60 seconds to pack and reach the door. A heavier bag drains your stamina faster as you navigate the next 72 hours.',
+    href: 'projects/evacuation-72h.html',
+    tags: ['HTML Canvas', 'JavaScript', 'Game Design', 'Emergency Preparedness', 'HCI'],
+    details: [
+      'This original browser game was created as an interactive national defense and disaster-preparedness learning activity. It turns an emergency evacuation scenario into choices players can make and review.',
+      'The story begins in one of nine apartment layouts. Players have 60 seconds to pack a limited-capacity emergency bag and reach the exit. Food, drinking water, lighting, medical supplies, and other objects compete for space; heavier bags consume more stamina as the player moves.',
+      'After the initial alarm, players follow the evacuation route and encounter residents, volunteers, public information and shelter logistics. Conversations, practical tasks, rest, food and water influence later events and multiple possible endings.',
+      'The aim is not to simulate a real emergency perfectly, but to encourage practical readiness, thoughtful information sharing, safe movement and mutual assistance. Actual emergencies require following official guidance.'
+    ],
+    overviewFacts: [
+      { label: 'Format', value: 'Responsive browser game with a pixel-art exploration interface and interactive dialog.' },
+      { label: 'Opening challenge', value: '60 seconds; nine apartment layouts; choose supplies and reach the door.' },
+      { label: 'Interaction', value: 'Tap or click to move, collect items, use the mini-map, talk to residents, and manage stamina.' },
+      { label: 'Learning focus', value: 'Emergency bags, evacuation choices, information checks and community resilience.' }
+    ],
+    links: [
+      { play: true, label: 'Play the game ↗', url: 'https://thomasyang0318.github.io/evacuation-72h/' },
+      { label: 'View source on GitHub ↗', url: 'https://github.com/ThomasYang0318/evacuation-72h' }
+    ],
+    images: [
+      { src: 'assets/images/projects/software/evacuation-72h/opening.webp', alt: 'Gameplay screenshot showing the 60-second evacuation preparation briefing' },
+      { src: 'assets/images/projects/software/evacuation-72h/hall.webp', alt: 'Gameplay screenshot showing the hallway, the apartment manager and a safe route' },
+      { src: 'assets/images/projects/software/evacuation-72h/conversation.webp', alt: 'Gameplay screenshot showing a conversation with a resident and response choices' },
+      { src: 'assets/images/projects/software/evacuation-72h/shelter.webp', alt: 'Gameplay screenshot showing the underground shelter and resource management' }
+    ],
+    image: {
+      src: 'assets/images/projects/software/evacuation-72h/cover.webp',
+      width: 1200,
+      height: 730,
+      alt: 'Three real gameplay screenshots of evacuation preparation, shelter life and navigating the hallway'
+    }
+  }
+];
+
 export const featuredProjects = Object.fromEntries(
   projectTracks.map(track => [track.featured.id, track.featured])
 );
@@ -557,6 +563,10 @@ export const projectLookup = Object.fromEntries(
       discipline: track.name,
       images: project.images || [project.image]
     }])
-  ])
+  ]).concat(games.map(game => [game.id, {
+    ...game,
+    discipline: 'Mini games',
+    images: game.images?.length ? game.images : [game.image]
+  }]))
 );
 

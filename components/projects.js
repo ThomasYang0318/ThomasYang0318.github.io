@@ -83,3 +83,22 @@ export function renderProjectGalleries(projects, { root = document, pathPrefix =
     gallery.innerHTML = carouselMarkup(project.images, { pathPrefix });
   });
 }
+
+export function renderGames(games, { root = document, pathPrefix = '' } = {}) {
+  const grid = root.querySelector('[data-games]');
+  if (!grid) return;
+
+  grid.innerHTML = games.map(game => {
+    const play = game.links.find(link => link.play);
+    return `
+        <article id="project-${game.id}" class="game-card">
+          <img src="${pathPrefix}${game.image.src}" alt="${game.image.alt}" width="${game.image.width}" height="${game.image.height}" loading="lazy" />
+          <h3 id="title-${game.id}">${game.title}</h3>
+          <p>${game.description}</p>
+          <div class="game-actions">
+            <a class="button button-dark" href="${play.url}" target="_blank" rel="noopener noreferrer" id="play-${game.id}" aria-labelledby="play-${game.id} title-${game.id}">Start playing ↗</a>
+            <a class="game-details" href="${pathPrefix}${game.href}" id="details-${game.id}" aria-labelledby="details-${game.id} title-${game.id}">Game details <span aria-hidden="true">→</span></a>
+          </div>
+        </article>`;
+  }).join('');
+}

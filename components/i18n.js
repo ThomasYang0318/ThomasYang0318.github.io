@@ -1,4 +1,4 @@
-import { zhTW } from '../data/zh-tw.js?v=20261208-island';
+import { zhTW } from '../data/zh-tw.js?v=20261213-games';
 
 export const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 const ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
