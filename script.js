@@ -1,4 +1,4 @@
-import { games, projectLookup, projectTracks } from './data/projects.js?v=20261213-games';
+import { games, projectLookup, projectTracks } from './data/projects.js?v=20261214-dice';
 import { skillGroups } from './data/skills.js?v=20261008-4';
 import { initCarousels } from './components/carousel.js?v=20260827-12';
 import { renderFeatureTours } from './components/feature-tour.js?v=20260827-12';

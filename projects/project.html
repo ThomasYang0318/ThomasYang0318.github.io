@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script>
+    if (new URLSearchParams(location.search).get('id') === 'two-dices') {
+      location.replace('./two-dices.html' + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Yang Chi Hung portfolio project." />
   <title>Project — Yang Chi Hung</title>

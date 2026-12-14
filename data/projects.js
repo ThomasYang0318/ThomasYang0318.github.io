@@ -273,7 +273,7 @@ export const projectTracks = [
         title: 'Two Dices',
         type: 'Digital logic',
         description: 'A digital-logic dice comparison game with seven-segment displays and indicator lights for greater than, equal to, or less than.',
-        href: 'projects/project.html?id=two-dices',
+        href: 'projects/two-dices.html',
         linkLabel: 'Read project →',
         tags: ['Digital Logic', 'CircuitJS1', '555 Timer', 'Seven-segment Display'],
         details: [
