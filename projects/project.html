@@ -43,5 +43,13 @@
       import('./visual-demo/init.js');
     }
   </script>
+  <script type="module">
+    const softwareId = new URLSearchParams(location.search).get('id');
+    if (['mijing','nebula','local-ai-chatbot','stock-assistant'].includes(softwareId)) {
+      import('./software-demo/demo.js')
+        .then(({ attachDemo }) => attachDemo(softwareId, document.querySelector('.project-hero')))
+        .catch(error => console.error('Interactive demo unavailable', error));
+    }
+  </script>
 </body>
 </html>
