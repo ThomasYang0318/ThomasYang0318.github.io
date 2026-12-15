@@ -1,8 +1,9 @@
 // Only this article loads these strings. Reuse the dictionary used by the site switcher.
-import { zhTW } from '../../data/zh-tw.js?v=20261208-island';
-import { overview, parts, projections } from './parts.js';
+import { zhTW } from '../../data/zh-tw.js?v=20261213-games';
+import { overview, parts, projections } from './parts.js?v=20261213-1';
 
 Object.assign(zhTW,{
+  // Article header and the gym-curl animation.
   'Smart Wearable Resistance Training System — Yang Chi Hung portfolio project.':'智慧穿戴式阻力訓練系統 — 楊啟宏的專案作品。',
   'Smart Wearable Resistance Training System — Yang Chi Hung':'智慧穿戴式阻力訓練系統 — 楊啟宏',
   'Skip to the interactive model':'跳到互動模型', 'Project index':'作品索引', 'Interactive teardown':'互動拆解', 'Demo ↗':'示範影片 ↗',
@@ -16,10 +17,10 @@ Object.assign(zhTW,{
   'Interactive wearable':'智慧手環互動展示',
   'Assembled wristband with a black strap and white lid':'組合後的手環，黑色織帶跨過白色上蓋',
   'Exploded view with a single unfolded strap, cover, boards, battery and case':'手環爆炸圖，包含展開的整條織帶、上蓋、電路板、鋰電池和底殼',
-  '3D wristband. Drag or press the arrow keys to rotate. Use plus and minus to zoom. Home resets the view.':'3D 手環。拖曳或用方向鍵旋轉，加減鍵縮放，Home 鍵返回爆炸圖。',
+  '3D wristband. Drag or press the arrow keys to rotate. Home resets the view.':'3D 手環。拖曳或用方向鍵旋轉，Home 鍵返回爆炸圖。',
   'Strap':'織帶', 'Lid':'上蓋', 'Processor':'運算主板', 'Case':'底殼', 'Battery':'鋰電池',
   'Switch off':'模擬電源關閉', 'Switch on':'模擬電源開啟',
-  'Inspect optical module':'放大光學模組', 'View full board':'查看整片電路板',
+  'Optical specifications':'光學模組規格', 'Board description':'電路板說明',
   'Light source and four photodiodes behind the clear underside window':'透過底殼透明窗可見中央光源與四顆光電二極體',
   'Fit the sensor board':'裝入感測板', 'Remove the board':'取出感測板',
   'Woven strap formed into a loop':'黑色織帶穿過小扣環後反折',
@@ -27,11 +28,10 @@ Object.assign(zhTW,{
   'Product sources':'產品來源', 'Previous part':'上一個零件', 'Previous view':'上一個視角',
   'Power supply':'供電', 'Lithium-ion battery':'鋰電池',
   [overview.category]:'手環內部構造', [overview.name]:'智慧重訓手環',
-  [overview.description]:'一條織帶把兩層電路板固定在手腕上。點選零件，就能看到組裝位置、功能和使用的產品型號。',
+  [overview.description]:'點選零件，就能看到組裝位置、功能和使用的產品型號。',
   'Explore the parts':'逐件拆解', 'All parts':'回到爆炸圖',
-  'Model based on the prototype. Strap fastening, internal clearances and some dimensions are approximate.':'依原型重建，扣環形狀、穿帶方式、內部間距及部分尺寸為示意。',
   'Model controls':'模型操作', 'Assembled':'組合', 'Exploded':'爆炸圖', 'Explode the assembly':'調整手環拆解程度',
-  'Zoom out':'縮小', 'Zoom in':'放大', 'Reset view':'重設視角',
+  'Reset view':'重設視角',
   'Drag to rotate · Select a part':'拖曳旋轉 · 點選零件',
   'Static view · Choose a component or viewing angle.':'目前為靜態圖，可切換零件或視角。',
   'Circuit board views':'電路板三視圖', 'Board views':'電路板三視圖', 'Top':'俯視', 'Side':'側視', 'Bottom':'底視',

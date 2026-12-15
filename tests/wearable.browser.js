@@ -174,7 +174,10 @@ export async function runWearableChecks(browser, baseURL) {
     assert.equal(await page.locator('.separation [aria-pressed=true]').count(), 0);
     await slider.press('End');
     await page.waitForSelector('.studio.labeled');
+    // Zoom was removed in #28: plus must not change the view, rotating hides the labels.
     await canvas.press('+');
+    await page.waitForSelector('.studio.labeled');
+    for (let i = 0; i < 3; i++) await canvas.press('ArrowLeft');
     await page.waitForSelector('.studio:not(.labeled)');
     await canvas.press('Home');
     await page.waitForSelector('.studio.labeled');

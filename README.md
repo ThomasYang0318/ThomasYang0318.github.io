@@ -9,6 +9,10 @@ Most portfolio updates only require editing [`data/projects.js`](data/projects.j
 - `projectTracks` controls the three disciplines and their order.
 - `featured` controls the large project shown for each discipline.
 - `otherProjects` controls the smaller project cards.
+- `games` controls the separate Mini games section at `#games`. Use `href` for the
+  internal guide, set `play: true` on the game link in `links`, and include the
+  screenshot's original `width` and `height`. Keep the fallback cards in
+  `index.html` in sync for visitors with JavaScript disabled.
 - `images` is the carousel image list. Add another `{ src, alt }` object to add a slide.
 - `videos` accepts privacy-enhanced YouTube embeds or local MP4 files, including portrait video and muted autoplay options.
 - `featureTour` creates an interactive annotated-image walkthrough on a project page.

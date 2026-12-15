@@ -9,7 +9,8 @@ export async function runI18nChecks(browser, baseURL) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
-  const routes = ['/', '/projects/nebula.html', '/projects/opengl.html', '/projects/sign-language.html', '/projects/wearable.html',
+  const games = ['island-resilience', 'evacuation-72h'];
+  const routes = ['/', ...games.map(id => `/projects/${id}.html`), '/projects/nebula.html', '/projects/opengl.html', '/projects/sign-language.html', '/projects/wearable.html',
     ...['mijing', 'local-ai-chatbot', 'stock-assistant', 'two-dices', 'mini-photoshop', 'blender-vfx-movie', 'blender-match-move', 'missing'].map(id => `/projects/project.html?id=${id}`)];
   const snapshot = () => page.evaluate(() => {
     const output = [];
@@ -33,6 +34,17 @@ export async function runI18nChecks(browser, baseURL) {
     const targets = await page.locator('[href], [src]').evaluateAll(elements => elements.map(el => [el.getAttribute('href'), el.getAttribute('src')]));
     await page.locator('[data-language-toggle]').click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-TW');
+    assert.equal(await page.locator('.nav a[href$="#games"]').textContent(), '小遊戲');
+    if (route === '/') {
+      assert.equal(await page.locator('#games .game-card').count(), games.length);
+      for (const id of games) {
+        const card = page.locator(`#project-${id}`);
+        assert.equal(await card.count(), 1);
+        assert.equal(await card.evaluate(el => el.closest('section').id), 'games');
+        assert.equal(await card.locator('.game-details').getAttribute('href'), `projects/${id}.html`);
+        assert.equal(await card.locator('.button').getAttribute('target'), '_blank');
+      }
+    }
     const untranslated = await page.evaluate(() => {
       const out = [];
       const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);

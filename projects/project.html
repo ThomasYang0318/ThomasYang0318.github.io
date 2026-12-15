@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script>
+    if (new URLSearchParams(location.search).get('id') === 'two-dices') {
+      location.replace('./two-dices.html' + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Yang Chi Hung portfolio project." />
   <title>Project — Yang Chi Hung</title>
@@ -16,6 +21,7 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="../index.html#expertise">Expertise</a>
         <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#games">Mini games</a>
         <a href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
       </nav>
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
@@ -31,6 +37,19 @@
   </main>
 
   <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
-  <script type="module" src="../script.js?v=20261008-14"></script>
+  <script type="module" src="../script.js?v=20261213-games"></script>
+  <script type="module">
+    if (new URLSearchParams(location.search).get('id') === 'mini-photoshop') {
+      import('./visual-demo/init.js');
+    }
+  </script>
+  <script type="module">
+    const softwareId = new URLSearchParams(location.search).get('id');
+    if (['mijing','nebula','local-ai-chatbot','stock-assistant'].includes(softwareId)) {
+      import('./software-demo/demo.js')
+        .then(({ attachDemo }) => attachDemo(softwareId, document.querySelector('.project-hero')))
+        .catch(error => console.error('Interactive demo unavailable', error));
+    }
+  </script>
 </body>
 </html>
