@@ -8,7 +8,8 @@ export async function runTypographyChecks(browser, baseURL) {
     { route: '/', phrases: ['從構想到實作', '打造智慧產品'] },
     { route: '/projects/wearable.html', phrases: ['智慧穿戴式', '阻力訓練系統'] },
     { route: '/projects/sign-language.html', phrases: ['手語影像辨識'] },
-    { route: '/projects/project.html?id=mijing', phrases: ['深度旅行探索'] }
+    // Mijing's hero is now its interactive demo, titled 覓徑 Mijing.
+    { route: '/projects/project.html?id=mijing', phrases: ['覓徑'] }
   ];
   for (const width of [320, 375, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
