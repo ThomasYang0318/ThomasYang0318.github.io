@@ -11,7 +11,7 @@ export async function runI18nChecks(browser, baseURL) {
   page.on('pageerror', error => errors.push(String(error)));
   const games = ['island-resilience', 'evacuation-72h'];
   const routes = ['/', ...games.map(id => `/projects/${id}.html`), '/projects/nebula.html', '/projects/opengl.html', '/projects/sign-language.html', '/projects/wearable.html',
-    ...['mijing', 'local-ai-chatbot', 'stock-assistant', 'two-dices', 'mini-photoshop', 'blender-vfx-movie', 'blender-match-move', 'missing'].map(id => `/projects/project.html?id=${id}`)];
+    ...['mijing', 'local-ai-chatbot', 'stock-assistant', 'mini-photoshop', 'blender-vfx-movie', 'blender-match-move', 'missing'].map(id => `/projects/project.html?id=${id}`)];
   const snapshot = () => page.evaluate(() => {
     const output = [];
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
@@ -90,11 +90,21 @@ export async function runI18nChecks(browser, baseURL) {
   await page.waitForFunction(() => document.querySelector('.nav-toggle').getAttribute('aria-label') === '關閉導覽選單');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.querySelector('.nav-toggle').getAttribute('aria-label') === '開啟導覽選單');
-  await page.goto(`${baseURL}/projects/nebula.html`);
+  // Nebula's screenshot carousel was replaced by its interactive demo; OpenGL still has one.
+  await page.goto(`${baseURL}/projects/opengl.html`);
   await page.locator('.carousel-next').click();
   assert.equal(await page.locator('[data-carousel-current]').innerText(), '2');
   await page.locator('[data-language-toggle]').click();
   assert.equal(await page.locator('[data-carousel-current]').innerText(), '2');
+  // The legacy Two Dices article link now redirects to its standalone breadboard page,
+  // which has its own language button instead of the shared site header.
+  await page.goto(`${baseURL}/projects/project.html?id=two-dices`);
+  await page.waitForURL(/\/projects\/two-dices\.html$/);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en', 'Two Dices should follow the saved language');
+  await page.locator('#language').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-TW');
+  await page.locator('#language').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   await page.goto(`${baseURL}/projects/sign-language.html`);
   assert.equal(await page.locator('main img, [data-project-gallery]').count(), 0);
   assert.deepEqual(errors, []);
