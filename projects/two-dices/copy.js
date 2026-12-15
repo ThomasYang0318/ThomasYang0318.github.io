@@ -1,5 +1,5 @@
 export const labels = {
-  projects:['作品列表','Projects'],slides:['原始簡報','Slides'],board:['互動麵包板','Breadboard'],photos:['實作紀錄','Build log'],
+  brand:['楊啓宏','Yang Chi Hung'],expertise:['專業領域','Expertise'],projects:['專案作品','Projects'],games:['小遊戲','Mini games'],cv:['履歷 ↗','CV ↗'],openMenu:['開啟導覽選單','Open navigation'],closeMenu:['關閉導覽選單','Close navigation'],slides:['原始簡報','Slides'],board:['互動麵包板','Breadboard'],photos:['實作紀錄','Build log'],
   lead:['按住右下角按鍵，放開看兩顆骰子的點數。點晶片看它的作用。','Hold the lower-right button to roll both dice. Select a chip to explore.'],
   photoLead:['從測試單一顯示器，到完成兩顆骰子的比較電路。','From the first test display to a working two-dice comparator.'],
   dipLead:['點藍色開關設定左上角的 A，再按右下角按鍵擲 B。','Select the blue switches to set A. Press the lower-right button to roll B.'],
@@ -7,7 +7,7 @@ export const labels = {
   reset:['重設為簡報中的 2 和 6','Reset to 2 and 6 from the slides'],
   guide:['電路導覽','Circuit guide'],gallery:['實作紀錄','Build log'],modes:['骰子 A 的輸入方式','Input for die A'],
   hardware:['可操作的雙骰子麵包板','Interactive dice breadboard'],views:['切換展示內容','View'],
-  prev:['上一項','Previous'],next:['下一項','Next'],nav:['作品集','Portfolio'],roll:['擲雙骰','Roll both'],rollB:['擲 B','Roll B'],
+  prev:['上一項','Previous'],next:['下一項','Next'],nav:['主要導覽','Primary navigation'],roll:['擲雙骰','Roll both'],rollB:['擲 B','Roll B'],
   rolling:['擲骰中','Rolling'],light:['切換淺色模式','Use light mode'],dark:['切換深色模式','Use dark mode'],
   note:['依簡報第 33 頁重建。接線與時脈為示意，點選元件可查看相關線路。','Based on slide 33. Wiring and timing are illustrative. Select a component to trace its connections.'],
   photoNote:['圖片取自 Two Dices 專題簡報。','Images from the original Two Dices presentation.'],

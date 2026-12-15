@@ -24,10 +24,14 @@ const contextSlide=()=>topic==='compare'&&!isFace(state.a)?29:slideFor(topic,sel
 const currentIndex=()=>gallery?imageIndex:topics.indexOf(topic);
 
 function updateTheme() {
-  $('theme').innerHTML=`<svg viewBox="0 0 24 24">${isDark()
-    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'
-    : '<path d="M20.5 13.5A9 9 0 0 1 10.5 3.4a8.9 8.9 0 1 0 10 10.1Z"/>'}</svg>`;
+  press($('theme'),isDark());
   name($('theme'),tr(isDark()?'light':'dark'));
+  $('theme').title=tr(isDark()?'light':'dark');
+}
+function setMenu(open){
+  $('nav').classList.toggle('open',open);
+  $('menu').setAttribute('aria-expanded',String(open));
+  name($('menu'),tr(open?'closeMenu':'openMenu'));
 }
 function updateLanguage(){
   root.lang=zh?'zh-TW':'en';
@@ -40,6 +44,7 @@ function updateLanguage(){
   for(const id of ['views','hardware','modes','reset','prev','next','nav','zoomIn','zoomOut','zoomFit','closeReal'])name($(id),tr(id));
   for(const id of ['reset','zoomIn','zoomOut','zoomFit'])$(id).title=tr(id);
   $('original').alt=partNames(zh,state).image;
+  setMenu($('nav').classList.contains('open'));
   updateTheme();
 }
 function renderPhotos() {
@@ -241,6 +246,15 @@ $('language').addEventListener('click',()=>{
 $('theme').addEventListener('click',()=>{
   root.dataset.theme=isDark()?'light':'dark';save('portfolio-theme',root.dataset.theme);updateTheme();
 });
+$('menu').addEventListener('click',()=>setMenu(!$('nav').classList.contains('open')));
+for(const link of $('nav').querySelectorAll('a'))link.addEventListener('click',()=>setMenu(false));
+document.addEventListener('click',event=>{
+  if($('nav').classList.contains('open')&&!$('nav').contains(event.target)&&!$('menu').contains(event.target))setMenu(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&$('nav').classList.contains('open')){setMenu(false);$('menu').focus();}
+});
+addEventListener('resize',()=>{if(innerWidth>840)setMenu(false)});
 function revealBoard(){
   if(matchMedia('(max-width:920px)').matches){
     const active=gallery?$('photos'):$('hardware');

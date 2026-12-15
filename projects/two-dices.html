@@ -21,13 +21,18 @@
 </head>
 <body>
   <header class="mast">
-    <nav class="wrap" aria-label="作品集" id="nav">
-      <a class="brand" href="../index.html">Yang Chi Hung</a>
-      <a class="projects" href="../index.html#project-two-dices" data-text="projects">作品列表</a>
-      <a class="slides" href="https://www.canva.com/design/DAHJarXtIbw/EyQHEQyKoJ0cc53qU5ZDcA/view" target="_blank" rel="noreferrer"><span data-text="slides">原始簡報</span><svg viewBox="0 0 20 20"><path d="M12 3h5v5M17 3l-8 8M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg></a>
-      <button id="language" type="button" class="mini">English</button>
-      <button id="theme" type="button" class="mini iconbtn"></button>
-    </nav>
+    <div class="wrap navbar">
+      <a class="brand" href="../index.html" data-text="brand">楊啓宏</a>
+      <nav class="nav links" id="nav" aria-label="主要導覽">
+        <a href="../index.html#expertise" data-text="expertise">專業領域</a>
+        <a href="../index.html#projects" data-text="projects">專案作品</a>
+        <a href="../index.html#games" data-text="games">小遊戲</a>
+        <a href="../assets/documents/yang-chi-hung-cv.pdf" target="_blank" rel="noreferrer" data-text="cv">履歷 ↗</a>
+      </nav>
+      <button id="language" type="button" class="mini" data-language-toggle data-no-translate>English</button>
+      <button id="theme" type="button" class="mini iconbtn" data-theme-toggle><span class="themeIcon" aria-hidden="true"></span></button>
+      <button id="menu" type="button" class="menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
   </header>
   <main class="wrap" id="two-dices" data-no-translate>
     <header class="introduction">
@@ -96,6 +101,7 @@
     <p class="visually-hidden" id="announcement" role="status" aria-atomic="true"></p>
     <footer class="note">
       <span data-text="note">依簡報第 33 頁重建。接線與時脈為示意，點選元件可查看相關線路。</span>
+      <a class="slides" href="https://www.canva.com/design/DAHJarXtIbw/EyQHEQyKoJ0cc53qU5ZDcA/view" target="_blank" rel="noreferrer"><span data-text="slides">原始簡報</span><svg viewBox="0 0 20 20"><path d="M12 3h5v5M17 3l-8 8M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg></a>
       <a href="../index.html#project-two-dices" data-text="back">返回作品集</a>
     </footer>
     <dialog id="real" aria-labelledby="caption">
