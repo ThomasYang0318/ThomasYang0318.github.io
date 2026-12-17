@@ -89,30 +89,66 @@ const SCENE = `
   <rect x="238" y="248" width="98" height="6" rx="2" fill="#cbd5e1"/>
   <!-- vision beam from webcam to hand -->
   <line id="sc-beam" class="sc-fade" x1="586" y1="41" x2="222" y2="132" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 5" opacity="0"/>
-  <!-- chair -->
-  <rect x="98" y="214" width="12" height="104" rx="6" fill="#6b7280"/>
-  <rect x="100" y="310" width="104" height="11" rx="5" fill="#6b7280"/>
-  <rect x="148" y="321" width="8" height="62" fill="#4b5563"/>
-  <rect x="112" y="382" width="80" height="6" rx="3" fill="#4b5563"/>
-  <circle cx="116" cy="392" r="5" fill="#374151"/><circle cx="188" cy="392" r="5" fill="#374151"/>
+  <defs>
+    <linearGradient id="sc-hoodie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+    <linearGradient id="sc-pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a63"/><stop offset="1" stop-color="#27324a"/></linearGradient>
+    <radialGradient id="sc-skin" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffe4cc"/><stop offset="1" stop-color="#f4c49a"/></radialGradient>
+    <linearGradient id="sc-chair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#6b7280"/></linearGradient>
+  </defs>
+  <!-- desk props -->
+  <rect x="344" y="232" width="16" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <path d="M360 238q8 0 8 6t-8 6" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+  <path d="M347 226q3-6 0-10M354 226q3-6 0-10" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+  <!-- floor shadow and chair -->
+  <ellipse cx="170" cy="397" rx="92" ry="5" fill="#000" opacity=".12"/>
+  <path d="M92 222q-4-14 10-16h6q12 2 10 16l-6 88h-14z" fill="url(#sc-chair)"/>
+  <rect x="96" y="308" width="112" height="14" rx="7" fill="#4b5563"/>
+  <rect x="98" y="306" width="108" height="6" rx="3" fill="#6b7280"/>
+  <rect x="148" y="322" width="9" height="56" rx="3" fill="#374151"/>
+  <path d="M152 378l-42 8M152 378l42 8M152 378v10" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="110" cy="391" r="5" fill="#1f2937"/><circle cx="194" cy="391" r="5" fill="#1f2937"/><circle cx="152" cy="392" r="5" fill="#1f2937"/>
   <!-- far arm (behind the body) -->
-  <g class="sc-hand-l"><path d="M170 216 L205 255 L262 247" stroke="#b9400c" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="264" cy="247" r="5.5" fill="#f2c9a0"/></g>
-  <!-- legs -->
-  <path d="M146 304 H232" stroke="#334155" stroke-width="22" stroke-linecap="round"/>
-  <path d="M234 306 V386" stroke="#334155" stroke-width="19" stroke-linecap="round"/>
-  <ellipse cx="246" cy="393" rx="20" ry="7" fill="#1f2937"/>
-  <!-- torso, neck, head -->
-  <rect x="136" y="204" width="46" height="106" rx="21" fill="#ea580c" transform="rotate(7 159 306)"/>
-  <rect x="163" y="192" width="12" height="16" rx="5" fill="#f2c9a0"/>
-  <circle cx="172" cy="178" r="22" fill="#fcd9b6"/>
-  <path d="M150 176c-1-17 12-26 25-25 14 1 22 10 20 21-7-6-15-8-23-7-9 1-15 5-22 11z" fill="#1f2937"/>
-  <circle cx="186" cy="178" r="2.3" fill="#1f2937"/>
-  <path id="sc-mouth" d="M183 189q5 3 9-1" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <g class="sc-hand-l">
+    <path d="M170 216 L205 255 L258 247" stroke="#c2410c" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="252" y="242" width="7" height="10" rx="3" fill="#fed7aa"/>
+    <ellipse cx="265" cy="246" rx="7" ry="5" fill="#f2c9a0"/>
+  </g>
+  <!-- legs and shoes -->
+  <path d="M140 296q0-10 12-10h70q16 0 18 16v6q0 10-12 10h-76q-12 0-12-12z" fill="url(#sc-pants)"/>
+  <path d="M226 306h18l-2 80h-15z" fill="url(#sc-pants)"/>
+  <path d="M224 384h22q16 2 20 10v3h-44z" fill="#f8fafc"/>
+  <path d="M222 395h44v4h-44z" fill="#94a3b8"/>
+  <path d="M232 388h8" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <!-- hoodie -->
+  <path d="M136 300q-6-50 6-82q8-20 26-20t24 14q10 30 6 88z" fill="url(#sc-hoodie)"/>
+  <path d="M150 206q10-12 26-6" stroke="#c2410c" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M168 214v24M175 214v20" stroke="#fff7ed" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="168" cy="239" r="1.8" fill="#fff7ed"/><circle cx="175" cy="235" r="1.8" fill="#fff7ed"/>
+  <path d="M150 272q18 6 44 0" stroke="#c2410c" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M138 298h60" stroke="#c2410c" stroke-width="5" stroke-linecap="round"/>
+  <!-- neck and head -->
+  <rect x="164" y="190" width="11" height="16" rx="5" fill="#f2c9a0"/>
+  <circle cx="172" cy="176" r="22" fill="url(#sc-skin)"/>
+  <ellipse cx="160" cy="179" rx="4.5" ry="6" fill="#f2c9a0"/>
+  <path d="M159 177q2-2 3 1" stroke="#d9a47a" stroke-width="1.2" fill="none"/>
+  <path d="M193 178q4 3 0 6" fill="#f4c49a" stroke="#e0a97e" stroke-width="1"/>
+  <path d="M150 178c-4-16 4-28 19-30 12-2 24 4 27 14 1 5-1 8-4 9-2-7-8-10-14-9-4 6-12 8-20 6-2 3-4 6-4 10z" fill="#1f2937"/>
+  <path d="M168 150q8-6 16-2" stroke="#374151" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M181 169q4-2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="186" cy="176" rx="2.2" ry="2.6" fill="#1f2937"/>
+  <circle cx="186.8" cy="175.2" r=".8" fill="#fff"/>
+  <ellipse cx="183" cy="184" rx="3.5" ry="2" fill="#fb7185" opacity=".35"/>
+  <path id="sc-mouth" d="M183 191q4 3 8 0" stroke="#be4b2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
   <!-- near arm: typing, or raised to make a gesture -->
-  <g id="sc-arm-type" class="sc-hand-r sc-fade"><path d="M163 222 L195 262 L250 252" stroke="#c2410c" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="252" cy="252" r="6" fill="#fcd9b6"/></g>
+  <g id="sc-arm-type" class="sc-hand-r sc-fade">
+    <path d="M163 222 L195 262 L246 252" stroke="#f97316" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="240" y="246" width="7" height="12" rx="3" fill="#fed7aa"/>
+    <ellipse cx="253" cy="251" rx="7.5" ry="5.5" fill="url(#sc-skin)"/>
+  </g>
   <g id="sc-arm-up" class="sc-t" opacity="0">
-    <path d="M163 222 L200 200 L220 156" stroke="#c2410c" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text id="sc-hand" x="222" y="150" text-anchor="middle" font-size="30">✋</text>
+    <path d="M163 222 L200 200 L216 166" stroke="#f97316" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="211" y="160" width="12" height="7" rx="3" fill="#fed7aa" transform="rotate(-24 217 163)"/>
+    <text id="sc-hand" x="222" y="152" text-anchor="middle" font-size="30">✋</text>
   </g>
   <g id="sc-bubble" class="sc-bubble sc-fade" opacity="0">
     <circle cx="112" cy="122" r="22" fill="var(--surface)" stroke="var(--rule)"/>
