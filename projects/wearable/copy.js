@@ -1,5 +1,5 @@
 // Only the model needs these strings. Reuse the dictionary used by the site switcher.
-import { zhTW } from '../../data/zh-tw.js?v=20261213-games';
+import { zhTW } from '../../data/zh-tw.js?v=20261217-learnflow';
 import { overview, parts, projections } from './parts.js?v=20261213-1';
 
 Object.assign(zhTW,{
