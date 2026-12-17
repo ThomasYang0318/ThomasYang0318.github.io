@@ -139,6 +139,41 @@ export const projectTracks = [
     otherLabel: 'Other software projects',
     otherProjects: [
       {
+        id: 'learnflow',
+        title: 'LearnFlow — A Third Hand for Busy Learners',
+        type: 'HCI · Chrome extension',
+        description: 'A Chrome extension that lets learners control YouTube tutorials with on-device hand gestures, so their hands and keyboard focus can stay on the work.',
+        href: 'projects/project.html?id=learnflow',
+        linkLabel: 'Read project →',
+        tags: ['JavaScript', 'Chrome Extension', 'MediaPipe', 'Gesture Interaction', 'HCI'],
+        details: [
+          'LearnFlow is my final project for an Intelligent Human–Computer Interaction course. It starts from a specific situation: a student watches a coding tutorial on one side of the screen and writes code in VS Code on the other. Pausing with the mouse takes five steps—look away, find the video, click, switch back, and find the cursor again—and pressing Space while the editor has focus types into the code.',
+          'The project began as NextPick, which tried to read facial expressions and gaze to recommend the next video. Research on facial expressions showed that faces alone cannot reliably reveal emotion or understanding, so the design changed direction: instead of guessing the learner’s state, the camera only receives gestures the learner makes on purpose.',
+          'LearnFlow adds a gesture switch next to the YouTube CC button. An open palm pauses the video. Other hand poses open volume, timeline, speed, or brightness sliders, which follow a two-stage grammar: hold a pose to open the slider, pinch, drag, and release to finish—so a slider is never closed halfway through an adjustment. Learners can pick the next video by holding up one to five fingers, open their notes with a book-opening gesture, rebind gestures like game controls, and learn each gesture in a step-by-step tutorial played on the video they are already watching.',
+          'The extension also helps learners find their way inside a lesson. When someone rewinds to the same place twice, it can suggest an earlier explanation of the same topic; it plays only after the learner accepts and then returns to the original position. Everything runs locally: the camera is off by default, MediaPipe recognizes hands in the browser, and video frames are neither stored nor sent. No paid API is used.',
+          'So far the system has been verified with automated tests and simulated pages only. The next step is a user study comparing mouse and gesture control for split-screen learners, measuring interruption time and accidental triggers.'
+        ],
+        overviewFacts: [
+          { label: 'Problem', value: 'While following a tutorial, the learner’s hands and keyboard focus are busy, and mouse, keyboard, or voice control all interrupt the work.' },
+          { label: 'Design requirements', value: 'Touch-free, silent, initiated by the learner rather than guessed by the system, and private.' },
+          { label: 'Interaction design', value: 'Six gesture features built into the YouTube player: a gesture switch, two-stage pinch sliders, finger-count video selection, a book-opening notes gesture, zoom to full screen, and customizable bindings with an in-video tutorial.' },
+          { label: 'Implementation', value: 'Chrome Manifest V3 extension using MediaPipe Tasks Vision for on-device hand and head-gesture recognition, local chapter and caption indexing, and notes saved in the browser.' },
+          { label: 'Related work', value: 'Compared with Pause-and-Play (UIST 2011), RubySlippers (CHI 2021), GesPlayer (ISS 2022), and NyandSign. LearnFlow combines silent, touch-free control with follow-along tutorials; I have not found the same combination, but do not claim it is the first.' },
+          { label: 'Current status', value: 'Version 0.13.5. Verified with unit tests and simulated YouTube pages; gesture thresholds have not yet been validated with real users.' }
+        ],
+        links: [
+          { label: 'View presentation ↗', url: 'https://claude.ai/artifact/4yMfxKPwBZWsWQEsfoQCMy' }
+        ],
+        image: {
+          src: 'assets/images/projects/software/learnflow/system-overview.svg',
+          alt: 'LearnFlow overview: a split-screen tutorial, on-device MediaPipe hand tracking, and a hold, pinch, drag, and release gesture grammar',
+          className: 'media-contain'
+        },
+        images: [
+          { src: 'assets/images/projects/software/learnflow/system-overview.svg', alt: 'LearnFlow overview: a split-screen tutorial, on-device MediaPipe hand tracking, and a hold, pinch, drag, and release gesture grammar' }
+        ]
+      },
+      {
         id: 'nebula',
         title: 'Nebula Market',
         type: 'Blockchain product',
