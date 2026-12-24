@@ -21,6 +21,8 @@ async function mount(loadDemo) {
   title.slot = 'title';
   hero.querySelector('.back-link').slot = 'back';
   hero.querySelector('.eyebrow').slot = 'discipline';
+  // The preview shows the same one-line summary next to the title.
+  hero.querySelector('.project-summary > p')?.remove();
   const root = hero.attachShadow({mode: 'open'});
   // Markup comes from static modules; project data and user input never enter it.
   root.innerHTML = `

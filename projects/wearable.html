@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Smart Wearable Resistance Training System — Yang Chi Hung portfolio project." />
-  <title>Smart Wearable Resistance Training System — Yang Chi Hung</title>
+  <meta name="description" content="Smart Strength Training Wristband — Yang Chi Hung portfolio project." />
+  <title>Smart Strength Training Wristband — Yang Chi Hung</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <script src="../theme-init.js?v=20261008-10"></script>
   <link rel="stylesheet" href="../styles.css?v=20261008-14" />
@@ -28,10 +28,10 @@
     <section class="project-hero wrap reveal">
       <a class="back-link" href="../index.html#projects">← Back to projects</a>
       <p class="eyebrow">Embedded AI · Wearable System</p>
-      <h1>Smart Wearable Resistance Training System</h1>
+      <h1>Smart Strength Training Wristband</h1>
       <div class="project-summary">
         <div class="tags"><span>IMU</span><span>Multiwavelength PPG</span><span>Causal CNN</span><span>Edge AI</span><span>Flutter</span></div>
-        <p>A wrist-worn research system combining IMU and five-wavelength PPG to recognize eight resistance-training exercises, analyze movement tempo, and estimate perceived exertion, with on-device inference and mobile feedback.</p>
+        <p>The wristband analyzes strength training with a motion sensor (IMU) and five-wavelength optical sensing (PPG), then sends the results to a phone.</p>
       </div>
       <div class="project-hero-image project-carousel project-detail-carousel" data-project-gallery="wearable" aria-label="Wearable system project gallery"><img src="../assets/images/projects/embedded/wearable/system-architecture.png" alt="Wearable sensing architecture connecting optical sensors and an IMU to a Luckfox Pico Zero and smartphone" /></div>
     </section>
@@ -40,8 +40,8 @@
       <div class="case-grid">
         <h2>Overview</h2>
         <div class="case-content">
-          <p>Resistance-training logs often capture weight, sets, and repetitions but miss how each repetition is performed and how demanding it feels. This team research project combines motion analysis and perceived-load estimation in a single wrist-worn device.</p>
-          <p>Research manuscript: IMU and Multispectral PPG-Based Wearable System for Motion and Physiological Load Assessment in Resistance Training. The methods, figures, and results below follow the supplied manuscript; Chi-Hung Yang is a co-author.</p>
+          <p>Training logs usually hold only weight, sets, and reps. They do not show how fast each rep was or how hard it felt. We built this wristband to record both.</p>
+          <p>The research is written up in the manuscript IMU and Multispectral PPG-Based Wearable System for Motion and Physiological Load Assessment in Resistance Training. I am a co-author (Chi-Hung Yang). The figures and numbers on this page come from it.</p>
           <div class="link-row"><a class="button button-dark" href="https://youtu.be/DJ7WR7n6QPM" target="_blank" rel="noreferrer">Watch demo ↗</a><a class="button button-light" href="https://canva.link/i5gf08p3kfrgf98" target="_blank" rel="noreferrer">Presentation ↗</a></div>
         </div>
       </div>
@@ -51,8 +51,8 @@
       <div class="case-grid">
         <h2>Sensing &amp; hardware</h2>
         <div class="case-content">
-          <p>The 75.5 × 46.0 × 29.7 mm prototype integrates a custom PCB, a 3D-printed enclosure, a lithium-ion battery, and a Luckfox Pico Zero. Its LSM9DS0 nine-axis IMU supplies three-axis acceleration and three-axis angular velocity to the motion model.</p>
-          <p>The reflectance PPG module uses 670, 770, 810, 850, and 950 nm light, four photodiodes, and an ADPD4101 analog front end. Synchronized IMU and optical signals are processed on the device, and results are sent to the smartphone via Bluetooth.</p>
+          <p>The device measures 75.5 × 46.0 × 29.7 mm. Its 3D-printed case holds a custom PCB, a lithium-ion battery, and a Luckfox Pico Zero. Motion comes from an LSM9DS0 nine-axis IMU, and the model uses its three-axis acceleration and three-axis angular velocity.</p>
+          <p>The optical module has five wavelengths (670, 770, 810, 850, and 950 nm), four photodiodes, and an ADPD4101 chip. Both signals are recorded in sync, analyzed on the wristband, and sent to the phone over Bluetooth.</p>
         </div>
       </div>
       <div id="device">
@@ -145,9 +145,9 @@
       <div class="case-grid">
         <h2>Movement analysis</h2>
         <div class="case-content">
-          <p>A causal CNN processes approximately three seconds of six-axis IMU data using current and past signals. It first estimates movement phases, then reconstructs complete repetitions from their temporal order. Outputs include exercise type, repetition count, time under tension (TUT), concentric and eccentric durations, and their duration ratio (C/E).</p>
-          <p>The eight exercises are dumbbell bench press, one-arm dumbbell row, shoulder press, biceps curl, triceps extension, squat, Romanian deadlift, and weighted crunch.</p>
-          <p>A five-level tempo-adherence score compares measured concentric and eccentric durations with exercise-specific targets. It describes adherence to the target tempo, rather than establishing a universal optimal tempo or measuring every aspect of exercise technique.</p>
+          <p>The model reads about three seconds of six-axis IMU data at a time, works out which phase the movement is in, and joins the phases into full reps. It is a causal CNN that only uses current and past data, so it can run while you train. It outputs the exercise, rep count, time under tension (TUT), concentric and eccentric durations, and their ratio (C/E).</p>
+          <p>It supports eight dumbbell exercises: bench press, one-arm row, shoulder press, biceps curl, triceps extension, squat, Romanian deadlift, and weighted crunch.</p>
+          <p>The tempo score has five levels and compares concentric and eccentric times with a target for each exercise. It only looks at speed. It does not judge form, and the target is not the best tempo for everyone.</p>
           <figure class="case-image manuscript-figure"><img src="../assets/images/projects/embedded/wearable/motion-model.jpg" width="1058" height="402" loading="lazy" alt="Causal CNN using six-axis IMU signals for exercise recognition and phase segmentation" /><figcaption>Phase segmentation model from manuscript Fig. 5.</figcaption></figure>
         </div>
       </div>
@@ -157,28 +157,28 @@
       <div class="case-grid">
         <h2>Perceived exertion estimation</h2>
         <div class="case-content">
-          <p>The RPE model combines PPG-derived physiological features, IMU-derived motion features, exercise type, set and repetition information, and individual characteristics such as age, height, weight, and sex. It estimates a continuous value on the 0–10 Borg CR10 scale using ratings reported after each repetition as supervision.</p>
-          <p>During data collection, a VO₂ Master metabolic analyzer provided oxygen-uptake measurements as a reference for whole-body metabolic load. Routine wearable inference uses the wrist sensors and individual information without requiring the metabolic analyzer.</p>
+          <p>Exertion is expressed as RPE (rating of perceived exertion) on the 0–10 Borg CR10 scale. The model takes the optical and motion signals, exercise type, set and rep numbers, age, height, weight, and sex. It was trained on the ratings participants gave after each rep.</p>
+          <p>During data collection we also measured oxygen uptake with a VO₂ Master as a reference. It is not needed in normal use.</p>
         </div>
       </div>
     </section>
 
     <section class="case-section wrap reveal">
       <div class="case-grid">
-        <h2>Edge deployment</h2>
+        <h2>Running AI on the wristband</h2>
         <div class="case-content">
-          <p>The motion-phase model is converted to INT8 RKNN and runs on the Luckfox Pico Zero NPU. Lightweight MLP models use ONNX, while preprocessing and feature extraction are implemented in Zig. Tree models are exported as JSON for direct traversal without their original training frameworks.</p>
-          <p>RKNN buffer management, zram compressed swap, and fixed-length sensor buffers address memory and data-copy overhead. Processing stays on the wearable, with derived results transmitted to the app for feedback.</p>
+          <p>The motion model is converted to INT8 RKNN and runs on the Luckfox Pico Zero’s NPU. Small MLPs use ONNX, preprocessing and feature extraction are written in Zig, and tree models are exported to JSON and evaluated directly.</p>
+          <p>Memory is limited, so we use zram compressed swap, keep only a fixed length of sensor data, and let RKNN manage the input and output buffers to avoid extra copies.</p>
         </div>
       </div>
     </section>
 
     <section class="case-section wrap reveal">
       <div class="case-grid">
-        <h2>Mobile feedback</h2>
+        <h2>Phone app</h2>
         <div class="case-content">
-          <p>The Flutter app supports iOS and Android with three main functions: live monitoring, post-training review, and training recommendations. Live feedback shows exercise type, movement phase, repetition count, tempo quality, RPE, estimated VO₂, and phase durations.</p>
-          <p>Session review summarizes duration, valid repetitions, RPE range, and quality scores. The guidance interface suggests whether to maintain or adjust load, change tempo, or extend rest based on the recorded training information.</p>
+          <p>The app is written in Flutter for iOS and Android. During training it shows the exercise, rep count, tempo score, RPE, estimated oxygen uptake, and concentric and eccentric times.</p>
+          <p>Afterwards it lists the duration, total reps, RPE range, and tempo score, with suggestions on load, tempo, and rest.</p>
           <div class="manuscript-app-grid"><figure class="case-image manuscript-figure"><img src="../assets/images/projects/embedded/wearable/app-live.jpg" width="297" height="609" loading="lazy" alt="Live training screen with exercise, repetitions, tempo, RPE, and estimated VO2" /><figcaption>Live monitoring</figcaption></figure>
             <figure class="case-image manuscript-figure"><img src="../assets/images/projects/embedded/wearable/app-review.jpg" width="284" height="597" loading="lazy" alt="Workout review screen with repetition totals and training metrics" /><figcaption>Session review</figcaption></figure>
             <figure class="case-image manuscript-figure"><img src="../assets/images/projects/embedded/wearable/app-guidance.jpg" width="291" height="597" loading="lazy" alt="Workout review screen with completed movements and coaching advice" /><figcaption>Training guidance</figcaption></figure></div>
@@ -191,10 +191,10 @@
       <div class="case-grid">
         <h2>Study &amp; results</h2>
         <div class="case-content">
-          <p>The study included 14 healthy adults aged 20–30: 12 men and 2 women. Training loads were set to 60%–70% of estimated one-repetition maximum. Participant-level data separation avoided sharing one person’s windows across training, validation, and test sets; RPE performance was evaluated with leave-one-subject-out cross-validation (LOSO).</p>
+          <p>Fourteen healthy adults aged 20–30 took part, 12 men and 2 women, lifting 60%–70% of their estimated one-rep maximum. Each person’s data appears in only one of the training, validation, and test sets. RPE was evaluated with leave-one-subject-out cross-validation (LOSO): test on one person, train on everyone else, and repeat.</p>
           <div class="role-grid manuscript-results"><div><h3>Repetition count MAE</h3><p>0.973</p></div><div><h3>Repetition IoU-F1@50</h3><p>87.40%</p></div><div><h3>Phase IoU-F1@50</h3><p>71.60%</p></div><div><h3>C/E ratio MAE</h3><p>0.601</p></div><div><h3>RPE MAE · LOSO</h3><p>0.724</p></div><div><h3>Within ±1 RPE point · LOSO</h3><p>88.6%</p></div></div>
-          <p>Results are reported in manuscript Table III and Section III-B. MAE is mean absolute error; IoU-F1@50 measures temporal-segment detection at an overlap threshold of 0.5. The 88.6% result is the proportion of RPE predictions within one point of the reference rating, not exact-score accuracy.</p>
-          <p>Exercise-specific recognition rates ranged from 81.2% to 99.1%. The proposed model improved repetition and phase IoU-F1@50 over RF, Causal TCN-Lite, and BiLSTM. The peak-based baseline had a slightly lower count MAE (0.927), but lower repetition IoU-F1@50 (74.80%) and no reported phase-level or C/E results.</p>
+          <p>The numbers come from Table III and Section III-B of the manuscript. MAE is the average error, so lower is better. IoU-F1@50 checks whether the model finds where each movement starts and ends, and counts a match when the time overlap reaches 0.5. For RPE, 88.6% of predictions were within one point of the participant’s own rating.</p>
+          <p>Recognition rates for the eight exercises ranged from 81.2% to 99.1%. The model scored higher than RF, Causal TCN-Lite, and BiLSTM at finding movement segments. Peak detection had a slightly lower counting error (0.927), but it scored lower on full reps (74.80%) and has no phase or C/E results.</p>
         </div>
       </div>
     </section>
@@ -203,8 +203,8 @@
       <div class="case-grid">
         <h2>Limitations &amp; next steps</h2>
         <div class="case-content">
-          <p>The sample is small and predominantly young men, so broader population performance remains unverified. Borg CR10 represents subjective exertion; wrist PPG does not directly measure fatigue or oxygenation in a specific working muscle. Phase-boundary errors can also affect TUT and C/E estimates.</p>
-          <p>Next steps include more diverse participants, independent external testing, personalized calibration, and comparisons against local NIRS, surface EMG, or force measurements. Sensor and wavelength ablation studies and quantitative edge-device evaluation are also identified as future work.</p>
+          <p>There were only 14 participants, mostly young men, so we do not know how accurate it is for other ages or training backgrounds. RPE is subjective, and an optical signal at the wrist cannot measure fatigue or oxygenation in a particular muscle. When the model misplaces a phase change, TUT and C/E are off too.</p>
+          <p>Next we want participants from more varied backgrounds, tests on data not used in development, and per-person calibration. We also want to compare against near-infrared spectroscopy (NIRS), surface EMG, or force measurements, test how much each sensor and wavelength matters, and measure the device’s computing performance.</p>
         </div>
       </div>
     </section>
@@ -213,14 +213,7 @@
       <div class="case-grid">
         <h2>My contribution</h2>
         <div class="case-content">
-          <p>My role covered both product thinking and implementation, helping connect the product concept, sensing hardware, AI analysis, and user experience into one system.</p>
-          <div class="role-grid">
-            <div><h3>Product</h3><p>Topic ideation, product concept, and user-requirement analysis.</p></div>
-            <div><h3>UX / App</h3><p>User-flow planning, interface design, and feature interaction planning.</p></div>
-            <div><h3>Hardware</h3><p>Sensor-module soldering and hardware testing.</p></div>
-            <div><h3>AI</h3><p>Programming for motion segmentation and exercise recognition.</p></div>
-            <div><h3>Integration</h3><p>Supported end-to-end integration from sensing to AI analysis.</p></div>
-          </div>
+          <p>I took part in the topic ideation and requirements, planned the app’s flow and screens, soldered and tested the sensor modules, and wrote the movement segmentation and recognition code. I also helped connect the sensor data to the AI analysis.</p>
         </div>
       </div>
     </section>
@@ -233,8 +226,8 @@
     </section>
   </main>
   <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
-  <script type="module" src="./wearable/copy.js?v=20261213-games"></script>
-  <script type="module" src="../script.js?v=20261213-games"></script>
+  <script type="module" src="./wearable/copy.js?v=20261224-copy"></script>
+  <script type="module" src="../script.js?v=20261224-copy"></script>
   <script type="module" src="./wearable/explorer.js?v=20261213-1"></script>
 </body>
 </html>

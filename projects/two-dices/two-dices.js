@@ -31,7 +31,7 @@ function updateTheme() {
 }
 function updateLanguage(){
   root.lang=zh?'zh-TW':'en';
-  document.title=text('Two Dices 雙骰子比較電路 — 楊啟宏','Two Dices — Yang Chi Hung');
+  document.title=text('Two Dices 雙骰子比較電路 — 楊啓宏','Two Dices — Yang Chi Hung');
   document.querySelector('meta[name=description]').content=tr('lead');
   $('language').textContent=text('English','繁中');
   $('language').lang=text('en','zh-TW');

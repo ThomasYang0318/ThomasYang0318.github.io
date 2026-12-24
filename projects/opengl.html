@@ -30,7 +30,7 @@
       <h1>OpenGL 3D Rendering System</h1>
       <div class="project-summary">
         <div class="tags"><span>C++</span><span>OpenGL</span><span>OBJ</span><span>GLSL</span><span>Lighting</span></div>
-        <p>A graphics system built progressively across four stages: loading geometry, organizing materials, implementing real-time lighting and textures, and composing complete rendered scenes.</p>
+        <p>I wrote this renderer in four stages: load models, add materials, add lighting and textures, then use it to build scenes.</p>
       </div>
       <div class="project-hero-image project-carousel project-detail-carousel" data-project-gallery="opengl" data-carousel aria-label="OpenGL project gallery"></div>
     </section>
@@ -39,7 +39,6 @@
       <div class="case-grid">
         <h2 id="project-progression">Project progression</h2>
         <div class="case-content">
-          <p>Each stage extends the same renderer. The project moves from raw OBJ data to GPU-ready meshes, then adds material-aware shaders, physically motivated light behavior, textures, and final scene composition.</p>
           <ol class="stage-roadmap">
             <li><a href="#stage-1"><span>01</span><strong>OBJ Loader</strong><small>Geometry &amp; buffers</small></a></li>
             <li><a href="#stage-2"><span>02</span><strong>Materials</strong><small>SubMeshes &amp; shaders</small></a></li>
@@ -54,12 +53,12 @@
       <div class="case-grid">
         <div class="stage-heading"><span>Stage 01</span><h2>OBJ Loader &amp; Mesh Construction</h2></div>
         <div class="case-content">
-          <p>The first stage establishes the geometry pipeline. The loader parses OBJ positions, texture coordinates, normals, and polygon faces, then converts them into indexed triangle meshes that can be uploaded to the GPU.</p>
+          <p>The loader reads vertices, texture coordinates, normals, and faces from an OBJ file and turns them into triangle meshes for the GPU.</p>
           <div class="stage-feature-grid">
-            <article><h3>OBJ parsing</h3><p>Reads <code>v</code>, <code>vt</code>, and <code>vn</code> records and triangulates polygon faces using a triangle fan.</p></article>
-            <article><h3>Vertex remapping</h3><p>Deduplicates repeated position, UV, and normal tuples to build compact vertex and index arrays.</p></article>
-            <article><h3>GPU buffers</h3><p>Creates a vertex buffer and index buffer, defines the vertex layout, and renders meshes with indexed drawing.</p></article>
-            <article><h3>Runtime controls</h3><p>Supports dynamic model loading and deletion, normalization, and point, wireframe, or solid display modes.</p></article>
+            <article><h3>OBJ parsing</h3><p>Reads the <code>v / vt / vn</code> records and splits polygons into triangles with a triangle fan.</p></article>
+            <article><h3>Vertex remapping</h3><p>Vertices with the same position, UV, and normal are stored once.</p></article>
+            <article><h3>GPU buffers</h3><p>Creates vertex and index buffers and draws by index.</p></article>
+            <article><h3>Runtime controls</h3><p>Load, delete, and normalize models, and switch between point, wireframe, and solid display.</p></article>
           </div>
           <div class="stage-video" data-video-embed data-youtube-id="ttChRcuhHQU" data-video-title="Stage 1 — OBJ loader and mesh construction"></div>
         </div>
@@ -70,12 +69,12 @@
       <div class="case-grid">
         <div class="stage-heading"><span>Stage 02</span><h2>Shaders &amp; Materials</h2></div>
         <div class="case-content">
-          <p>The second stage extends the loader for multi-material models. OBJ material assignments become separate SubMeshes, allowing the renderer to draw different parts of one model with their own material parameters.</p>
+          <p>The model is split into SubMeshes by its OBJ materials, so each part uses its own material values.</p>
           <div class="stage-feature-grid">
-            <article><h3>Material parsing</h3><p>Reads <code>usemtl</code> assignments and MTL properties including <code>Ka</code>, <code>Kd</code>, <code>Ks</code>, and <code>Ns</code>.</p></article>
-            <article><h3>SubMesh structure</h3><p>Uses one shared vertex buffer for the model and a separate index buffer for each material-based SubMesh.</p></article>
-            <article><h3>GLSL pipeline</h3><p>The vertex shader applies the model-view-projection transform while the fragment shader displays each material's diffuse color.</p></article>
-            <article><h3>Visual inspection</h3><p>Model rotation and model switching make material boundaries and multi-part mesh construction easy to verify.</p></article>
+            <article><h3>Material parsing</h3><p>Reads the <code>usemtl</code> material assignments and the MTL <code>Ka / Kd / Ks / Ns</code> values.</p></article>
+            <article><h3>SubMesh structure</h3><p>The whole model shares one vertex buffer, and each SubMesh has its own index buffer.</p></article>
+            <article><h3>GLSL pipeline</h3><p>The vertex shader transforms coordinates, and the fragment shader draws the diffuse color.</p></article>
+            <article><h3>Visual inspection</h3><p>Rotate and switch models to check the material boundaries.</p></article>
           </div>
           <div class="stage-video" data-video-embed data-youtube-id="pkUp02u5Pzg" data-video-title="Stage 2 — Shaders and materials"></div>
         </div>
@@ -86,12 +85,12 @@
       <div class="case-grid">
         <div class="stage-heading"><span>Stage 03</span><h2>Lighting &amp; Texturing</h2></div>
         <div class="case-content">
-          <p>The third stage moves material and lighting calculations into the fragment shader. It combines Blinn-Phong shading, multiple light models, texture sampling, and an interactive skybox to evaluate the renderer under changing conditions.</p>
+          <p>Lighting moves to the fragment shader, along with textures and switchable skyboxes.</p>
           <div class="stage-feature-grid">
-            <article><h3>Blinn-Phong shading</h3><p>Calculates diffuse and specular contributions per fragment for smoother, more responsive surface lighting.</p></article>
-            <article><h3>Three light types</h3><p>Implements directional, point, and spot lights, with inverse-square attenuation for local lights.</p></article>
-            <article><h3>Spotlight falloff</h3><p>Interpolates intensity between inner and outer cone angles for a controlled, soft spotlight edge.</p></article>
-            <article><h3>Textures &amp; environment</h3><p>Uses <code>map_Kd</code> textures when available, falls back to material diffuse color, and supports switchable skyboxes.</p></article>
+            <article><h3>Blinn-Phong shading</h3><p>Computes diffuse and specular reflection per fragment.</p></article>
+            <article><h3>Three light types</h3><p>Directional, point, and spot lights. The last two fade with the square of the distance.</p></article>
+            <article><h3>Spotlight falloff</h3><p>Brightness fades between the inner and outer cones, which softens the edge.</p></article>
+            <article><h3>Textures &amp; environment</h3><p>Uses the <code>map_Kd</code> texture if there is one, and the material color if not.</p></article>
           </div>
           <div class="case-image case-image-dark"><img src="../assets/images/projects/visual/opengl-system-overview.jpg" alt="OpenGL development stages showing mesh loading, materials, and lighting" /></div>
           <div class="stage-video" data-video-embed data-youtube-id="56LOqgYDw74" data-video-title="Stage 3 — Lighting and texturing"></div>
@@ -103,15 +102,15 @@
       <div class="case-grid">
         <div class="stage-heading"><span>Stage 04</span><h2>Final Scene / Rendering Competition</h2></div>
         <div class="case-content">
-          <p>The final stage applies the complete pipeline to composed scenes. Geometry, material separation, textures, local lights, and environmental presentation work together to establish a distinct mood in each final render.</p>
+          <p>I used the first three stages to build two scenes.</p>
           <div class="stage-result-grid">
             <figure class="stage-result-card">
               <img src="../assets/images/projects/visual/opengl-final-love-you-partner.png" alt="Love You Partner final scene with two characters in front of a fireplace" />
-              <figcaption><strong>Love You Partner</strong><span>A warm fireplace composition using contrasting amber and red illumination.</span></figcaption>
+              <figcaption><strong>Love You Partner</strong><span>A fireplace scene lit in amber and red.</span></figcaption>
             </figure>
             <figure class="stage-result-card">
               <img src="../assets/images/projects/visual/opengl-final-weeping-angel.png" alt="Weeping Angel final scene with statues and candles in a dark stone interior" />
-              <figcaption><strong>Weeping Angel</strong><span>A darker stone interior shaped by candlelight and concentrated red accents.</span></figcaption>
+              <figcaption><strong>Weeping Angel</strong><span>A dim stone interior lit by candles, with red light in places.</span></figcaption>
             </figure>
           </div>
         </div>
@@ -120,7 +119,7 @@
   </main>
 
   <footer class="footer wrap"><span>&copy; <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home &nearr;</a></footer>
-  <script type="module" src="../script.js?v=20261213-games"></script>
+  <script type="module" src="../script.js?v=20261224-copy"></script>
   <script type="module" src="./visual-demo/init.js"></script>
 </body>
 </html>

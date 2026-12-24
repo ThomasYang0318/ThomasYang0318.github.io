@@ -57,7 +57,6 @@ function projectTrackMarkup(track, pathPrefix) {
       <header class="project-track-heading reveal">
         <span>${track.index}</span>
         <div><p>Core discipline</p><h3>${track.name}</h3></div>
-        <p>${track.description}</p>
       </header>
       ${featuredProjectMarkup(track, pathPrefix)}
       <p class="other-projects-label reveal">${track.otherLabel}</p>

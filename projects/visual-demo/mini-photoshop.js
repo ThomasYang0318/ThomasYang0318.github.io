@@ -44,7 +44,7 @@ export const markup = `
   </div>
   <aside>
    <div class="intro"><slot name="title"></slot>
-    <p><span data-zh="這款 C++ 影像編輯器可以調整尺寸、改變色彩，也能找出照片裡的輪廓。" data-en="My C++ image editor resizes pictures, adjusts individual pixels and finds edges in a photo.">My C++ image editor resizes pictures, adjusts individual pixels and finds edges in a photo.</span></p>
+    <p><span data-zh="我用 C++ 獨立寫的影像編輯器，可以縮放、調色、模糊和偵測邊緣。" data-en="An image editor I wrote on my own in C++. It resizes, adjusts color, blurs, and detects edges.">An image editor I wrote on my own in C++. It resizes, adjusts color, blurs, and detects edges.</span></p>
    </div>
    <div class="samples">
     <h2><span data-zh="原作測試圖" data-en="Original samples">Original samples</span></h2>

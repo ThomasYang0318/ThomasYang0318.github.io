@@ -7,25 +7,18 @@ export const projectTracks = [
     id: 'software',
     index: '01',
     name: 'Software Engineering',
-    description: 'Product-focused applications, connected services, and software systems built around real user flows.',
     featured: {
       id: 'mijing',
-      title: 'Mijing — Deep Travel Discovery',
+      title: 'Mijing — A Map of Travel Stories',
       href: 'projects/project.html?id=mijing&v=20260827-8',
       meta: 'UI/UX Design · Product Planning · Travel Discovery',
-      description: 'A story-led map experience for recording moods and discovering the memories attached to places.',
+      description: 'Mark the places you have been and how they felt, and read the stories friends and other travelers left there.',
       tags: ['UI/UX Design', 'Product Planning', 'Flutter', 'Maps'],
       linkLabel: 'Read project',
       mediaClass: 'presentation-media',
       details: [
-        'Mijing is a travel-discovery concept that turns a map into a record of human experience. Instead of showing only where a place is, it helps people understand what happened there and why that place mattered to someone.',
-        'The product is shaped around two ideas: “Record Mood” lets people attach feelings and memories to a visit, while “Find a Story in the Place” helps the next visitor discover those experiences through the map or swipeable recommendation cards.',
-        'My role covered UI/UX design and product planning. I organized the product into personal, friend, and community layers, then designed how people post, revisit places, browse profiles, follow recommendations, and continue exploring.'
-      ],
-      overviewFacts: [
-        { label: 'Core problem', value: 'Travel tools show destinations, but rarely preserve the emotion and story behind a visit.' },
-        { label: 'Product model', value: 'A social map with personal, friend, and community layers—plus swipe-based discovery.' },
-        { label: 'My role', value: 'UI/UX Design and Product Planning.' }
+        'Mijing is a product concept for a travel map. You post at a place you have visited and write down how it felt and what happened. Other people find those posts on the map, or read them one by one as swipe cards.',
+        'I did the UI/UX design and product planning. I split the map into personal, friend, and community modes and designed the flows for posting, profiles, and recommendations.'
       ],
       links: [
         { label: 'View presentation ↗', url: 'https://canva.link/z82jjk7alag1ze0' }
@@ -54,23 +47,22 @@ export const projectTracks = [
       ],
       caseStudy: {
         title: 'How Mijing works',
-        intro: 'Follow the product from its core idea to the three social map layers and the final swipe-based discovery flow.',
         chapters: [
           {
             id: 'concept',
             index: '01',
             label: 'Product concept',
-            title: 'From finding a place to understanding why it matters.',
-            description: 'Mijing treats every destination as a container for emotion, memory, and story. The experience starts with two complementary ways to explore and three levels of social distance.',
+            title: 'Two ways to browse, three maps',
+            description: 'Search the map or swipe through cards. Posts are split into your own, your friends’, and the community’s.',
             images: [
-              { src: 'assets/images/projects/software/mijing/story/concept-record-mood.jpg', alt: 'Mijing core concept beside the map interface', eyebrow: 'Core promise', title: 'Record Mood. Find a Story in the Place.', description: 'The concept connects a physical location with the feeling and personal story attached to it.', wide: true },
-              { src: 'assets/images/projects/software/mijing/story/discovery-paths.jpg', alt: 'Mijing map-based and swipe-card discovery paths', eyebrow: 'Discovery model', title: 'Two ways to start exploring', description: 'Use the map when location matters, or swipe through story cards when inspiration comes first.' },
+              { src: 'assets/images/projects/software/mijing/story/concept-record-mood.jpg', alt: 'Mijing core concept beside the map interface', eyebrow: 'Core promise', title: 'Record Mood. Find a Story in the Place.', description: 'Every post belongs to a place.', wide: true },
+              { src: 'assets/images/projects/software/mijing/story/discovery-paths.jpg', alt: 'Mijing map-based and swipe-card discovery paths', eyebrow: 'Discovery model', title: 'Map and cards', description: 'Use the map if you know the area. Swipe cards if you have no plan yet.' },
               {
                 src: 'assets/images/projects/software/mijing/story/audience-model.jpg',
                 alt: 'Mijing personal friend and community audience model',
                 eyebrow: 'Interactive social model',
-                title: 'Choose a layer to see how it works',
-                description: 'Personal, friend, and community views control whose memories and recommendations appear.',
+                title: 'Three modes',
+                description: 'The mode decides whose posts show on the map.',
                 interactionHint: 'Select one of the three rows in the image to jump to its feature walkthrough.',
                 wide: true,
                 hotspots: [
@@ -85,52 +77,52 @@ export const projectTracks = [
             id: 'personal',
             index: '02',
             label: 'Personal layer',
-            title: 'Turn visits into a personal memory map.',
-            description: 'The personal layer is the starting point: people can see where they have been, add a new place-based story, and return to their own history through the profile.',
+            title: 'Personal mode: places you have been',
+            description: 'See the places you have visited and post straight from the map.',
             images: [
-              { src: 'assets/images/projects/software/mijing/story/personal-entry.jpg', alt: 'Mijing entry into the personal map layer', eyebrow: 'Layer switcher', title: 'Enter the personal view', description: 'The bottom navigation keeps personal, friend, and community contexts visible at all times.' },
-              { src: 'assets/images/projects/software/mijing/story/personal-mode.jpg', alt: 'Mijing personal map mode highlighted', eyebrow: 'Personal map', title: 'See your own travel footprint', description: 'Visited locations become a visual history rather than a disconnected list.' },
-              { src: 'assets/images/projects/software/mijing/story/personal-map-anatomy.jpg', alt: 'Annotated Mijing personal map interface', eyebrow: 'Interface anatomy', title: 'One map, three primary actions', description: 'Post, Profile, and Visited Place form the main personal loop.', wide: true },
-              { src: 'assets/images/projects/software/mijing/story/personal-post-entry.jpg', alt: 'Mijing post action highlighted on the personal map', eyebrow: 'Post entry', title: 'Start a story from the map', description: 'The post action begins with location, keeping every memory anchored to a real place.' },
-              { src: 'assets/images/projects/software/mijing/story/post-creation-flow.jpg', alt: 'Mijing multi-step post creation flow', eyebrow: 'Post flow', title: 'Attach mood and context', description: 'The creation flow captures the place, content, and settings needed to share a meaningful visit.' },
-              { src: 'assets/images/projects/software/mijing/story/personal-profile-entry.jpg', alt: 'Mijing profile action highlighted on the personal map', eyebrow: 'Profile entry', title: 'Move from map to personal history', description: 'The profile provides a second path into the places and stories a person has recorded.' },
-              { src: 'assets/images/projects/software/mijing/story/profile-flow.jpg', alt: 'Mijing profile and personal history screens', eyebrow: 'Profile flow', title: 'Review past stories and places', description: 'Personal content is organized so memories can be revisited after the trip.' }
+              { src: 'assets/images/projects/software/mijing/story/personal-entry.jpg', alt: 'Mijing entry into the personal map layer', eyebrow: 'Layer switcher', title: 'Enter the personal view', description: 'Switch between the three modes from the bottom menu.' },
+              { src: 'assets/images/projects/software/mijing/story/personal-mode.jpg', alt: 'Mijing personal map mode highlighted', eyebrow: 'Personal map', title: 'Personal map view', description: 'Places you have visited are marked on the map.' },
+              { src: 'assets/images/projects/software/mijing/story/personal-map-anatomy.jpg', alt: 'Annotated Mijing personal map interface', eyebrow: 'Interface anatomy', title: 'Three entry points', description: 'Post, Profile, and Visited Place.', wide: true },
+              { src: 'assets/images/projects/software/mijing/story/personal-post-entry.jpg', alt: 'Mijing post action highlighted on the personal map', eyebrow: 'Post entry', title: 'Post from the map', description: 'Pick the place first, then write.' },
+              { src: 'assets/images/projects/software/mijing/story/post-creation-flow.jpg', alt: 'Mijing multi-step post creation flow', eyebrow: 'Post flow', title: 'Posting steps', description: 'Choose a place, add the content, and finish the settings.' },
+              { src: 'assets/images/projects/software/mijing/story/personal-profile-entry.jpg', alt: 'Mijing profile action highlighted on the personal map', eyebrow: 'Profile entry', title: 'Open your profile', description: 'Your recorded places and stories are here.' },
+              { src: 'assets/images/projects/software/mijing/story/profile-flow.jpg', alt: 'Mijing profile and personal history screens', eyebrow: 'Profile flow', title: 'Your past posts', description: 'Earlier posts are kept together on the profile.' }
             ]
           },
           {
             id: 'friend',
             index: '03',
             label: 'Friend layer',
-            title: 'Discover places through people you already trust.',
-            description: 'Friend mode expands the map beyond the individual. Familiar people become discovery signals, helping users understand who visited a place before opening its details.',
+            title: 'Friend mode: where friends have been',
+            description: 'Friends’ avatars appear on the map, so you know who has been to a place before you open it.',
             images: [
-              { src: 'assets/images/projects/software/mijing/story/friend-entry.jpg', alt: 'Mijing entry into the friend map layer', eyebrow: 'Layer switcher', title: 'Move into the friend layer', description: 'A clear mode change prevents personal records and friend activity from becoming mixed.' },
-              { src: 'assets/images/projects/software/mijing/story/friend-avatars.jpg', alt: 'Friend avatars displayed on the Mijing map', eyebrow: 'Map signal', title: 'People become discovery cues', description: 'Friend avatars show where activity exists before the user opens a specific story.' },
-              { src: 'assets/images/projects/software/mijing/story/friend-mode.jpg', alt: 'Mijing friend mode highlighted on the map', eyebrow: 'Friend map', title: 'Browse the network geographically', description: 'The map connects social context with physical distance and direction.' },
-              { src: 'assets/images/projects/software/mijing/story/place-detail-flow.jpg', alt: 'Mijing transition from recommendation to place details', eyebrow: 'Place details', title: 'Turn a social cue into a destination', description: 'Selecting a place leads into practical details and the stories associated with it.' }
+              { src: 'assets/images/projects/software/mijing/story/friend-entry.jpg', alt: 'Mijing entry into the friend map layer', eyebrow: 'Layer switcher', title: 'Move into the friend layer', description: 'Your own records and friends’ activity are shown separately.' },
+              { src: 'assets/images/projects/software/mijing/story/friend-avatars.jpg', alt: 'Friend avatars displayed on the Mijing map', eyebrow: 'Map signal', title: 'Friend avatars', description: 'Avatars mark the places where friends have been active.' },
+              { src: 'assets/images/projects/software/mijing/story/friend-mode.jpg', alt: 'Mijing friend mode highlighted on the map', eyebrow: 'Friend map', title: 'Friends on the map', description: 'See which direction a friend’s place is in and how far away.' },
+              { src: 'assets/images/projects/software/mijing/story/place-detail-flow.jpg', alt: 'Mijing transition from recommendation to place details', eyebrow: 'Place details', title: 'Open a place', description: 'Tap a place for its details and related stories.' }
             ]
           },
           {
             id: 'community',
             index: '04',
             label: 'Community layer',
-            title: 'Look beyond the familiar and find an unexpected story.',
-            description: 'Community mode introduces broader discovery. It balances nearby place posts with random recommendations so exploration can remain relevant without becoming predictable.',
+            title: 'Community mode: nearby posts and random picks',
+            description: 'Read posts from nearby, or get other places recommended at random.',
             images: [
-              { src: 'assets/images/projects/software/mijing/story/community-entry.jpg', alt: 'Mijing entry into the community map layer', eyebrow: 'Layer switcher', title: 'Open the community view', description: 'The third map layer separates public discovery from personal and friend activity.' },
-              { src: 'assets/images/projects/software/mijing/story/community-discovery.jpg', alt: 'Annotated Mijing community recommendation interface', eyebrow: 'Recommendation model', title: 'Nearby stories and unexpected suggestions', description: 'Specific-place posts provide context while random recommendations create serendipity.', wide: true },
-              { src: 'assets/images/projects/software/mijing/story/community-mode.jpg', alt: 'Mijing community mode with random recommendation highlighted', eyebrow: 'Community map', title: 'Surface a story outside the network', description: 'Community content helps users encounter places they would not find through friends alone.' },
-              { src: 'assets/images/projects/software/mijing/story/community-posts.jpg', alt: 'Mijing nearby community post list', eyebrow: 'Community posts', title: 'Continue from map to story list', description: 'A location-specific feed gives users a focused way to compare nearby experiences.' }
+              { src: 'assets/images/projects/software/mijing/story/community-entry.jpg', alt: 'Mijing entry into the community map layer', eyebrow: 'Layer switcher', title: 'Open the community view', description: 'Publicly shared posts are collected here.' },
+              { src: 'assets/images/projects/software/mijing/story/community-discovery.jpg', alt: 'Annotated Mijing community recommendation interface', eyebrow: 'Recommendation model', title: 'Nearby posts and random picks', description: 'Read posts about one place, or look at a random pick.', wide: true },
+              { src: 'assets/images/projects/software/mijing/story/community-mode.jpg', alt: 'Mijing community mode with random recommendation highlighted', eyebrow: 'Community map', title: 'Beyond your friends', description: 'See places shared by people who are not your friends.' },
+              { src: 'assets/images/projects/software/mijing/story/community-posts.jpg', alt: 'Mijing nearby community post list', eyebrow: 'Community posts', title: 'Nearby post list', description: 'Posts from the same place are listed together for comparison.' }
             ]
           },
           {
             id: 'swipe',
             index: '05',
             label: 'Swipe discovery',
-            title: 'Keep exploration lightweight when the user has no destination yet.',
-            description: 'Swipe cards provide a second entry point into Mijing. A person can react quickly to a place story, then move into deeper details only when something feels relevant.',
+            title: 'Swipe cards',
+            description: 'Read the story on the card first and open it if you are interested.',
             images: [
-              { src: 'assets/images/projects/software/mijing/story/swipe-card-flow.jpg', alt: 'Mijing swipe-card interaction with dislike and like states', eyebrow: 'Card interaction', title: 'Decide with a simple gesture', description: 'Swipe left to pass or right to save interest, reducing the effort required to keep exploring.', wide: true }
+              { src: 'assets/images/projects/software/mijing/story/swipe-card-flow.jpg', alt: 'Mijing swipe-card interaction with dislike and like states', eyebrow: 'Card interaction', title: 'Swipe left or right', description: 'Left skips the story. Right marks it as liked.', wide: true }
             ]
           }
         ]
@@ -142,15 +134,10 @@ export const projectTracks = [
         id: 'nebula',
         title: 'Nebula Market',
         type: 'Blockchain product',
-        description: 'A marketplace for issuing, verifying, tracking, and transferring NFT-backed software licenses.',
+        description: 'A marketplace for software licenses. Each license is an NFT that can be verified and resold.',
         href: 'projects/nebula.html',
         linkLabel: 'Read project →',
         tags: ['Flutter', 'Dart', 'web3dart', 'Hardhat', 'NFT'],
-        details: [
-          'Nebula Market is a three-person course project exploring software distribution and NFT-backed licensing. A Flutter client uses web3dart to interact with smart contracts deployed to a local Hardhat blockchain.',
-          'Developers register an app, receive an App ID, and publish versions with prices in Wei. Buyers obtain NFT licenses that can be checked by the software and transferred through a secondary market.',
-          'My contributions covered frontend design, programming, and presentation preparation. Other team members handled backend design and programming, and system testing.'
-        ],
         links: [
           { label: 'View presentation ↗', url: 'https://www.canva.com/design/DAGmQcP8vx0/yKB8-b4BMJb_f-6iVBpoAA/view' }
         ],
@@ -174,22 +161,13 @@ export const projectTracks = [
         id: 'local-ai-chatbot',
         title: 'Local AI Chatbot',
         type: 'Local AI · Client–Server System',
-        description: 'A Flutter mobile client that exchanges messages with a locally hosted Ollama model through a Python TCP server.',
+        description: 'Chat from an iPhone with an AI model running on your own computer, without sending messages to a cloud AI service.',
         href: 'projects/project.html?id=local-ai-chatbot&v=20260827-12',
         linkLabel: 'Read project →',
         tags: ['Flutter', 'Dart', 'Python', 'TCP', 'Ollama'],
         details: [
-          'Local AI Chatbot is a client–server prototype that lets an iPhone use a language model running on a nearby computer. The mobile interface is built with Flutter, while a Python TCP server acts as the bridge between the app and the local Ollama runtime.',
-          'When the user submits a message, the Flutter client sends the text through a TCP connection. The server receives the request, passes it to Ollama for inference, waits for the generated result, and sends the completed response back to the phone for display in the chat interface.',
-          'The current interaction follows a simple turn-based pattern: one user message produces one complete model response. This keeps the prototype easy to understand and makes each step of the communication path visible—from user input and network transfer to local inference and response delivery.',
-          'Running the model on the host computer reduces dependence on a cloud AI API and gives the system owner more control over where inference happens. A production-ready version could add structured message framing, connection timeouts, reconnection handling, token streaming, and persistent conversation history.'
-        ],
-        overviewFacts: [
-          { label: 'Mobile client', value: 'A Flutter chat interface running on an iPhone captures the prompt and displays the returned answer.' },
-          { label: 'Transport', value: 'A TCP connection carries each request and response between the phone and a computer on the local network.' },
-          { label: 'Server layer', value: 'A Python server coordinates the network connection and forwards prompts to the local model runtime.' },
-          { label: 'Local inference', value: 'Ollama runs the language model on the host computer instead of sending the prompt to a cloud AI service.' },
-          { label: 'Interaction model', value: 'One message is submitted at a time, and the interface waits for one complete response before the next turn.' }
+          'The phone runs a chat app written in Flutter, and the computer runs a TCP server written in Python. The server passes each message to Ollama on the computer, waits for the full answer, and sends it back to the phone.',
+          'Both devices have to be on the same local network. You ask one question at a time and wait for the whole answer. Message framing, timeouts, automatic reconnection, streamed replies, and chat history are not done yet.'
         ],
         videos: [
           { title: 'Local AI chatbot demo', youtubeId: '4jLwm5LyvbU' }
@@ -204,21 +182,14 @@ export const projectTracks = [
         id: 'stock-assistant',
         title: 'Stock Assistant',
         type: 'AI application',
-        description: 'A conversational stock assistant for asking about price trends, comparing stocks, and requesting charts directly in LINE.',
+        description: 'Ask about stocks in LINE: check a trend, compare companies, or get a 30-day chart.',
         href: 'projects/project.html?id=stock-assistant',
         linkLabel: 'Read project →',
         tags: ['LINE Bot', 'API Integration', 'Market Data', 'AI'],
         details: [
-          'Looking up stock prices and analysis often means switching between different platforms. Stock Assistant brings these queries into a familiar LINE conversation, aiming to reduce the effort needed to find and understand stock information.',
-          'The project combines a LINE Bot, a stock-data API, and an AI API in a conversational stock-analysis assistant. Users can ask stock-related questions in natural language instead of navigating separate tools.',
-          'Queries include asking about a particular stock\'s recent price trend, comparing the performance of different stocks, and requesting a price-trend chart. The goal is to make stock-information lookup easier to access through chat.'
-        ],
-        overviewFacts: [
-          { label: 'User problem', value: 'Stock-price and analysis queries require switching between multiple platforms.' },
-          { label: 'Interaction', value: 'Natural-language questions sent directly through LINE.' },
-          { label: 'Core queries', value: 'Recent price trends, stock-performance comparisons, and price-trend charts.' },
-          { label: 'Service integration', value: 'LINE Bot, a stock-data API, and an AI API.' },
-          { label: 'Planned independent rebuild', value: 'I plan to rebuild the project independently, with support for Taiwan and US stocks. This is a future development plan; the rebuild has not yet been implemented.' }
+          'Checking prices and reading analysis usually means switching between several platforms, so this bot puts those queries in LINE.',
+          'The program first decides whether a message asks for a chart, an analysis, or something else. For the first two, GPT works out which stock it is about. Charts use twstock price data, are drawn with pandas and Matplotlib, and are stored on Cloudinary. GPT writes the analysis and answers everything else.',
+          'I want to rebuild it on my own with support for Taiwan and US stocks. I have not started yet.'
         ],
         links: [
           { label: 'View presentation ↗', url: 'https://canva.link/cksdxkj3eizbnmc' },
@@ -245,18 +216,17 @@ export const projectTracks = [
     id: 'embedded',
     index: '02',
     name: 'Embedded Systems & Hardware',
-    description: 'Sensing hardware, edge platforms, and intelligent physical systems designed as complete products.',
     reverse: true,
     featured: {
       id: 'wearable',
-      title: 'Smart Wearable Resistance Training System',
+      title: 'Smart Strength Training Wristband',
       href: 'projects/wearable.html',
       meta: 'Embedded AI · Wearable · Sensing',
-      description: 'A wrist-worn IMU and multiwavelength PPG system for eight-exercise recognition, movement-tempo analysis, and perceived exertion estimation with edge AI.',
+      description: 'Worn on the wrist, it recognizes eight strength exercises, counts reps, tracks tempo, and estimates how hard you are working. The AI runs on the wristband.',
       tags: ['IMU', 'Multiwavelength PPG', 'Causal CNN', 'Luckfox Pico Zero', 'Flutter'],
       linkLabel: 'Read project',
       videos: [
-        { title: 'Smart wearable resistance training system demo', youtubeId: 'DJ7WR7n6QPM' }
+        { title: 'Smart strength training wristband demo', youtubeId: 'DJ7WR7n6QPM' }
       ],
       images: [
         {
@@ -272,7 +242,7 @@ export const projectTracks = [
         id: 'two-dices',
         title: 'Two Dices',
         type: 'Digital logic',
-        description: 'A digital-logic dice comparison game with seven-segment displays and indicator lights for greater than, equal to, or less than.',
+        description: 'A circuit that compares two electronic dice. Seven-segment displays show the values, and three LEDs show greater than, equal to, or less than.',
         href: 'projects/two-dices.html',
         linkLabel: 'Read project →',
         tags: ['Digital Logic', 'CircuitJS1', '555 Timer', 'Seven-segment Display'],
@@ -313,13 +283,12 @@ export const projectTracks = [
     id: 'visual',
     index: '03',
     name: 'Visual Computing',
-    description: 'Rendering, image processing, computer vision, and multimedia work that turns computation into visual output.',
     featured: {
       id: 'opengl',
       title: 'OpenGL 3D Rendering System',
       href: 'projects/opengl.html',
       meta: 'C++ · OpenGL · Rendering',
-      description: 'A custom rendering pipeline covering OBJ loading, mesh construction, shaders, materials, lighting, and texturing.',
+      description: 'A 3D renderer written in C++ and OpenGL. It reads OBJ models and supports materials, three light types, and textures.',
       tags: ['C++', 'OpenGL', 'Shader', '3D Rendering'],
       linkLabel: 'Read project',
       videos: [
@@ -352,7 +321,7 @@ export const projectTracks = [
         id: 'sign-language-recognition',
         title: 'Sign Language Recognition',
         type: 'Computer vision',
-        description: 'A 36-class ASL fingerspelling classifier developed with CNN and spatial self-attention experiments in MATLAB.',
+        description: 'Looks at a photo of one hand sign and tells which ASL letter or digit it is. Trained in MATLAB, 94% validation accuracy.',
         href: 'projects/sign-language.html',
         linkLabel: 'Read project →',
         tags: ['MATLAB', 'CNN', 'Self-Attention', 'Image Classification'],
@@ -387,25 +356,18 @@ export const projectTracks = [
         id: 'mini-photoshop',
         title: 'Mini Photoshop',
         type: 'Image processing',
-        description: 'An independently developed C++ image editor for resizing, color adjustments, Gaussian and bilateral filtering, and Sobel edge detection.',
+        description: 'An image editor I wrote on my own in C++. It resizes, adjusts color, blurs, and detects edges.',
         href: 'projects/project.html?id=mini-photoshop',
         linkLabel: 'Read project →',
         tags: ['C++', 'Image Processing', 'Gaussian Blur', 'Sobel Filter'],
         details: [
-          'Mini Photoshop is a C++ image-processing tool that I developed independently, using familiar Photoshop editing functions as a reference. The project brings basic image transformations into an interactive interface where users can load an image, apply an operation, and inspect the result.',
-          'The resizing tools support proportional enlargement, proportional reduction, and non-proportional enlargement. Color adjustments include grayscale conversion, negative images, and increasing or decreasing contrast.',
-          'The image-processing functions include Gaussian blur, bilateral filtering, and Sobel edge detection. The project examples place original and processed images side by side to compare smoothing, edge-preserving filtering, and extracted outlines.',
-          'The implementation report documents bilinear interpolation for resizing, weighted grayscale conversion, and contrast adjustment with pixel values clamped to the valid range. Filtering work includes normalized Gaussian kernels with reflected borders, bilateral weights based on spatial and color differences, and Sobel gradients computed across the color channels.',
-          'By connecting image-processing algorithms with a graphical interface, the project explores how pixel-level operations become practical editing tools with directly visible results.'
+          'Load an image, pick a tool, and the result shows in the window right away.',
+          'Gaussian blur is sped up with parallel loops and separable convolution. My tests measured about 1.58× and 5.35×. Bilateral filtering uses a lookup table for the color-difference weights.'
         ],
         overviewFacts: [
-          { label: 'Development & role', value: 'Independent project developed in C++.' },
-          { label: 'User workflow', value: 'Load an image, select an editing operation, and view the processed result in the interface.' },
-          { label: 'Resizing', value: 'Proportional enlargement and reduction, plus non-proportional enlargement.' },
-          { label: 'Color adjustments', value: 'Grayscale, negative images, and higher or lower contrast.' },
-          { label: 'Image filters', value: 'Gaussian blur for smoothing, bilateral filtering for smoothing while preserving edges, and Sobel filtering for edge detection.' },
-          { label: 'Implementation structure', value: 'ImageScaler.cpp handles bilinear resizing, ImageColorAdjuster.cpp handles pixel adjustments, and ImageFilter.cpp contains the filtering operations.' },
-          { label: 'Performance work', value: 'Gaussian filtering was optimized through parallel loops and separable convolution; bilateral filtering used a lookup table for color-difference weights. The report records approximately 1.58× and 5.35× Gaussian speedups in its experiments; these are environment-specific measurements.' }
+          { label: 'Resize', value: 'Enlarge or shrink in proportion, or enlarge freely, using bilinear interpolation.' },
+          { label: 'Color', value: 'Grayscale, negative, and higher or lower contrast.' },
+          { label: 'Filters', value: 'Gaussian blur, bilateral filter (blurs but keeps edges), and Sobel edge detection.' }
         ],
         image: {
           src: 'assets/images/projects/visual/mini-photoshop/sobel-comparison.jpg',
@@ -426,13 +388,13 @@ export const projectTracks = [
         id: 'blender-vfx-movie',
         title: 'Blender VFX / Movie',
         type: 'VFX short film',
-        description: 'A dark 404-themed short film combining live-action imagery with Blender visual effects.',
+        description: 'A short film that puts a headless figure into a real hallway, with effects made in Blender.',
         href: 'projects/project.html?id=blender-vfx-movie&v=20260827-11',
         linkLabel: 'Read project →',
         tags: ['Blender', 'VFX', 'Movie', 'Compositing'],
         details: [
-          'Blender VFX / Movie is a short visual piece built around the idea of “404 — Where there’s will, there’s a way.” Its candle poster establishes the project’s dark tone and recurring light motif.',
-          'The film combines live-action hallway footage with an unsettling digital figure, using composition, lighting, and visual effects to turn an ordinary location into a surreal cinematic scene.'
+          'The theme is “404 — Where there’s will, there’s a way.” The poster shows a single candle.',
+          'The dark hallway is real footage. The headless figure was made in Blender and composited in.'
         ],
         links: [
           { label: 'Watch on YouTube ↗', url: 'https://youtu.be/LgfpdQ-KZZE' }
@@ -459,13 +421,13 @@ export const projectTracks = [
         id: 'blender-match-move',
         title: 'Blender VFX / Match Move',
         type: 'Multimedia',
-        description: '3D character integration with live-action footage.',
+        description: 'A 3D character placed into real footage so that it moves with the camera.',
         href: 'projects/project.html?id=blender-match-move',
         linkLabel: 'Read project →',
         tags: ['Blender', 'Match Move', 'VFX', '3D'],
         details: [
-          'This multimedia project uses match moving to align a virtual camera with live-action footage before integrating a 3D character into the scene.',
-          'The final result combines camera tracking, 3D placement, lighting, and compositing so the digital subject follows the motion and perspective of the original shot.'
+          'The camera movement in the footage is tracked first, so the virtual camera in Blender follows the same path.',
+          'Then the 3D character goes in, and its position, lighting, and compositing are adjusted until the perspective matches the shot.'
         ],
         videos: [
           { title: 'Blender match move result', youtubeId: '7tjHvwdO8zc' }
@@ -503,7 +465,7 @@ export const games = [
     "details": [
       "Island Resilience is an interactive card game built around the international-affairs theme of national defense education. Players represent a harbor, industrial or commercial country in a fictional archipelago, exchanging supplies, technology and funds while facing shipping delays, communication failures and local blackouts. Each country pursues prosperity, but all three must protect shared livelihoods, communications and trust before comparing their final results. This semi-cooperative structure connects individual interests with collective resilience.",
       "The game presents information through an island map, a single row of face-up cards and shared-service meters. Each round begins with fixed supplies and a new card, followed by a public crisis whose severity is determined by a dice throw. Players can negotiate a trade, then drag one card to a highlighted site and confirm its effect. Power Overload and Priority Requisition introduce trade-offs alongside the core actions. Each card has a knowledge button in its upper-right corner, opening background explanations and source links. Completed rounds settle automatically, while players who can still trade keep their opportunity to act. Solo AI, shared-device and room-code modes support individual practice and classroom discussion. Card effects and dice probabilities are teaching abstractions, not predictions of real policies or infrastructure.",
-      "The intended outcome is for players to explain why they accepted a trade, prioritized a crisis or invested in a shared service, and how those choices affected others. Replaying and discussing the results can help compare resource accumulation with coordinated contributions to common needs. Round records and reflection questions connect these choices with public services, information verification and international cooperation. Winning is not a learning grade; any improvement in understanding or communication still needs classroom observation, playtesting and feedback."
+      "Why did you accept that trade? Which crisis did you handle first? How did it affect the other countries? The round log helps you look back. Winning is not a grade, and whether players learn from it still has to be checked through playtests and in class."
     ],
     "links": [
       {
@@ -517,7 +479,7 @@ export const games = [
     id: 'evacuation-72h',
     title: 'Evacuation Countdown: 72 Hours',
     type: 'Disaster preparedness · Browser RPG',
-    description: 'You have 60 seconds to pack and reach the door. A heavier bag drains your stamina faster as you navigate the next 72 hours.',
+    description: 'Pack and reach the door in 60 seconds, then get through the next 72 hours. The heavier your bag, the faster you tire.',
     href: 'projects/evacuation-72h.html',
     tags: ['HTML Canvas', 'JavaScript', 'Game Design', 'Emergency Preparedness', 'HCI'],
     details: [

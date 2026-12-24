@@ -943,18 +943,18 @@ function mountStocks(root){
 const projects = [
   {key:'mijing',mount:mountMap,glyph:'map',tab:['Mijing','覓徑 Mijing'],short:['Mijing','覓徑'],
     title:['Mijing','覓徑 <span>Mijing</span>'],type:['iOS · Travel journal','iOS · 旅行日誌'],
-    lead:['Revisit a place through your own photos, a friend’s journal or a story from the community.','用地圖串起旅行中的照片和心情，也沿著朋友的足跡，發現同一個地方的不同故事。'],
+    lead:['Mark the places you have been and how they felt, and read the stories friends and other travelers left there.','在地圖上記下去過的地方和當時的心情，也能看朋友和其他人留下的故事。'],
     video:'zAio6N_cqA4',slides:'https://www.canva.com/design/DAG77QQ99j0/sAOFtz3s33IqcJC7K4yD2A/view'},
   {key:'nebula',mount:mountMarket,glyph:'license',tab:['Nebula Market','Nebula Market'],short:['Nebula','Nebula'],
     title:['Nebula Market','Nebula Market'],type:['Desktop · Software licensing','桌面應用程式 · 軟體授權'],
-    lead:['Follow a license from the developer’s first release to the next owner’s wallet.','從開發者上架到買家轉售，用一張 NFT 追蹤軟體授權的歸屬。'],
+    lead:['A marketplace for software licenses. Each license is an NFT that can be verified and resold.','買賣軟體授權的市集。每份授權是一個 NFT，可以驗證，也可以轉賣。'],
     video:'H5aj_MFhBm4',extra:'uJcP2b_NbDU',slides:'https://www.canva.com/design/DAGmQcP8vx0/yKB8-b4BMJb_f-6iVBpoAA/view'},
   {key:'local-ai-chatbot',mount:mountChat,glyph:'bubble',tab:['Local AI Chatbot','本地 AI 聊天機器人'],short:['Local AI','本地 AI'],
     title:['Local AI Chatbot','本地 AI 聊天機器人'],type:['Flutter · Local inference','Flutter · 本機推論'],
-    lead:['Type on an iPhone and let a computer on the same network run the language model.','手機負責對話，電腦負責執行語言模型。跟著一則訊息，看看它如何在兩台裝置之間往返。'],video:'4jLwm5LyvbU'},
+    lead:['Chat from an iPhone with an AI model running on your own computer, without sending messages to a cloud AI service.','用 iPhone 跟自己電腦上的 AI 模型聊天，不必把訊息送到雲端 AI 服務。'],video:'4jLwm5LyvbU'},
   {key:'stock-assistant',mount:mountStocks,glyph:'chart',tab:['StockAI','StockAI 股市小幫手'],short:['StockAI','StockAI'],
     title:['StockAI','股市小幫手 <span>StockAI</span>'],type:['LINE Bot · Data visualization','LINE Bot · 資料視覺化'],
-    lead:['Ask about a company in a familiar LINE conversation. Compare the answer with an interactive plot.','為習慣用 LINE 的家人設計。用一句話查股價、比較公司，或把近一個月的變化畫成圖。'],
+    lead:['Made for family members who already use LINE. Check a price, compare companies, or get a 30-day chart.','做給習慣用 LINE 的家人。問一句話就能查股價、比較幾家公司，或拿到 30 天趨勢圖。'],
     video:'2ZCj3vfZZ0k',slides:'https://www.canva.com/design/DAHJal35urI/cHA8_1RakRQDC7WVqzHfXw/view'}
 ];
 
