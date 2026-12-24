@@ -41,7 +41,7 @@ Skybox: Q/E=rotate  Z/X=texture</pre>
   </div>
   <aside>
    <div class="intro"><slot name="title"></slot>
-    <p><span data-zh="從一組空間座標開始，逐步為模型加上表面、材質與光線。" data-en="Start with 3D coordinates. Connect the vertices into surfaces, assign materials, then add light.">Start with 3D coordinates. Connect the vertices into surfaces, assign materials, then add light.</span></p></div>
+    <p><span data-zh="這個渲染器分四個階段寫完：讀模型、加材質、加光照和紋理，最後拿來做場景。" data-en="I wrote this renderer in four stages: load models, add materials, add lighting and textures, then use it to build scenes.">I wrote this renderer in four stages: load models, add materials, add lighting and textures, then use it to build scenes.</span></p></div>
    <div id="steps" aria-label="OpenGL">
     <button data-step="0" aria-pressed="true"><span>01</span>OBJ Loader<b>›</b></button>
     <button data-step="1"><span>02</span>Shader and Material<b>›</b></button>

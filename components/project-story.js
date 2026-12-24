@@ -50,7 +50,7 @@ function projectStoryMarkup(story, pathPrefix) {
       <header class="project-story-heading">
         <p class="eyebrow">Systematic case study</p>
         <h2>${story.title}</h2>
-        <p>${story.intro}</p>
+        ${story.intro ? `<p>${story.intro}</p>` : ''}
       </header>
       <nav class="story-navigation" aria-label="Mijing case study chapters">
         ${story.chapters.map(chapter => `<a href="#mijing-story-${chapter.id}"><span>${chapter.index}</span>${chapter.label}</a>`).join('')}
