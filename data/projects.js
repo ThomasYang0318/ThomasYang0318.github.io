@@ -219,14 +219,14 @@ export const projectTracks = [
     reverse: true,
     featured: {
       id: 'wearable',
-      title: 'Smart Strength Training Wristband',
+      title: 'Smart Wearable Resistance Training System',
       href: 'projects/wearable.html',
       meta: 'Embedded AI · Wearable · Sensing',
       description: 'Worn on the wrist, it recognizes eight strength exercises, counts reps, tracks tempo, and estimates how hard you are working. The AI runs on the wristband.',
       tags: ['IMU', 'Multiwavelength PPG', 'Causal CNN', 'Luckfox Pico Zero', 'Flutter'],
       linkLabel: 'Read project',
       videos: [
-        { title: 'Smart strength training wristband demo', youtubeId: 'DJ7WR7n6QPM' }
+        { title: 'Smart wearable resistance training system demo', youtubeId: 'DJ7WR7n6QPM' }
       ],
       images: [
         {

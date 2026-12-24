@@ -70,7 +70,7 @@ export async function runI18nChecks(browser, baseURL) {
   await page.locator('[data-language-toggle]').waitFor();
   await page.locator('[data-skill-name="Flutter"]').click();
   assert.equal(await page.locator('.skill-dialog-header p').innerText(), '使用此技術的專案');
-  assert.match(await page.locator('.skill-dialog-projects').innerText(), /智慧重訓手環/);
+  assert.match(await page.locator('.skill-dialog-projects').innerText(), /智慧穿戴式阻力訓練系統/);
   await page.locator('.skill-dialog-close').click();
   await page.locator('[data-theme-toggle]').click();
   await page.waitForFunction(() => document.querySelector('[data-theme-toggle]').getAttribute('aria-label').includes('背景'));

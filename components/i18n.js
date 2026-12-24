@@ -1,10 +1,10 @@
-import { zhTW } from '../data/zh-tw.js?v=20261224-copy';
+import { zhTW } from '../data/zh-tw.js?v=20261224-copy2';
 
 export const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 const ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
 const SKIP = 'script, style, code, pre, [data-no-translate]';
 const normalize = value => value.replace(/\s+/g, ' ').trim();
-const headingPhrases = /我做硬體|也寫軟體|智慧重訓手環|嵌入式系統|手語影像辨識|旅行故事地圖/g;
+const headingPhrases = /智慧穿戴式|阻力訓練系統|嵌入式系統|手語影像辨識|旅行故事地圖/g;
 const wordSegmenter = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('zh-TW', { granularity: 'word' }) : null;
 const joinWord = word => [...word].join('\u2060');
