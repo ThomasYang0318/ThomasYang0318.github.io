@@ -722,3 +722,9 @@ html[lang='zh-TW'] :is(h1,h2,h3,h4) {
 }
 html[lang='zh-TW'] p { text-wrap:pretty; letter-spacing:normal; }
 html[lang='zh-TW'] .hero-lead { line-height:1.75; }
+
+@media (min-width: 841px) {
+  .other-project-grid:has(> #project-habitat-five) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .other-project-grid:has(> #project-habitat-five) > .other-project:nth-child(odd) { padding:28px 28px 30px 0; border-left:0; }
+  .other-project-grid:has(> #project-habitat-five) > .other-project:nth-child(even) { padding:28px 0 30px 28px; border-left:1px solid var(--line); }
+}

@@ -1,14 +1,14 @@
-import { games, projectLookup, projectTracks } from './data/projects.js?v=20261214-dice';
+import { games, projectLookup, projectTracks } from './data/projects.js?v=20261231-five';
 import { skillGroups } from './data/skills.js?v=20261008-4';
 import { initCarousels } from './components/carousel.js?v=20260827-12';
 import { renderFeatureTours } from './components/feature-tour.js?v=20260827-12';
 import { renderGenericProjectDetail } from './components/project-detail.js?v=20260827-12';
 import { renderProjectStories } from './components/project-story.js?v=20260827-12';
-import { renderGames, renderProjectGalleries, renderProjectTracks } from './components/projects.js?v=20261213-games';
+import { renderGames, renderProjectGalleries, renderProjectTracks } from './components/projects.js?v=20261231-five';
 import { initNavigation, initRevealAnimations, initThemeToggle, restoreHashTarget, updateCopyrightYear } from './components/site.js?v=20260908-1';
 import { initSkillProjectChooser, renderSkillGroups } from './components/skills.js?v=20260827-12';
 import { renderProjectVideos, renderVideoEmbeds } from './components/videos.js?v=20260827-12';
-import { initLanguageSwitcher } from './components/i18n.js?v=20261213-games';
+import { initLanguageSwitcher } from './components/i18n.js?v=20261231-five';
 
 const pathPrefix = document.body.classList.contains('project-page') ? '../' : '';
 

@@ -139,6 +139,35 @@ export const projectTracks = [
     otherLabel: 'Other software projects',
     otherProjects: [
       {
+        "id": "habitat-five",
+        "title": "Borderless Habitat — Five Cards",
+        "type": "Real-time chat",
+        "description": "Two students with a shared interest answer five illustrated prompts and talk about where their views differ.",
+        "href": "projects/project.html?id=habitat-five",
+        "linkLabel": "Read project →",
+        "tags": [
+          "JavaScript",
+          "TypeScript",
+          "Cloudflare D1",
+          "SVG"
+        ],
+        "details": [
+          "How do you start a conversation with someone at your exchange university? I built a chat room that pairs students through shared interests. The first card draws on something both picked. The next four introduce interests from either person.",
+          "Each person makes a choice on a five-point scale before seeing the other answer. They have 90 seconds to talk and can agree to add 30 seconds. On a phone, swiping quotes a message and holding it opens reactions.",
+          "The recap separates agreement from conversation. Two people can choose opposite answers and still have a lively exchange. Solo practice uses automated replies and stays out of the live matching queue."
+        ],
+        "image": {
+          "src": "assets/images/projects/software/habitat-five/cards.webp",
+          "alt": "Bilingual conversation cards featuring a bus, an art exhibition and two doughnuts"
+        },
+        "links": [
+          {
+            "label": "Open the chat room ↗",
+            "url": "https://habitat-pair-five-827d.fonddahlia4.chatgpt.site"
+          }
+        ]
+      },
+      {
         id: 'nebula',
         title: 'Nebula Market',
         type: 'Blockchain product',
