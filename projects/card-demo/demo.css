@@ -55,3 +55,5 @@ form button{flex:none;height:44px;padding:0 18px;border-radius:22px;background:v
 @media(max-width:760px){.demo{margin-inline:-6px;padding:18px 14px 20px}.play{grid-template-columns:minmax(0,1fr);gap:20px}.side.intro{text-align:center}.lines{min-height:200px}}
 @media(prefers-reduced-motion:reduce){.deal,.deal>.card{animation:none}.deal:after{display:none}}
 .scale:focus{outline:0}
+.real{display:inline-flex;align-items:center;min-height:46px;margin:14px 0 0 20px;color:var(--text);font-weight:650;text-underline-offset:5px}
+@media(max-width:760px){.real{margin:8px 0 0;display:flex;justify-content:center}}

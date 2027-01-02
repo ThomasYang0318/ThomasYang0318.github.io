@@ -1,13 +1,14 @@
 // Traditional Chinese copy. English source text is the lookup key.
 // Keep product names, code identifiers, URLs, and media files unchanged.
 export const zhTW = {
+  "Open Card Match ↗": "前往卡牌配對 ↗",
   "Play the demo →": "進去試玩 →",
   "Card Match": "卡牌配對",
   "Social card game": "社交卡牌",
   "Answer illustrated questions, collect the cards, and meet someone whose interests and outlook are close to yours.": "回答插畫題卡、收集圖鑑，再認識一個興趣和想法跟你接近的人。",
   "What do you say to someone you have just met? Card Match starts with a question. Its 300 bilingual cards cover ten interests, from food to travel, and every card has its own illustration.": "第一次見面該聊什麼？卡牌配對先丟一個問題給你們。300 張中英文題卡分成十種興趣，從美食到旅行，每一張都有自己的插圖。",
   "There are two ways to play. In the live version, two people rate the same card before seeing each other’s answer, then talk for 90 seconds, five cards in a row. In the card book, you answer five cards a day whenever you like. Each answer lights up a card in your collection, and after the fifth you are matched with someone close to you in interests and outlook.": "玩法有兩種。即時版是兩個人同時在線，各自選好答案才揭曉，每張聊 90 秒，連續五張。圖鑑版不用約時間，每天回答五張，答一張就點亮一張收藏，五張答完會配對到一個興趣和性格接近的人。",
-  "When both people want to keep talking, they become friends and move to a private chat. If only one does, the other is never told. The demo above plays three of the cards with a scripted partner. The full app is not open to the public at the moment.": "兩個人都想繼續聊，就會成為好友，接著用私訊聊。如果只有一方想，另一方不會知道。上面的試玩可以先玩三張，由自動回覆的示範夥伴陪你。完整版目前沒有對外開放。",
+  "When both people want to keep talking, they become friends and move to a private chat. If only one does, the other is never told. The demo above plays three of the cards with a scripted partner. The full version is online and pairs you with real people aged 18 and over. Its interface is in Traditional Chinese, and every card is also in English.": "兩個人都想繼續聊，就會成為好友，接著用私訊聊。如果只有一方想，另一方不會知道。上面的試玩可以先玩三張，由自動回覆的示範夥伴陪你。完整版已經上線，會和年滿 18 歲的真人配對，不用註冊。",
   "Live version: a question card beside a sample 90-second conversation, with both answers revealed": "即時版畫面：左邊是題卡和兩人的答案，右邊是 90 秒的示範對話",
   "Card book: answered cards are lit, and the rest stay black until you answer them": "圖鑑畫面：答過的牌會亮起，還沒答的都是黑牌",
   "Software Engineering · Social card game": "軟體工程 · 社交卡牌",

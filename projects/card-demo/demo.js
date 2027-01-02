@@ -1,7 +1,8 @@
 // A solo taste of Card Match: its three cover cards and a scripted partner.
 // Everything stays in this page. Nothing typed here is sent or stored.
-import { cards } from './cards.js?v=20270102-play';
+import { cards } from './cards.js?v=20270102-live';
 
+const full = 'https://card-match.habitat-five.workers.dev/';
 const zh = () => document.documentElement.lang.startsWith('zh');
 const t = (chinese, english) => zh() ? chinese : english;
 const w = pair => t(...pair);
@@ -23,10 +24,12 @@ const partner = [
     reply: ['好，下次點兩份。哪樣東西你寧願多買一份，也不想分著吃？', 'OK, two orders next time. What would you rather buy two of than share?'] }
 ];
 
+const real = () => `<a class="real" href="${full}" target="_blank" rel="noopener">${t('和真人玩完整版 ↗', 'Play the full version with real people ↗')}</a>`;
+
 const art = (card, square) => `<svg class="art" aria-hidden="true" viewBox="${square ? '144 0 192 192' : card.tall ? '0 -36 480 248' : '0 0 480 192'}" preserveAspectRatio="xMidYMid slice" stroke-linejoin="round" stroke-linecap="round">${card.art}</svg>`;
 
 export async function attachCardDemo(before) {
-  const response = await fetch(new URL('./demo.css?v=20270102-play', import.meta.url));
+  const response = await fetch(new URL('./demo.css?v=20270102-live', import.meta.url));
   if (!response.ok) throw Error('Could not load demo styles');
   const host = document.createElement('div');
   host.id = 'play';
@@ -60,7 +63,7 @@ export async function attachCardDemo(before) {
 
   function ending() {
     const close = s.votes.filter((v, k) => Math.abs(v - partner[k].vote) < 2).length;
-    return `<div class="end"><h2>${close === 3 ? t('三張的想法都很接近', 'You were close on all three') : close ? t(`三張裡有 ${close} 張想法接近`, `You were close on ${close} of 3 cards`) : t('三張都不一樣，正好可以聊', 'Different on all three, so plenty to talk about')}</h2><div class="minis">${cards.map((c, k) => `<div class="mini" style="--accent:${c.colour}"><div>${art(c, true)}<b>${w(c.tag)}</b><span>${t('你', 'You')} ${s.votes[k]}</span><span>Leo ${partner[k].vote}</span></div></div>`).join('')}</div><p>${t('完整版有 300 張卡，和真人一次聊五張，也可以每天答題收集圖鑑。兩個人都願意，才會加好友繼續聊。', 'The full version has 300 cards. You talk through five with a real person, or answer daily to fill your card book. You become friends only if both of you say yes.')}</p><button type="button" class="main start" data-start>${t('再玩一次', 'Play again')}</button></div>`;
+    return `<div class="end"><h2>${close === 3 ? t('三張的想法都很接近', 'You were close on all three') : close ? t(`三張裡有 ${close} 張想法接近`, `You were close on ${close} of 3 cards`) : t('三張都不一樣，正好可以聊', 'Different on all three, so plenty to talk about')}</h2><div class="minis">${cards.map((c, k) => `<div class="mini" style="--accent:${c.colour}"><div>${art(c, true)}<b>${w(c.tag)}</b><span>${t('你', 'You')} ${s.votes[k]}</span><span>Leo ${partner[k].vote}</span></div></div>`).join('')}</div><p>${t('完整版有 300 張卡，和真人一次聊五張，也可以每天答題收集圖鑑。兩個人都願意，才會加好友繼續聊。', 'The full version has 300 cards. You talk through five with a real person, or answer daily to fill your card book. You become friends only if both of you say yes.')}</p><button type="button" class="main start" data-start>${t('再玩一次', 'Play again')}</button>${real()}</div>`;
   }
 
   function render() {
@@ -69,7 +72,7 @@ export async function attachCardDemo(before) {
     box.lang = zh() ? 'zh-Hant' : 'en';
     box.setAttribute('aria-label', t('卡牌配對試玩', 'Card Match demo'));
     box.innerHTML = `<div class="top"><b>${t('試玩', 'Try it')}</b><span>${s.at < 0 ? t('3 張卡，約一分鐘', '3 cards, about a minute') : s.at < 3 ? `${s.at + 1} / 3` : ''}</span></div>` + (
-      s.at < 0 ? `<div class="play"><div class="slot"><button type="button" class="back" data-start aria-label="${t('抽第一張', 'Draw the first card')}"><img src="${back}" alt=""></button></div><div class="side intro"><h2>${t('抽一張卡，看看你們想得一不一樣', 'Draw a card and see if you think alike')}</h2><p class="lead">${t('這裡用自動回覆的示範夥伴 Leo，陪你玩三張。不用登入。', 'Leo, a demo partner with automated replies, plays three cards with you. No sign-in needed.')}</p><button type="button" class="main start" data-start>${t('抽第一張', 'Draw the first card')}</button></div></div>`
+      s.at < 0 ? `<div class="play"><div class="slot"><button type="button" class="back" data-start aria-label="${t('抽第一張', 'Draw the first card')}"><img src="${back}" alt=""></button></div><div class="side intro"><h2>${t('抽一張卡，看看你們想得一不一樣', 'Draw a card and see if you think alike')}</h2><p class="lead">${t('這裡用自動回覆的示範夥伴 Leo，陪你玩三張。不用登入。', 'Leo, a demo partner with automated replies, plays three cards with you. No sign-in needed.')}</p><button type="button" class="main start" data-start>${t('抽第一張', 'Draw the first card')}</button>${real()}</div></div>`
         : s.at < 3 ? playing() : ending());
     const input = box.querySelector('input');
     if (input) input.value = draft;

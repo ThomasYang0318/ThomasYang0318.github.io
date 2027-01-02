@@ -37,7 +37,7 @@
   </main>
 
   <footer class="footer wrap"><span>© <span id="year"></span> Yang Chi Hung</span><a href="../index.html">Home ↑</a></footer>
-  <script type="module" src="../script.js?v=20270102-play"></script>
+  <script type="module" src="../script.js?v=20270102-live"></script>
   <script type="module">
     if (new URLSearchParams(location.search).get('id') === 'mini-photoshop') {
       import('./visual-demo/init.js');
@@ -53,7 +53,7 @@
   </script>
   <script type="module">
     if (new URLSearchParams(location.search).get('id') === 'habitat-five') {
-      import('./card-demo/demo.js?v=20270102-play')
+      import('./card-demo/demo.js?v=20270102-live')
         .then(({ attachCardDemo }) => attachCardDemo(document.querySelector('.project-hero-image')))
         .catch(error => console.error('Interactive demo unavailable', error));
     }
