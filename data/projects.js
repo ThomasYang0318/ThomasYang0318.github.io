@@ -144,7 +144,7 @@ export const projectTracks = [
         "type": "Social card game",
         "description": "Answer illustrated questions, collect the cards, and meet someone whose interests and outlook are close to yours.",
         "href": "projects/project.html?id=habitat-five",
-        "linkLabel": "Read project →",
+        "linkLabel": "Play the demo →",
         "tags": [
           "React",
           "TypeScript",
@@ -154,7 +154,7 @@ export const projectTracks = [
         "details": [
           "What do you say to someone you have just met? Card Match starts with a question. Its 300 bilingual cards cover ten interests, from food to travel, and every card has its own illustration.",
           "There are two ways to play. In the live version, two people rate the same card before seeing each other’s answer, then talk for 90 seconds, five cards in a row. In the card book, you answer five cards a day whenever you like. Each answer lights up a card in your collection, and after the fifth you are matched with someone close to you in interests and outlook.",
-          "When both people want to keep talking, they become friends and move to a private chat. If only one does, the other is never told. The app is not open to the public at the moment."
+          "When both people want to keep talking, they become friends and move to a private chat. If only one does, the other is never told. The demo above plays three of the cards with a scripted partner. The full app is not open to the public at the moment."
         ],
         "image": {
           "src": "assets/images/projects/software/habitat-five/cards.webp",
