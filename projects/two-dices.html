@@ -18,6 +18,10 @@
   <link rel="modulepreload" href="two-dices/prototype.js">
   <link rel="stylesheet" href="two-dices/two-dices.css">
   <script type="module" src="two-dices/two-dices.js"></script>
+  <script type="module">
+    import { initAnalytics } from '../components/analytics.js?v=20270102-stats';
+    initAnalytics();
+  </script>
 </head>
 <body>
   <header class="mast">
