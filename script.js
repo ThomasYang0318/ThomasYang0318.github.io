@@ -9,6 +9,7 @@ import { initNavigation, initRevealAnimations, initThemeToggle, restoreHashTarge
 import { initSkillProjectChooser, renderSkillGroups } from './components/skills.js?v=20260827-12';
 import { renderProjectVideos, renderVideoEmbeds } from './components/videos.js?v=20260827-12';
 import { initLanguageSwitcher } from './components/i18n.js?v=20270102-live';
+import { initAnalytics } from './components/analytics.js?v=20270102-stats';
 
 const pathPrefix = document.body.classList.contains('project-page') ? '../' : '';
 
@@ -27,6 +28,7 @@ initNavigation();
 initCarousels();
 initRevealAnimations();
 updateCopyrightYear();
+initAnalytics();
 initLanguageSwitcher();
 restoreHashTarget();
 
