@@ -1,7 +1,7 @@
 // Traditional Chinese copy. English source text is the lookup key.
 // Keep product names, code identifiers, URLs, and media files unchanged.
 export const zhTW = {
-  "Open Card Match ↗": "前往卡牌配對 ↗",
+  "Open Card Match ↗": "開啟卡牌配對網站 ↗",
   "Play the demo →": "進去試玩 →",
   "Card Match": "卡牌配對",
   "Social card game": "社交卡牌",

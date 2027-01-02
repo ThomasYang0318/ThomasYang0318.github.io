@@ -1,6 +1,6 @@
 // A solo taste of Card Match: its three cover cards and a scripted partner.
 // Everything stays in this page. Nothing typed here is sent or stored.
-import { cards } from './cards.js?v=20270102-live';
+import { cards } from './cards.js?v=20270102-open';
 
 const full = 'https://card-match.habitat-five.workers.dev/';
 const zh = () => document.documentElement.lang.startsWith('zh');
@@ -29,7 +29,7 @@ const real = () => `<a class="real" href="${full}" target="_blank" rel="noopener
 const art = (card, square) => `<svg class="art" aria-hidden="true" viewBox="${square ? '144 0 192 192' : card.tall ? '0 -36 480 248' : '0 0 480 192'}" preserveAspectRatio="xMidYMid slice" stroke-linejoin="round" stroke-linecap="round">${card.art}</svg>`;
 
 export async function attachCardDemo(before) {
-  const response = await fetch(new URL('./demo.css?v=20270102-live', import.meta.url));
+  const response = await fetch(new URL('./demo.css?v=20270102-open', import.meta.url));
   if (!response.ok) throw Error('Could not load demo styles');
   const host = document.createElement('div');
   host.id = 'play';
